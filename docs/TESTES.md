@@ -49,3 +49,47 @@ Marque aqui apenas o que foi realmente conferido, com a data e o nome de quem te
 - [ ] Reiniciar o mundo mantém ranks, ordem e quem tem qual rank.
 - [ ] `/tag @s list` mostra `bedhost:rank:<id>` para quem tem rank (usado pelo BedChat no futuro).
 
+## 2.0.0 (Central completa) - o que só dá para conferir no jogo
+Os testes automáticos (`npm test`) cobrem as regras de cada sistema, mas **nada disto foi rodado dentro do Minecraft ainda**.
+
+**Menus e visual**
+- [ ] `/bedhost:painel` mostra o hub com até 10 categorias; cada uma abre o seu hub com a logo certa (Comunidade, Sistemas, Personalização, Integrações) e o botão Voltar.
+- [ ] `/bedhost:menu` abre o menu do jogador com a logo da estrela. Jogador sem cargo consegue abrir; `/bedhost:painel` continua só para a equipe.
+- [ ] Os atalhos `/bedhost:carteira`, `loja`, `kits`, `diaria`, `cla`, `homes`, `ticket` abrem a tela certa.
+
+**Zaps, kits, diária, loja**
+- [ ] Carteira: saldo 0; a equipe dá 100 Zaps; extrato mostra a movimentação; enviar 50 para outra conta (com taxa 10%: remetente paga 55, destinatário recebe 50).
+- [ ] Criar kit com o inventário; resgatar com o rank certo; ver "em espera"; kit "uma vez" não repete; itens que não cabem caem aos pés.
+- [ ] Recompensa diária: resgata o dia 1; segunda vez no mesmo dia recusa; no dia seguinte vale o dia 2 (mudar a data do PC ajuda).
+- [ ] Loja: produto de kit e de rank (30 dias); cupom aplica desconto; sem saldo recusa e não perde Zaps; rank temporário some no prazo (a placa volta ao padrão em até 20 s depois de vencer).
+
+**Clãs, eventos, missões, votações, atendimento**
+- [ ] Clã: criar com uma conta, convidar a outra, aceitar, promover, expulsar, passar liderança, depositar/sacar, dissolver. A tag `bedhost:cla:<id>` aparece em `/tag @s list`.
+- [ ] Evento: criar para daqui a 2 minutos, inscrever, ver o aviso, ver "começou", encerrar e premiar (Zaps chegam ao vencedor).
+- [ ] Missão "matar zumbis": criar, matar, ver o aviso de concluída e o prêmio; depois de concluída não paga de novo no mesmo dia.
+- [ ] Votação: criar, votar com 2 contas (o 2º voto da mesma conta é recusado), encerrar e ver o resultado no chat.
+- [ ] Ticket: abrir com uma conta, equipe responde, jogador vê a resposta; fechar. Sugestão: votar e mudar o estado.
+
+**Mundo e administração**
+- [ ] Proteção do spawn: com a proteção ligada, um jogador sem cargo não quebra nem coloca bloco dentro do raio; Moderador+ consegue. Explosões sem destruir blocos; PvP desligado impede dano entre jogadores.
+- [ ] Homes: definir, teleportar (espera 5 s; mexer cancela), apagar.
+- [ ] Grupos: criar com cargo base Moderador e uma ação extra; colocar um jogador; ele passa a ver o painel e só as ações permitidas; apagar o grupo tira tudo.
+- [ ] Cópias: criar, mexer em dados (dar Zaps), restaurar e ver os dados voltarem; criar mais de 3 mantém só as 3 últimas.
+- [ ] Desempenho: TPS perto de 20 com o mundo parado; "Limpar itens soltos" pede confirmação e informa quantos removeu.
+- [ ] Mensagens automáticas: aparecem no intervalo (mínimo 5 min); boas-vindas aparece ao entrar.
+- [ ] Jogador de teste: Personalização > Jogador de teste cria um NPC com a placa do rank; "Remover todos" apaga. Prévia do chat mostra a linha com as cores.
+
+**BedChat (precisa de "APIs Beta" ligadas)**
+- [ ] Mensagem normal sai no formato do rank (com glyph se o RP estiver ativo). Sem Beta: aparece o aviso no log e o chat fica o do jogo.
+- [ ] Prefixos `~`, `#`, `$`, `+`, `?`, `*` mandam só para quem deve receber; `*` só funciona para a equipe.
+- [ ] `/bedchat:msg Fulano "oi"` e `/bedchat:r "ok"`; menção `@Fulano` destaca e toca som.
+- [ ] Silenciar pelo painel (Moderação) impede de falar e avisa o jogador; passou o prazo, volta a falar.
+- [ ] Filtro ligado censura/bloqueia; anti-spam barra a 6ª mensagem em poucos segundos; a equipe não é limitada.
+- [ ] Personalização > Chat: mudar o formato global, por rank e por jogador reflete na hora.
+
+**BedBridge + serviço (só servidor dedicado)**
+- [ ] Sem `bridge_url`/`bridge_auth`: Integrações mostra "Faltam bridge_url e bridge_auth" e o log avisa.
+- [ ] Com o serviço no ar: chat do jogo aparece no Discord; mensagem escrita no Discord aparece no jogo; entrar/sair aparecem no canal de eventos.
+- [ ] Token errado no serviço: Integrações mostra "recusou o token". Serviço parado: "Sem conexão".
+- [ ] Webhook de pagamento assinado entrega o produto uma vez; reenviar o mesmo pagamento não entrega de novo.
+

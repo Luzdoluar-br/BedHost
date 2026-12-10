@@ -47,11 +47,11 @@ Cada categoria abre um hub ou lista só com o que o cargo pode usar. Primeira te
 
 ## Fases
 
-1. **Núcleo reforçado (atual):** jogadores, moderação, mundo, administração; grupos de permissão personalizados; denúncias; histórico de sessões; dashboard.
-2. **BedRanks (feito na 1.2.0)** + Zap/economia básica (a fazer): cargos próprios, ordem, cor, prefixo e etiquetas de texto curtas; saldo, transferência, histórico.
-3. **BedChat + BedBridge:** reaproveitar o que a VULPUS já tem funcionando (`addon/vulpus_chat_bp`, `addon/vulpus_ponte_bp`).
-4. **Clãs, kits, recompensas, loja:** em cima da economia.
-5. **Eventos, missões, votações, tickets, otimizador, backup.**
+1. **Núcleo reforçado (feito):** jogadores, moderação, mundo, administração; grupos de permissão personalizados; denúncias; histórico de sessões; dashboard.
+2. **BedRanks (1.2.0) + Zap/economia (2.0.0), feitos:** cargos próprios, ordem, cor, prefixo e etiquetas de texto curtas; saldo, transferência, histórico.
+3. **BedChat + BedBridge (2.0.0, feitos; falta testar no jogo):** reaproveitar o que a VULPUS já tem funcionando (`addon/vulpus_chat_bp`, `addon/vulpus_ponte_bp`).
+4. **Clãs, kits, recompensas, loja (2.0.0, feitos):** em cima da economia.
+5. **Eventos, missões, votações, tickets, otimizador, backup (2.0.0, feitos).** Ainda não existem: territórios de jogadores e métricas de CPU/memória da hospedagem (a API não oferece).
 
 Antes de cada fase: conferir com a BedHost quais APIs a hospedagem permite (Beta, `server-net`, `server-admin`).
 

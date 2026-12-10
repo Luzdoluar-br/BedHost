@@ -1,7 +1,7 @@
 /** Menus por categoria do painel da equipe (Comunidade, Sistemas, Personalização). Cada um só mostra o que o cargo permite. */
-import { system, type Player } from "@minecraft/server";
-import { EVENTO_CHAT_CONFIG } from "../../../../packages/contracts/src/index.ts";
+import type { Player } from "@minecraft/server";
 import { pode } from "./contexto.ts";
+import { pedirConfigChat } from "./menu_chat.ts";
 import { menuClasAdmin } from "./menu_cla.ts";
 import { menuSugestoes, menuTickets } from "./menu_atendimento.ts";
 import { menuEconomiaAdmin } from "./menu_economia.ts";
@@ -12,6 +12,7 @@ import { menuLojaAdmin } from "./menu_loja.ts";
 import { abrirPrincipal } from "./menu_principal.ts";
 import { menuRanks } from "./menu_ranks.ts";
 import { menuAutomaticas } from "./menu_sistemas.ts";
+import { menuTeste } from "./menu_teste.ts";
 import { menu, type Botao } from "./ui.ts";
 
 export async function menuComunidade(p: Player): Promise<void> {
@@ -41,7 +42,8 @@ export async function menuPersonalizacao(p: Player): Promise<void> {
   const aqui = (): Promise<void> => menuPersonalizacao(p);
   const botoes: Botao[] = [];
   if (pode(p, "ranks.gerenciar")) botoes.push({ texto: "Ranks e etiquetas", icone: "equipe", ao: () => menuRanks(p) });
+  if (pode(p, "ranks.gerenciar")) botoes.push({ texto: "Jogador de teste", icone: "jogadores", ao: () => menuTeste(p, aqui) });
   if (pode(p, "automaticas.gerenciar")) botoes.push({ texto: "Mensagens automáticas", icone: "historico", ao: () => menuAutomaticas(p, aqui) });
-  if (temModulo("chat.templates") && pode(p, "integracoes.ver")) botoes.push({ texto: "Chat (BedChat)", icone: "config", ao: () => void system.sendScriptEvent(EVENTO_CHAT_CONFIG, p.id) });
+  if (temModulo("chat.templates") && pode(p, "integracoes.ver")) botoes.push({ texto: "Chat (BedChat)", icone: "config", ao: () => pedirConfigChat(p) });
   await menu(p, "Personalização", "§7Ranks, etiquetas, mensagens e o jeito do chat.", botoes, () => abrirPrincipal(p), "hub", "personalizacao");
 }

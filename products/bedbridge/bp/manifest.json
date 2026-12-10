@@ -1,0 +1,51 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "BedBridge (BedHost)",
+    "description": "Liga o chat e os eventos ao Discord e entrega pagamentos. Só servidor dedicado com recursos Beta.",
+    "uuid": "47d6065a-b72f-4dcb-a933-eefbab4cc8b7",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "6a175975-9ea5-4ae9-82e3-587936ef2557",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.13.0-beta"
+    },
+    {
+      "module_name": "@minecraft/server-net",
+      "version": "1.0.0-beta"
+    },
+    {
+      "module_name": "@minecraft/server-admin",
+      "version": "1.0.0-beta"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "BedHost"
+    ],
+    "url": "https://github.com/Luzdoluar-br/BedHost"
+  }
+}

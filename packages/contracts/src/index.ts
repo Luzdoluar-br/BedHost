@@ -37,6 +37,14 @@ export const EVENTO_PONTE_EVENTO = "bedhost:ponte_evento";
 export const EVENTO_PONTE_STATUS = "bedhost:ponte_status";
 /** BedBridge -> BedPanel: pagamento confirmado fora do jogo (mensagem = JSON { id, jogador, produto }). */
 export const EVENTO_ENTREGA = "bedhost:entrega";
+/** BedChat -> BedPanel: configuração atual para o painel mostrar (mensagem = JSON { para: ID do jogador, config }). */
+export const EVENTO_CHAT_CONFIG_ATUAL = "bedhost:chat_config_atual";
+/** BedPanel -> BedChat: nova configuração (mensagem = JSON { por: nome, config }). O BedChat valida tudo de novo. */
+export const EVENTO_CHAT_CONFIG_NOVA = "bedhost:chat_config_nova";
+/** BedPanel -> BedChat: pede o histórico recente (mensagem = ID do jogador que vai ler). */
+export const EVENTO_CHAT_HISTORICO = "bedhost:chat_historico";
+/** BedChat -> BedPanel: histórico (mensagem = JSON { para, itens: [{ t, jogador, canal, texto }] }). */
+export const EVENTO_CHAT_HISTORICO_RES = "bedhost:chat_historico_res";
 /** BedChat -> BedPanel: estado do chat (mensagem = JSON { ativo, silenciados }). */
 export const EVENTO_CHAT_STATUS = "bedhost:chat_status";
 

@@ -16,5 +16,5 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["products/**/src/**/*.ts", "packages/**/src/**/*.ts", "tests/**/*.ts", "tools/**/*.ts"]
+  "include": ["products/**/src/**/*.ts", "services/**/src/**/*.ts", "packages/**/src/**/*.ts", "tests/**/*.ts", "tools/**/*.ts"]
 }

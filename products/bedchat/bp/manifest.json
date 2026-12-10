@@ -1,0 +1,43 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "BedChat (BedHost)",
+    "description": "Chat com rank, clã, canais, mensagens privadas e moderação. Precisa dos recursos Beta ligados.",
+    "uuid": "958ef5e9-420e-4165-b426-4c93bfbf5b40",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "d2ee3b5a-1778-4736-8f54-4d8b1f8a9c0d",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.13.0-beta"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "BedHost"
+    ],
+    "url": "https://github.com/Luzdoluar-br/BedHost"
+  }
+}

@@ -32,6 +32,16 @@ for (const [nome, caminho] of [["BP", "bp/manifest.json"], ["RP", "rp/manifest.j
 const ctx = readFileSync(join(produto, "src", "jogo", "contexto.ts"), "utf8");
 if (!ctx.includes(`VERSAO_PAINEL = "${versao}"`)) falhar(`VERSAO_PAINEL em contexto.ts precisa ser "${versao}".`);
 
+// 1b. módulos opcionais (BedChat e BedBridge): manifesto na mesma versão
+const EXTRAS = [
+  { pasta: "bedchat", nome: "BedChat", externos: ["@minecraft/server"] },
+  { pasta: "bedbridge", nome: "BedBridge", externos: ["@minecraft/server", "@minecraft/server-net", "@minecraft/server-admin"] },
+];
+for (const x of EXTRAS) {
+  const m = JSON.parse(readFileSync(join(raiz, "products", x.pasta, "bp", "manifest.json"), "utf8"));
+  for (const v of [m.header.version, ...m.modules.map((y) => y.version)]) if (JSON.stringify(v) !== JSON.stringify(versaoArray)) falhar(`versão do manifesto ${x.nome} (${v.join(".")}) diferente do package.json (${versao}).`);
+}
+
 // 2. tipos
 console.log("• conferindo tipos (tsc)...");
 const tsc = spawnSync(process.execPath, [join(raiz, "node_modules", "typescript", "bin", "tsc"), "-p", join(raiz, "tsconfig.json"), "--noEmit"], { stdio: "inherit" });
@@ -66,6 +76,30 @@ await build({
   logLevel: "warning",
 });
 
+// 3b. módulos opcionais
+const extrasDir = {};
+for (const x of EXTRAS) {
+  const dir = join(dist, `${x.nome}_BP`);
+  extrasDir[x.nome] = dir;
+  mkdirSync(dir, { recursive: true });
+  cpSync(join(raiz, "products", x.pasta, "bp"), dir, { recursive: true });
+  await build({
+    entryPoints: [join(raiz, "products", x.pasta, "src", "main.ts")],
+    outfile: join(dir, "scripts", "main.js"),
+    bundle: true,
+    format: "esm",
+    platform: "neutral",
+    target: "es2022",
+    external: x.externos,
+    minify: false,
+    sourcemap: false,
+    legalComments: "none",
+    banner: { js: `// ${x.nome} ${versao} (BedHost) - gerado por tools/build.mjs a partir de products/${x.pasta}/src. Não edite este arquivo.` },
+    logLevel: "warning",
+  });
+  if (!existsSync(join(dir, "scripts", "main.js"))) falhar(`${x.nome}: scripts/main.js não foi gerado.`);
+}
+
 // 4. zip determinístico
 function listar(dir) {
   const saida = [];
@@ -92,6 +126,7 @@ const saidas = {
   [`BedPanel-${versao}.mcaddon`]: zipar([["BedPanel_BP", bpDir], ["BedPanel_RP", rpDir]]),
   [`BedPanel_BP-${versao}.mcpack`]: zipar([["", bpDir]]),
   [`BedPanel_RP-${versao}.mcpack`]: zipar([["", rpDir]]),
+  ...Object.fromEntries(EXTRAS.map((x) => [`${x.nome}-${versao}.mcpack`, zipar([["", extrasDir[x.nome]]])])),
 };
 const hashes = [];
 for (const [nome, bytes] of Object.entries(saidas)) {

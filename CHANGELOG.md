@@ -2,6 +2,26 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 2.0.0 - 2026-12-10
+Central de Administração completa (fases 2 a 5 do [plano](docs/CENTRAL.md)). BedPanel, BedChat e BedBridge passam todos para 2.0.0.
+
+**BedPanel**
+- **Menu do jogador** (`/bedhost:menu`, e atalhos `/bedhost:carteira`, `loja`, `kits`, `diaria`, `cla`, `homes`, `ticket`): qualquer pessoa usa, sem cargo.
+- **Zaps** (moeda): carteira, extrato, envio entre jogadores (taxa e limite configuráveis, transferência à prova de queda do servidor), ranking dos mais ricos, ajuste pela equipe.
+- **Kits** (criados a partir do inventário; espera, preço, rank mínimo, uso único) e **recompensa diária** com sequência de até 14 dias e kit de bônus.
+- **Loja**: produtos que entregam kit ou rank (permanente ou por dias), categorias, cupons (desconto, usos, validade), compras registradas. **Ranks com validade** (VIP temporário).
+- **Clãs**: criar, convidar (24 h), pedir entrada, papéis (Recruta, Membro, Oficial, Vice-líder, Líder), expulsar, passar a liderança, banco com XP e nível, aliados e rivais, histórico; tag `bedhost:cla:<id>` e tabela para outros módulos.
+- **Eventos** agendados (inscrição, aviso 10 min antes, início, premiação em Zaps), **missões** (diárias, semanais, conquistas: matar, minerar, minutos jogados), **votações** com encerramento automático.
+- **Atendimento**: tickets de suporte (conversa entre jogador e equipe) e sugestões com votos.
+- **Mundo/Sistemas**: homes (3 por jogador, espera de 5 s), proteção do spawn, explosões sem destruir blocos, liga/desliga PvP, mensagens automáticas e boas-vindas, desempenho (TPS medido, entidades, itens soltos, limpeza com confirmação).
+- **Administração**: grupos de permissão (cargo base + ações extras), cópias de segurança dos dados (3 últimas, com verificação de integridade e restauração), ajuda **BedGuide** (primeiros passos montado a partir do estado real, como usar, perguntas frequentes, limitações).
+- **Menu principal em 10 categorias** com 10 logos próprias (novas: Comunidade, Sistemas, Personalização, Integrações, Jogador). **Jogador de teste** (NPC com a placa de rank) e prévia do chat em Personalização.
+- Integrações: tela com o estado do BedChat e do BedBridge (nada inventado: sem resposta aparece "sem resposta").
+
+**BedChat (novo, módulo opcional, API Beta)**: formato por variáveis (`{player}`, `{rank}`, `{glyph}`, `{clan}`...) global, por rank e por jogador; canais por prefixo (`!` global, `~` local, `#` clã, `$` equipe, `+` VIP, `?` ajuda, `*` anúncio); mensagens privadas (`/bedchat:msg`, `/bedchat:r`); menções; filtro de palavras; anti-spam e modo lento; silenciar com prazo; histórico. Configurado pelo painel.
+
+**BedBridge (novo, módulo opcional, só servidor dedicado)** + **serviço** `services/bedbridge`: chat e eventos do jogo para o Discord e do Discord para o jogo; webhook de pagamento assinado (HMAC) que entrega kit ou rank sem duplicar; diagnóstico de conexão no painel.
+
 ## BedPanel 1.2.0 - 2026-12-10
 Fase 2 da [Central de Administração](docs/CENTRAL.md): BedRanks.
 

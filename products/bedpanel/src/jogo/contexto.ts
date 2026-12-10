@@ -21,7 +21,7 @@ export const MANIFESTO: ManifestoModulo = {
   nome: "BedPanel",
   versao: VERSAO_PAINEL,
   contrato: 1,
-  capacidades: ["panel.administration", "panel.moderation", "panel.warps", "ranks.identity", "economy.zap", "clans", "shop"],
+  capacidades: ["panel.administration", "panel.moderation", "panel.warps", "ranks.identity", "economy.zap", "community.clans", "shop.store", "kits.manage"],
   integracoesOpcionais: ["chat.templates"],
 };
 

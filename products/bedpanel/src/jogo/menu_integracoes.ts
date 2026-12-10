@@ -1,10 +1,11 @@
 /** Integrações: BedChat (chat), BedBridge (Discord e pagamentos) e outros módulos BedHost. */
 import { system, type Player } from "@minecraft/server";
-import { EVENTO_CHAT_CONFIG, EVENTO_CHAT_MUTAR, EVENTO_PERGUNTA, EVENTO_PONTE_EVENTO } from "../../../../packages/contracts/src/index.ts";
+import { EVENTO_CHAT_MUTAR, EVENTO_PERGUNTA, EVENTO_PONTE_EVENTO } from "../../../../packages/contracts/src/index.ts";
 import { formatarData } from "../nucleo/texto.ts";
 import { agora, auditar, exigir, kv, modulos } from "./contexto.ts";
 import { entregasPendentes } from "../nucleo/loja.ts";
 import { erro, mensagem, menu, modal, novoModal, ok, type Botao } from "./ui.ts";
+import { pedirConfigChat } from "./menu_chat.ts";
 import { acharJogador, num } from "./util.ts";
 
 type Voltar = () => void | Promise<void>;
@@ -54,7 +55,7 @@ async function telaChat(p: Player, voltar: Voltar): Promise<void> {
     "BedChat",
     `§aInstalado.\n§7Estado: §f${e ? `${e.ativo ? "ativo" : "inativo"}, ${e.silenciados} silenciado(s) §8(${idade(e.recebidoEm)})` : "sem resposta ainda"}`,
     [
-      { texto: "Configurar o chat", icone: "config", ao: () => { system.sendScriptEvent(EVENTO_CHAT_CONFIG, p.id); } },
+      { texto: "Configurar o chat", icone: "config", ao: () => pedirConfigChat(p) },
       { texto: "Silenciar jogador", icone: "banir", ao: () => silenciar(p, voltar) },
     ],
     () => menuIntegracoes(p, voltar),

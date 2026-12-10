@@ -2,9 +2,17 @@
 
 Ferramentas para servidores **Minecraft Bedrock**, feitas para serem simples de usar e fáceis de auditar.
 
-> **Estado do projeto:** BedPanel 2.0.0. Os demais módulos do ecossistema (BedRanks, BedChat, BedOptimizer, BedGuide, BedLink) ainda **não existem**: estão só no [plano](docs/ROADMAP.md).
+> **Estado do projeto:** versão 2.0.0 com tudo implementado e coberto por testes automáticos (`npm test`). **Ainda não foi validado dentro do Minecraft**: use a lista de [docs/TESTES.md](docs/TESTES.md). Estrutura em [ARCHITECTURE.md](ARCHITECTURE.md); plano em [docs/CENTRAL.md](docs/CENTRAL.md).
 
-## BedPanel 1.0
+| Módulo | O que é | Precisa de |
+| --- | --- | --- |
+| **BedPanel** (`BedPanel_BP` + `BedPanel_RP` opcional) | Painel da equipe, menu do jogador, Zaps, kits, loja, clãs, eventos, missões, votações, tickets, ranks, proteção, backup, desempenho, ajuda | API estável, nada de Beta |
+| **BedChat** (`BedChat-2.0.0.mcpack`, opcional) | Chat com rank, clã, canais, privado, filtro, anti-spam, silêncio | "APIs Beta" ligadas no mundo |
+| **BedBridge** (`BedBridge-2.0.0.mcpack`, opcional) + serviço `services/bedbridge` | Chat e eventos para o Discord e de volta; entrega de pagamentos | Servidor dedicado, Beta, permissão `@minecraft/server-net`, serviço Node rodando |
+
+Cada módulo funciona sem os outros. Instalação dos opcionais: [docs/MODULOS.md](docs/MODULOS.md).
+
+## BedPanel
 
 Painel de administração dentro do jogo, com formulários nativos do Minecraft, em português do Brasil e tema azul-marinho.
 

@@ -3,7 +3,7 @@
  * mensagens automáticas, entregas, validade de ranks), clãs publicados em tags, boas-vindas e eventos para o Discord.
  */
 import { BlockTypes, Player, ScriptEventSource, system, world, type Entity } from "@minecraft/server";
-import { EVENTO_CHAT_STATUS, EVENTO_CLAS_TABELA, EVENTO_ENTREGA, EVENTO_PONTE_EVENTO, EVENTO_PONTE_STATUS, TAG_CLA } from "../../../../packages/contracts/src/index.ts";
+import { EVENTO_CHAT_CONFIG_ATUAL, EVENTO_CHAT_HISTORICO_RES, EVENTO_CHAT_STATUS, EVENTO_CLAS_TABELA, EVENTO_ENTREGA, EVENTO_PONTE_EVENTO, EVENTO_PONTE_STATUS, TAG_CLA } from "../../../../packages/contracts/src/index.ts";
 import * as aut from "../nucleo/automaticas.ts";
 import * as cla from "../nucleo/cla.ts";
 import { Limitador } from "../nucleo/comum.ts";
@@ -15,6 +15,8 @@ import * as prot from "../nucleo/protecao.ts";
 import * as vo from "../nucleo/votacoes.ts";
 import * as zap from "../nucleo/zap.ts";
 import { agora, kv, pode } from "./contexto.ts";
+import { abrirConfigChat, mostrarHistoricoChat } from "./menu_chat.ts";
+import { menuPersonalizacao } from "./menu_categorias.ts";
 import { estado } from "./menu_integracoes.ts";
 import { anunciarResultado } from "./menu_eventos.ts";
 import { processarEntregas } from "./menu_loja.ts";
@@ -183,6 +185,16 @@ export function iniciarSistemas(): void {
       } else if (e.id === EVENTO_CHAT_STATUS) {
         const d = JSON.parse(e.message) as { ativo?: boolean; silenciados?: number };
         estado.chat = { ativo: d.ativo === true, silenciados: Number(d.silenciados) || 0, recebidoEm: agora() };
+      } else if (e.id === EVENTO_CHAT_CONFIG_ATUAL) {
+        const d = JSON.parse(e.message) as { para?: unknown; config?: unknown };
+        const id = String(d.para ?? "");
+        void abrirConfigChat(id, d.config, () => {
+          const pl = world.getAllPlayers().find((j) => j.id === id);
+          return pl ? menuPersonalizacao(pl) : undefined;
+        });
+      } else if (e.id === EVENTO_CHAT_HISTORICO_RES) {
+        const d = JSON.parse(e.message) as { para?: unknown; itens?: { t: number; jogador: string; canal: string; texto: string }[] };
+        void mostrarHistoricoChat(String(d.para ?? ""), Array.isArray(d.itens) ? d.itens : []);
       } else if (e.id === EVENTO_ENTREGA) {
         const d = JSON.parse(e.message) as { id?: unknown; jogador?: unknown; produto?: unknown };
         const r = loja.enfileirarEntrega(kv, { id: String(d.id ?? ""), jogador: String(d.jogador ?? ""), produto: String(d.produto ?? "") });
