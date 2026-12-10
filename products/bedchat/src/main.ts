@@ -49,10 +49,22 @@ const C_CFG = "bc:cfg";
 const C_MUDO = "bc:mudo";
 const C_HIST = "bc:hist";
 
-let config: ConfigChat = sanearConfig(ler(kv, C_CFG, 1, configPadrao));
-let silencios: MapaSilencio = sanearMapa(ler(kv, C_MUDO, 1, () => ({})));
-let historico: EntradaHistorico[] = ler<EntradaHistorico[]>(kv, C_HIST, 1, () => []).filter((e) => typeof e?.t === "number" && typeof e.texto === "string").slice(-100);
+// Os dados ficam em propriedades dinâmicas do mundo, que NÃO podem ser lidas na carga do script (execução inicial): por isso começam
+// no padrão e são lidos em carregarDados(), quando o mundo termina de carregar.
+let config: ConfigChat = configPadrao();
+let silencios: MapaSilencio = {};
+let historico: EntradaHistorico[] = [];
 let historicoSujo = false;
+
+function carregarDados(): void {
+  try {
+    config = sanearConfig(ler(kv, C_CFG, 1, configPadrao));
+    silencios = sanearMapa(ler(kv, C_MUDO, 1, () => ({})));
+    historico = ler<EntradaHistorico[]>(kv, C_HIST, 1, () => []).filter((e) => typeof e?.t === "number" && typeof e.texto === "string").slice(-100);
+  } catch (e) {
+    console.warn(`[BedChat] não consegui ler os dados salvos (usando o padrão): ${e}`);
+  }
+}
 const anti = new AntiSpam();
 
 // tabelas publicadas pelo BedPanel
@@ -317,6 +329,7 @@ if (!sinal) {
 registrarComandos();
 system.afterEvents.scriptEventReceive.subscribe(aoReceberEvento);
 world.afterEvents.worldLoad.subscribe(() => {
+  carregarDados();
   anunciar();
   system.sendScriptEvent(EVENTO_PERGUNTA, ""); // pede a tabela de ranks e de clãs ao BedPanel
   publicarEstado();
