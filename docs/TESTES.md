@@ -27,3 +27,12 @@ A camada `jogo/` (formulários, eventos, comando, item) depende do jogo e **não
 - [ ] Reiniciar o mundo mantém banimentos, warps, fichas e configurações.
 
 Marque aqui apenas o que foi realmente conferido, com a data e o nome de quem testou.
+
+## 1.1.0 (fase 1)
+- [ ] Visão geral: abre pela primeira vez no hub principal; números batem com o jogo (online, recorde); a central de atenção mostra a denúncia aberta.
+- [ ] `/bedhost:denunciar` com outra conta: escolhe o jogador, escreve o motivo, recebe confirmação; a equipe online recebe o aviso no chat.
+- [ ] Denúncias no painel: abrir, resolver e rejeitar; aparece na auditoria; "Já analisadas" lista as encerradas.
+- [ ] Limites: a 4ª denúncia aberta e a repetida ao mesmo alvo em menos de 10 min são recusadas com mensagem clara.
+- [ ] Entradas e saídas: entrar e sair mostra as linhas + / - com o nome certo.
+- [ ] Reiniciar o servidor mantém recorde, denúncias e entradas/saídas (persistência).
+

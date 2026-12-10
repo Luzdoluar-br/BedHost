@@ -2,6 +2,14 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## BedPanel 1.1.0 - 2026-12-10
+Fase 1 da [Central de Administração](docs/CENTRAL.md).
+
+- **Visão geral** (primeira tela do painel): jogadores online e registrados, recorde, tempo do mundo ativo, banidos, central de atenção e atividade recente da equipe.
+- **Entradas e saídas**: histórico das últimas 60 entradas e saídas de jogadores.
+- **Denúncias**: qualquer jogador usa `/bedhost:denunciar` (escolhe o jogador e explica); a equipe é avisada e analisa no painel (resolver ou rejeitar, com registro na auditoria). Limites contra abuso: 3 abertas por jogador e 10 min entre denúncias ao mesmo alvo.
+- Novas permissões: `denuncias.ver` e `denuncias.resolver` (Moderador por padrão, ajustáveis).
+
 ## BedPanel 1.0.0 - 2026-12-10
 Primeira versão.
 

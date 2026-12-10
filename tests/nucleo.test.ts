@@ -206,3 +206,35 @@ test("warps: respeita o limite", () => {
   for (let i = 0; i < warps.MAXIMO_WARPS; i++) assert.equal(warps.criar(kv, `Warp ${i}`, i, 0, 0, "overworld").ok, true);
   assert.equal(warps.criar(kv, "Uma a mais", 0, 0, 0, "overworld").ok, false);
 });
+
+test("sessões: guarda as mais recentes e o recorde só sobe", async () => {
+  const s = await import("../products/bedpanel/src/nucleo/sessoes.ts");
+  const kv = new MemoriaKV();
+  for (let i = 0; i < s.MAX_SESSOES + 10; i++) s.registrar(kv, { t: i, id: "1", nome: `J${i}`, tipo: i % 2 ? "saiu" : "entrou" });
+  const r = s.recentes(kv, 5);
+  assert.equal(r.length, 5);
+  assert.equal(r[0]?.nome, `J${s.MAX_SESSOES + 9}`);
+  assert.equal(s.recentes(kv, 1000).length, s.MAX_SESSOES);
+  assert.equal(s.atualizarRecorde(kv, 3, 100), true);
+  assert.equal(s.atualizarRecorde(kv, 2, 200), false);
+  assert.deepEqual(s.recorde(kv), { pico: 3, em: 100 });
+});
+
+test("denúncias: regras de abuso, encerramento e limite", async () => {
+  const d = await import("../products/bedpanel/src/nucleo/denuncias.ts");
+  const kv = new MemoriaKV();
+  const base = { t: 1000, aid: "10", autor: "Ana", did: "20", alvo: "Beto", motivo: "xingou no chat" };
+  assert.equal(d.criar(kv, { ...base, did: "10" }).ok, false, "não denuncia a si mesmo");
+  assert.equal(d.criar(kv, { ...base, motivo: "ab" }).ok, false, "motivo curto");
+  const a = d.criar(kv, base);
+  assert.equal(a.ok, true);
+  assert.equal(d.criar(kv, { ...base, t: 2000 }).ok, false, "mesmo alvo em menos de 10 min");
+  assert.equal(d.criar(kv, { ...base, t: 1000 + d.INTERVALO_MESMO_ALVO + 1 }).ok, true, "depois do intervalo pode");
+  assert.equal(d.criar(kv, { ...base, did: "21", t: 5_000_000 }).ok, true);
+  assert.equal(d.criar(kv, { ...base, did: "22", t: 6_000_000 }).ok, false, "limite de abertas por autor");
+  assert.equal(d.contarAbertas(kv), 3);
+  assert.equal(d.encerrar(kv, 1, "resolvida", "Staff", 9)?.estado, "resolvida");
+  assert.equal(d.encerrar(kv, 1, "rejeitada", "Staff", 10), undefined, "já encerrada");
+  assert.equal(d.contarAbertas(kv), 2);
+  assert.equal(d.listar(kv, "resolvida").length, 1);
+});

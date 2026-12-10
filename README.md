@@ -2,7 +2,7 @@
 
 Ferramentas para servidores **Minecraft Bedrock**, feitas para serem simples de usar e fáceis de auditar.
 
-> **Estado do projeto:** BedPanel 1.0.0 (primeiro produto). Os demais módulos do ecossistema (BedRanks, BedChat, BedOptimizer, BedGuide, BedLink) ainda **não existem**: estão só no [plano](docs/ROADMAP.md).
+> **Estado do projeto:** BedPanel 1.1.0. Os demais módulos do ecossistema (BedRanks, BedChat, BedOptimizer, BedGuide, BedLink) ainda **não existem**: estão só no [plano](docs/ROADMAP.md).
 
 ## BedPanel 1.0
 
@@ -24,7 +24,7 @@ Funciona **sozinho**: não precisa de nenhum outro módulo. Quando outros módul
 
 ### Instalação
 
-1. Baixe `BedPanel-1.0.0.mcaddon` (veja [como conferir o arquivo](#verificando-os-arquivos)).
+1. Baixe `BedPanel-1.1.0.mcaddon` (veja [como conferir o arquivo](#verificando-os-arquivos)).
 2. Dê dois cliques: o Minecraft importa os dois packs (**BedPanel_BP** é o painel; **BedPanel_RP** são os ícones e é opcional).
 3. No mundo, ative os dois packs (em servidor dedicado, copie para `behavior_packs/` e `resource_packs/` e liste no `world_behavior_packs.json` e `world_resource_packs.json`).
 
@@ -72,7 +72,7 @@ Detalhes e modelo de ameaças: [SECURITY.md](SECURITY.md).
 npm install
 npm run check    # tipos (TypeScript estrito)
 npm test         # testes automatizados do núcleo e dos contratos
-npm run build    # gera dist/ (BedPanel-1.0.0.mcaddon, .mcpack e SHA256SUMS.txt)
+npm run build    # gera dist/ (BedPanel-1.1.0.mcaddon, .mcpack e SHA256SUMS.txt)
 node tools/instalar-dev.mjs "NomeDoMundo"   # copia os packs para um mundo do Windows para testar
 ```
 
@@ -83,7 +83,7 @@ Os ícones são gerados por `python tools/gerar_assets.py` (precisa de Pillow) e
 Cada release traz um `SHA256SUMS.txt`. No Windows (PowerShell):
 
 ```
-Get-FileHash BedPanel-1.0.0.mcaddon -Algorithm SHA256
+Get-FileHash BedPanel-1.1.0.mcaddon -Algorithm SHA256
 ```
 
 O valor precisa ser idêntico ao do `SHA256SUMS.txt` da mesma release. Para conferir se o instalado é o do release, compare o `scripts/main.js` do pack com o do arquivo baixado. Você também pode **gerar os arquivos você mesmo** com `npm run build` e comparar os hashes.

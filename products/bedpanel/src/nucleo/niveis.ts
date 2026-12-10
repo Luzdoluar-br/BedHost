@@ -58,6 +58,8 @@ export const ACOES = {
   "mod.expulsar": { nivel: 2, descricao: "Expulsar jogadores" },
   "mod.banir": { nivel: 3, descricao: "Banir jogadores" },
   "mod.desbanir": { nivel: 3, descricao: "Desbanir jogadores" },
+  "denuncias.ver": { nivel: 2, descricao: "Ver as denúncias dos jogadores" },
+  "denuncias.resolver": { nivel: 2, descricao: "Resolver ou rejeitar denúncias" },
   "mundo.hora": { nivel: 3, descricao: "Mudar a hora do mundo" },
   "mundo.clima": { nivel: 3, descricao: "Mudar o clima" },
   "mundo.spawn": { nivel: 3, descricao: "Definir o ponto de spawn" },

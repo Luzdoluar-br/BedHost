@@ -2,8 +2,10 @@
 import { CommandPermissionLevel, CustomCommandStatus, Player, ScriptEventSource, system, world, type CustomCommandOrigin, type CustomCommandResult } from "@minecraft/server";
 import { EVENTO_ANUNCIO, EVENTO_PERGUNTA } from "../../../../packages/contracts/src/index.ts";
 import { registrarEntrada, registrarMorte, somarTempo } from "../nucleo/jogadores.ts";
+import { atualizarRecorde, registrar as registrarSessao } from "../nucleo/sessoes.ts";
 import { MANIFESTO, agora, kv, modulos, nivelDe, pode } from "./contexto.ts";
 import { abrirPrincipal } from "./menu_principal.ts";
+import { denunciar } from "./menu_denuncias.ts";
 import { aplicarBanimentoSeHouver } from "./punicoes.ts";
 
 export const ITEM_PAINEL = "bedhost:painel";
@@ -11,6 +13,8 @@ const SALVAR_TEMPO_TICKS = 20 * 60;
 
 /** Quando cada jogador começou a contar tempo (ms). */
 const desde = new Map<string, number>();
+/** Nome de cada jogador online (o evento de saída só traz o ID). */
+const nomes = new Map<string, string>();
 
 function fecharTempo(id: string): void {
   const inicio = desde.get(id);
@@ -44,6 +48,15 @@ export function registrarNaInicializacao(): void {
         return { status: CustomCommandStatus.Success };
       },
     );
+    customCommandRegistry.registerCommand(
+      { name: "bedhost:denunciar", description: "Denuncia um jogador para a equipe do servidor", permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false },
+      (origem: CustomCommandOrigin): CustomCommandResult => {
+        const quem = origem.sourceEntity;
+        if (!(quem instanceof Player)) return { status: CustomCommandStatus.Failure, message: "Só jogadores podem denunciar." };
+        system.run(() => void denunciar(quem).catch((e) => console.warn(`[BedPanel] erro na denúncia: ${e}`)));
+        return { status: CustomCommandStatus.Success };
+      },
+    );
   });
 }
 
@@ -53,7 +66,9 @@ export function iniciar(): void {
     for (const p of world.getAllPlayers()) {
       registrarEntrada(kv, p.id, p.name, agora(), nivelDe(p));
       desde.set(p.id, agora());
+      nomes.set(p.id, p.name);
     }
+    atualizarRecorde(kv, world.getAllPlayers().length, agora());
     anunciar();
   });
 
@@ -62,6 +77,9 @@ export function iniciar(): void {
     try {
       registrarEntrada(kv, player.id, player.name, agora(), nivelDe(player));
       desde.set(player.id, agora());
+      nomes.set(player.id, player.name);
+      registrarSessao(kv, { t: agora(), id: player.id, nome: player.name, tipo: "entrou" });
+      atualizarRecorde(kv, world.getAllPlayers().length, agora());
       aplicarBanimentoSeHouver(player);
     } catch (e) {
       console.warn(`[BedPanel] entrada de ${player.name}: ${e}`);
@@ -71,6 +89,8 @@ export function iniciar(): void {
   world.afterEvents.playerLeave.subscribe(({ playerId }) => {
     fecharTempo(playerId);
     desde.delete(playerId);
+    registrarSessao(kv, { t: agora(), id: playerId, nome: nomes.get(playerId) ?? "?", tipo: "saiu" });
+    nomes.delete(playerId);
   });
 
   world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
