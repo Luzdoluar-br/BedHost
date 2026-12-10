@@ -114,6 +114,34 @@ export function lerParte(texto: string): ParteRede | undefined {
   return p;
 }
 
+/** Sufixo do evento que carrega uma mensagem grande em partes (ex.: "bedhost:ranks_tabela_p"). */
+export const SUFIXO_PARTES = "_p";
+/** Até este tamanho a mensagem vai inteira, no evento de sempre. */
+export const LIMITE_DIRETO = 1400;
+let sequenciaGrande = 0;
+
+/** Envia `texto` por script event; se for grande, divide em partes (o receptor junta com ReceptorGrande). */
+export function enviarGrande(enviar: (id: string, mensagem: string) => void, agendar: (fn: () => void, ticks: number) => void, evento: string, texto: string): void {
+  if (texto.length <= LIMITE_DIRETO) {
+    enviar(evento, texto);
+    return;
+  }
+  const id = `g${(Date.now() % 1_000_000_000).toString(36)}${(sequenciaGrande++).toString(36)}`;
+  partirTexto(id, texto, { rota: evento }).forEach((p, k) => agendar(() => enviar(evento + SUFIXO_PARTES, JSON.stringify(p)), 1 + k));
+}
+
+/** Lado que recebe: eventos comuns passam direto; partes são juntadas e entregues como o evento original. */
+export class ReceptorGrande {
+  private readonly remontador = new Remontador();
+  normalizar(id: string, mensagem: string, agora: number): { id: string; message: string } | undefined {
+    if (!id.endsWith(SUFIXO_PARTES)) return { id, message: mensagem };
+    const parte = lerParte(mensagem);
+    if (!parte) return undefined;
+    const m = this.remontador.receber(parte, agora);
+    return m?.rota ? { id: m.rota, message: m.texto } : undefined;
+  }
+}
+
 export interface MensagemRede {
   id: string;
   texto: string;

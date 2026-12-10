@@ -33,4 +33,6 @@ test("fumaça: ciclo de vida de jogadores e comandos sem exceção", async () =>
   const ouvido = (jogadores[0].recebidas as string[]).join("\n");
   assert.ok(ouvido.length > 0, "o dono não recebeu nenhuma mensagem em 3000 ticks");
   assert.ok(!/\[Scripting\]/.test(ouvido));
+  // um script event aceita pouco texto (~2 mil caracteres): nenhum evento dos módulos pode chegar perto disso
+  for (const [id, n] of Object.entries(mc.estado.maiorMensagem as Record<string, number>)) assert.ok(n < 1800, `${id} chegou a ${n} caracteres`);
 });

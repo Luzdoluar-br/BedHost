@@ -1,6 +1,6 @@
 /** Tela de configuração do BedChat dentro do painel. O BedChat manda a configuração atual; aqui se edita e devolve a nova (ele valida de novo). */
 import { system, world, type Player } from "@minecraft/server";
-import { EVENTO_CHAT_CONFIG, EVENTO_CHAT_CONFIG_NOVA, EVENTO_CHAT_HISTORICO } from "../../../../packages/contracts/src/index.ts";
+import { EVENTO_CHAT_CONFIG, EVENTO_CHAT_CONFIG_NOVA, EVENTO_CHAT_HISTORICO, enviarGrande } from "../../../../packages/contracts/src/index.ts";
 import { sanearConfig, formatoValido, FORMATO_PADRAO, type ConfigChat } from "../../../bedchat/src/nucleo/config.ts";
 import { listar as listarRanks } from "../nucleo/ranks.ts";
 import { formatarData } from "../nucleo/texto.ts";
@@ -20,7 +20,7 @@ export function pedirHistoricoChat(p: Player): void {
 }
 
 function salvar(p: Player, nova: ConfigChat, nota: string): void {
-  system.sendScriptEvent(EVENTO_CHAT_CONFIG_NOVA, JSON.stringify({ por: p.name, config: nova }));
+  enviarGrande((i, m) => system.sendScriptEvent(i, m), (fn, k) => void system.runTimeout(fn, k), EVENTO_CHAT_CONFIG_NOVA, JSON.stringify({ por: p.name, config: nova }));
   auditar(p, "integracoes.ver", "BedChat", nota, true);
   ok(p, "Configuração do chat enviada.");
 }

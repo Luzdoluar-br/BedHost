@@ -1,6 +1,6 @@
 /** Liga os ranks ao jogo: placa de nome, tag do rank e publicação da tabela para outros módulos. */
 import { system, world, type Player } from "@minecraft/server";
-import { EVENTO_RANKS_TABELA, TAG_RANK } from "../../../../packages/contracts/src/index.ts";
+import { EVENTO_RANKS_TABELA, TAG_RANK, enviarGrande } from "../../../../packages/contracts/src/index.ts";
 import { ID_PADRAO, nomeNaPlaca, rankEfetivo, tabelaPublica, type Rank } from "../nucleo/ranks.ts";
 import { agora, config, kv, nivelDe, nivelPorId } from "./contexto.ts";
 
@@ -31,7 +31,7 @@ export function aplicarRank(p: Player): void {
 }
 
 export function publicarTabela(): void {
-  system.sendScriptEvent(EVENTO_RANKS_TABELA, JSON.stringify(tabelaPublica(kv, config().glyphs)));
+  enviarGrande((i, m) => system.sendScriptEvent(i, m), (fn, k) => void system.runTimeout(fn, k), EVENTO_RANKS_TABELA, JSON.stringify(tabelaPublica(kv, config().glyphs)));
 }
 
 /** Depois de mexer em rank, configuração ou atribuição: atualiza todo mundo que está online e avisa outros módulos. */

@@ -3,7 +3,7 @@
  * mensagens automáticas, entregas, validade de ranks), clãs publicados em tags, boas-vindas e eventos para o Discord.
  */
 import { BlockTypes, Player, ScriptEventSource, system, world, type Entity } from "@minecraft/server";
-import { EVENTO_CHAT_CONFIG_ATUAL, EVENTO_CHAT_HISTORICO_RES, EVENTO_CHAT_STATUS, EVENTO_CLAS_TABELA, EVENTO_ENTREGA, EVENTO_ENTREGA_OK, EVENTO_PONTE_EVENTO, EVENTO_PONTE_STATUS, TAG_CLA } from "../../../../packages/contracts/src/index.ts";
+import { EVENTO_CHAT_CONFIG_ATUAL, EVENTO_CHAT_HISTORICO_RES, EVENTO_CHAT_STATUS, EVENTO_CLAS_TABELA, EVENTO_ENTREGA, EVENTO_ENTREGA_OK, EVENTO_PONTE_EVENTO, EVENTO_PONTE_STATUS, ReceptorGrande, TAG_CLA, enviarGrande } from "../../../../packages/contracts/src/index.ts";
 import * as aut from "../nucleo/automaticas.ts";
 import * as cla from "../nucleo/cla.ts";
 import { Limitador } from "../nucleo/comum.ts";
@@ -73,7 +73,7 @@ function sincronizarClas(): void {
   }
   if (tabela !== ultimaTabelaClas) {
     ultimaTabelaClas = tabela;
-    system.sendScriptEvent(EVENTO_CLAS_TABELA, tabela);
+    enviarGrande((i, m) => system.sendScriptEvent(i, m), (fn, k) => void system.runTimeout(fn, k), EVENTO_CLAS_TABELA, tabela);
   }
 }
 
@@ -177,8 +177,11 @@ export function iniciarSistemas(): void {
   system.runInterval(sincronizarClas, 20 * 5); // o clã novo aparece no chat em até 5 s
 
   // mensagens de outros módulos
-  system.afterEvents.scriptEventReceive.subscribe((e) => {
-    if (e.sourceType !== ScriptEventSource.Server) return;
+  const receptor = new ReceptorGrande();
+  system.afterEvents.scriptEventReceive.subscribe((bruto) => {
+    if (bruto.sourceType !== ScriptEventSource.Server) return;
+    const e = receptor.normalizar(bruto.id, bruto.message, Date.now());
+    if (!e) return;
     try {
       if (e.id === EVENTO_PONTE_STATUS) {
         const d = JSON.parse(e.message) as { ok?: boolean; latenciaMs?: number; erro?: string; discord?: boolean; ultimaTroca?: number; rede?: boolean };

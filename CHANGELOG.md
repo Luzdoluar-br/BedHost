@@ -27,6 +27,9 @@ Central de Administração completa (fases 2 a 5 do [plano](docs/CENTRAL.md)). B
 - Sem o BedNet, o BedBridge diz "sem rede" no painel em vez de falhar o carregamento.
 - Painel → Integrações mostra quais módulos estão presentes e quem fala com quem.
 - Instalador: `--com-rede` instala o BedNet.
+- **Correção:** o BedBridge respondia à pergunta "quem está aí?" com outra pergunta (laço infinito que travava o carregamento do mundo). Corrigido e coberto por testes com um jogo falso (`tests/barramento*.test.ts`: módulos juntos, cadeia Discord→BedNet→BedBridge→painel, chat com rank, fumaça com jogadores, regra de execução antecipada).
+- Mensagens grandes entre módulos (tabela de ranks/clãs, configuração e histórico do chat) agora são divididas em partes quando passam de ~1400 caracteres, para não estourar o limite do script event.
+- `/bedchat:canais` não lista mais o canal VIP para quem não é VIP.
 
 ### Correções da varredura geral (ainda 2.0.0)
 - Chat: canal da equipe e VIP só para quem pode.

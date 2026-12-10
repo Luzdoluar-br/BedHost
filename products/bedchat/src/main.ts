@@ -18,8 +18,10 @@ import {
   EVENTO_DISCORD_MSG,
   EVENTO_PERGUNTA,
   EVENTO_RANKS_TABELA,
+  ReceptorGrande,
   TAG_CLA,
   TAG_RANK,
+  enviarGrande,
   type ManifestoModulo,
 } from "../../../packages/contracts/src/index.ts";
 import { gravar, ler } from "../../bedpanel/src/nucleo/armazenamento.ts";
@@ -249,7 +251,7 @@ function registrarComandos(): void {
             "§f! §7global (padrão)",
             config.canais.local ? `§f${PREFIXOS.local} §7local (até ${config.canais.raioLocal} blocos)` : "",
             config.canais.cla ? `§f${PREFIXOS.cla} §7seu clã` : "",
-            config.canais.vip ? `§f${PREFIXOS.vip} §7VIP` : "",
+            config.canais.vip && (ehStaff(de) || temVip(de)) ? `§f${PREFIXOS.vip} §7VIP` : "",
             config.canais.ajuda ? `§f${PREFIXOS.ajuda} §7ajuda` : "",
             config.canais.staff && ehStaff(de) ? `§f${PREFIXOS.staff} §7equipe` : "",
             config.canais.anuncios && ehStaff(de) ? `§f${PREFIXOS.anuncios} §7anúncio` : "",
@@ -264,8 +266,11 @@ function registrarComandos(): void {
 }
 
 // ------------------------------------------------------------------ mensagens de outros módulos
-function aoReceberEvento(e: { id: string; message: string; sourceType: ScriptEventSource }): void {
-  if (e.sourceType !== ScriptEventSource.Server) return;
+const receptor = new ReceptorGrande();
+function aoReceberEvento(bruto: { id: string; message: string; sourceType: ScriptEventSource }): void {
+  if (bruto.sourceType !== ScriptEventSource.Server) return;
+  const e = receptor.normalizar(bruto.id, bruto.message, Date.now());
+  if (!e) return;
   try {
     switch (e.id) {
       case EVENTO_RANKS_TABELA: {
@@ -290,7 +295,7 @@ function aoReceberEvento(e: { id: string; message: string; sourceType: ScriptEve
         break;
       }
       case EVENTO_CHAT_CONFIG:
-        system.sendScriptEvent(EVENTO_CHAT_CONFIG_ATUAL, JSON.stringify({ para: e.message, config }));
+        enviarGrande((i, m) => system.sendScriptEvent(i, m), (fn, k) => void system.runTimeout(fn, k), EVENTO_CHAT_CONFIG_ATUAL, JSON.stringify({ para: e.message, config }));
         break;
       case EVENTO_CHAT_CONFIG_NOVA: {
         const d = JSON.parse(e.message) as { por?: unknown; config?: unknown };
@@ -311,7 +316,7 @@ function aoReceberEvento(e: { id: string; message: string; sourceType: ScriptEve
         break;
       }
       case EVENTO_CHAT_HISTORICO:
-        system.sendScriptEvent(EVENTO_CHAT_HISTORICO_RES, JSON.stringify({ para: e.message, itens: historico.slice(-40) }));
+        enviarGrande((i, m) => system.sendScriptEvent(i, m), (fn, k) => void system.runTimeout(fn, k), EVENTO_CHAT_HISTORICO_RES, JSON.stringify({ para: e.message, itens: historico.slice(-40) }));
         break;
     }
   } catch (err) {

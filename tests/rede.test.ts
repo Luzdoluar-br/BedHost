@@ -74,3 +74,42 @@ test("rede: só as rotas da lista branca passam", () => {
   for (const r of ["/mc/saude", "/mc/eventos", "/mc/pendentes", "/mc/ack"]) assert.ok(rotaRedeValida(r));
   for (const r of ["/", "/admin", "/mc/ack/../x", "http://evil/mc/ack", "", undefined, 5]) assert.equal(rotaRedeValida(r), false);
 });
+
+import { LIMITE_DIRETO, ReceptorGrande, SUFIXO_PARTES, enviarGrande } from "../packages/contracts/src/index.ts";
+
+function trafegar(evento: string, texto: string): { enviados: { id: string; m: string }[]; recebido?: { id: string; message: string } } {
+  const enviados: { id: string; m: string }[] = [];
+  const tarefas: (() => void)[] = [];
+  enviarGrande((id, m) => enviados.push({ id, m }), (fn) => tarefas.push(fn), evento, texto);
+  tarefas.forEach((f) => f());
+  const r = new ReceptorGrande();
+  let recebido;
+  for (const e of [...enviados].reverse()) recebido = r.normalizar(e.id, e.m, 0) ?? recebido; // fora de ordem
+  return { enviados, recebido };
+}
+
+test("mensagem grande: curta vai direta, no evento de sempre", () => {
+  const { enviados, recebido } = trafegar("bedhost:ranks_tabela", '{"ranks":[]}');
+  assert.equal(enviados.length, 1);
+  assert.equal(enviados[0]!.id, "bedhost:ranks_tabela");
+  assert.deepEqual(recebido, { id: "bedhost:ranks_tabela", message: '{"ranks":[]}' });
+});
+
+test("mensagem grande: tabela de clãs/ranks/configuração enorme é dividida, cada evento fica pequeno e volta igual ao original", () => {
+  const texto = JSON.stringify({ ranks: Array.from({ length: 30 }, (_, i) => ({ id: `rank-${i}`, nome: `Rank número ${i}`, cor: "9", glyph: 3, placa: 2, prefixo: "§9[Rank]§r " })) });
+  assert.ok(texto.length > LIMITE_DIRETO, `a tabela de teste precisa ser grande (${texto.length})`);
+  const { enviados, recebido } = trafegar("bedhost:ranks_tabela", texto);
+  assert.ok(enviados.length > 1);
+  for (const e of enviados) {
+    assert.equal(e.id, "bedhost:ranks_tabela" + SUFIXO_PARTES);
+    assert.ok(e.m.length < 1500, `parte com ${e.m.length} caracteres`);
+  }
+  assert.deepEqual(recebido, { id: "bedhost:ranks_tabela", message: texto });
+});
+
+test("mensagem grande: parte inválida ou incompleta não vira evento", () => {
+  const r = new ReceptorGrande();
+  assert.equal(r.normalizar("bedhost:x" + SUFIXO_PARTES, "lixo", 0), undefined);
+  const { enviados } = trafegar("bedhost:clas_tabela", "x".repeat(5000));
+  assert.equal(r.normalizar(enviados[0]!.id, enviados[0]!.m, 0), undefined, "só a primeira parte");
+});

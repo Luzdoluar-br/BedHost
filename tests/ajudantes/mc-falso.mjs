@@ -20,6 +20,7 @@ const estado = {
   limitePorTick: 3000,
   estourou: null,
   carregado: false,
+  maiorMensagem: {},
   config: {},
   jogadores: [],
   servidor: null,
@@ -51,6 +52,7 @@ const system = {
   sendScriptEvent: (id, message) => {
     estado.fila.push({ id, message: String(message), sourceType: "Server" });
     estado.porEvento[id] = (estado.porEvento[id] ?? 0) + 1;
+    estado.maiorMensagem[id] = Math.max(estado.maiorMensagem[id] ?? 0, String(message).length);
   },
 };
 /** No jogo real, ler o mundo antes do evento worldLoad ("execução antecipada") lança erro e o pack não carrega. */
