@@ -32,10 +32,11 @@ for (const [nome, caminho] of [["BP", "bp/manifest.json"], ["RP", "rp/manifest.j
 const ctx = readFileSync(join(produto, "src", "jogo", "contexto.ts"), "utf8");
 if (!ctx.includes(`VERSAO_PAINEL = "${versao}"`)) falhar(`VERSAO_PAINEL em contexto.ts precisa ser "${versao}".`);
 
-// 1b. módulos opcionais (BedChat e BedBridge): manifesto na mesma versão
+// 1b. módulos opcionais (BedChat, BedBridge e BedNet): manifesto na mesma versão
 const EXTRAS = [
   { pasta: "bedchat", nome: "BedChat", externos: ["@minecraft/server"] },
-  { pasta: "bedbridge", nome: "BedBridge", externos: ["@minecraft/server", "@minecraft/server-net", "@minecraft/server-admin"] },
+  { pasta: "bedbridge", nome: "BedBridge", externos: ["@minecraft/server"] },
+  { pasta: "bednet", nome: "BedNet", externos: ["@minecraft/server", "@minecraft/server-net", "@minecraft/server-admin"] },
 ];
 for (const x of EXTRAS) {
   const m = JSON.parse(readFileSync(join(raiz, "products", x.pasta, "bp", "manifest.json"), "utf8"));

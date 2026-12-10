@@ -12,11 +12,25 @@ type Voltar = () => void | Promise<void>;
 
 /** Último estado recebido da ponte e do chat (nada é inventado: sem mensagem, aparece "sem resposta"). */
 export const estado = {
-  ponte: undefined as undefined | { ok: boolean; latenciaMs: number; erro: string; discord: boolean; ultimaTroca: number; recebidoEm: number },
+  ponte: undefined as undefined | { ok: boolean; latenciaMs: number; erro: string; discord: boolean; ultimaTroca: number; rede: boolean; recebidoEm: number },
   chat: undefined as undefined | { ativo: boolean; silenciados: number; recebidoEm: number },
 };
 
 export const temModulo = (capacidade: string): boolean => modulos.listar().some((m) => m.capacidades.includes(capacidade));
+
+/** Quem está presente e quem conversa com quem (só o que realmente respondeu por script event). */
+function resumoLigacoes(): string {
+  const chat = temModulo("chat.templates");
+  const ponte = temModulo("bridge.discord") || temModulo("bridge.http");
+  const rede = temModulo("net.http");
+  const m = (ok: boolean, nome: string): string => `${ok ? "§a" : "§8"}${nome}`;
+  const l = [`§7Módulos: ${m(true, "BedPanel")}§7 · ${m(chat, "BedChat")}§7 · ${m(ponte, "BedBridge")}§7 · ${m(rede, "BedNet")} §8(verde = presente)`];
+  if (chat) l.push("§8Painel ↔ Chat: ranks, clãs, silenciar e configuração.");
+  if (chat && ponte) l.push("§8Chat → Bridge: mensagens vão ao Discord.");
+  if (ponte) l.push("§8Bridge → Painel: entregas de pagamentos.");
+  if (ponte && !rede) l.push("§eBedNet ausente: o BedBridge não alcança o serviço (normal no jogo comum; precisa de servidor dedicado).");
+  return l.join("\n");
+}
 
 export async function menuIntegracoes(p: Player, voltar: Voltar): Promise<void> {
   if (!exigir(p, "integracoes.ver")) return;
@@ -27,7 +41,7 @@ export async function menuIntegracoes(p: Player, voltar: Voltar): Promise<void> 
     { texto: `BedBridge (Discord)\n§8${ponte ? "§ainstalado" : "§7não instalado"}`, icone: "modulos", ao: () => telaPonte(p, voltar) },
     { texto: "Módulos encontrados", icone: "diagnostico", ao: () => listaModulos(p, voltar) },
   ];
-  await menu(p, "Integrações", "§7O BedPanel funciona sozinho. Chat e Discord são módulos opcionais que usam recursos Beta do jogo.", botoes, voltar, "hub", "integracoes");
+  await menu(p, "Integrações", `${resumoLigacoes()}\n\n§7O BedPanel funciona sozinho. Chat e Discord são módulos opcionais que usam recursos Beta do jogo.`, botoes, voltar, "hub", "integracoes");
 }
 
 async function listaModulos(p: Player, voltar: Voltar): Promise<void> {
@@ -98,14 +112,14 @@ async function telaPonte(p: Player, voltar: Voltar): Promise<void> {
         "§7• Recebe pagamentos confirmados e entrega kits e ranks",
         "§7• Envia entradas, saídas e eventos para o Discord",
         "",
-        "§8Precisa do serviço BedBridge rodando fora do jogo, dos recursos Beta ligados e de servidor dedicado (Bedrock Dedicated Server ou hospedagem que permita).",
+        "§8Precisa dos recursos Beta ligados. Para falar com o serviço (Discord/pagamentos) também precisa do BedNet e de servidor dedicado.",
       ].join("\n"),
       () => menuIntegracoes(p, voltar),
     );
   }
   const e = estado.ponte;
   const linhas = e
-    ? [`§7Ponte: ${e.ok ? "§aconectada" : "§cproblema"} §8(${idade(e.recebidoEm)})`, `§7Latência: §f${e.latenciaMs} ms`, `§7Discord: §f${e.discord ? "conectado" : "desconectado"}`, `§7Última troca de mensagens: §f${e.ultimaTroca ? formatarData(e.ultimaTroca) : "nenhuma"}`, e.erro ? `§cÚltimo erro: ${e.erro}` : ""]
+    ? [`§7Ponte: ${e.ok ? "§aconectada" : "§cproblema"} §8(${idade(e.recebidoEm)})`, `§7Rede (BedNet): §f${e.rede ? "presente" : "ausente"}`, `§7Latência: §f${e.latenciaMs} ms`, `§7Discord: §f${e.discord ? "conectado" : "desconectado"}`, `§7Última troca de mensagens: §f${e.ultimaTroca ? formatarData(e.ultimaTroca) : "nenhuma"}`, e.erro ? `§cÚltimo erro: ${e.erro}` : ""]
     : ["§7Sem resposta da ponte ainda. Se acabou de ligar o servidor, aguarde alguns segundos."];
   linhas.push(`§7Entregas externas na fila: §f${entregasPendentes(kv).length}`);
   await menu(

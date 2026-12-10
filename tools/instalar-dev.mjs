@@ -1,7 +1,8 @@
 // Instala os packs compilados (dist/) direto num mundo do Minecraft Bedrock para Windows, para testar.
 //   node tools/instalar-dev.mjs "NomeDoMundo" [--sem-visual]
 //   --com-chat:   também instala o BedChat (exige "APIs Beta" ligadas no mundo; sem elas o mundo mostra erro de pack).
-//   --com-ponte:  também instala o BedBridge (só funciona em servidor dedicado: o módulo de rede não existe no jogo comum).
+//   --com-ponte:  também instala o BedBridge (carrega em qualquer mundo com Beta; sem o BedNet ele só avisa "sem rede").
+//   --com-rede:   também instala o BedNet (faz as chamadas HTTP; só carrega em servidor dedicado: o jogo comum não tem o módulo de rede).
 //   --sem-visual: não instala (e remove, se houver) o pack BedPanel_RP. Use em mundos onde outro addon também muda os formulários
 //                 (só um pack pode sobrescrever ui/server_form.json; o que ficar por cima vence).
 // - Procura o mundo pelo nome (levelname.txt) em todas as pastas com.mojang conhecidas.
@@ -17,6 +18,7 @@ const nomeMundo = process.argv[2];
 const semVisual = process.argv.includes("--sem-visual");
 const comChat = process.argv.includes("--com-chat");
 const comPonte = process.argv.includes("--com-ponte");
+const comRede = process.argv.includes("--com-rede");
 if (!nomeMundo) {
   console.error('Uso: node tools/instalar-dev.mjs "NomeDoMundo"');
   process.exit(1);
@@ -113,7 +115,7 @@ if (semVisual) {
   ativar("world_resource_packs.json", rp.header.uuid, rp.header.version);
 }
 
-for (const [ativo, nome] of [[comChat, "BedChat"], [comPonte, "BedBridge"]]) {
+for (const [ativo, nome] of [[comChat, "BedChat"], [comPonte, "BedBridge"], [comRede, "BedNet"]]) {
   const src = join(raiz, "dist", `${nome}_BP`);
   if (!ativo) continue;
   if (!existsSync(src)) {

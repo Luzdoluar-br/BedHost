@@ -8,7 +8,7 @@ Ferramentas para servidores **Minecraft Bedrock**, feitas para serem simples de 
 | --- | --- | --- |
 | **BedPanel** (`BedPanel_BP` + `BedPanel_RP` opcional) | Painel da equipe, menu do jogador, Zaps, kits, loja, clãs, eventos, missões, votações, tickets, ranks, proteção, backup, desempenho, ajuda | API estável, nada de Beta |
 | **BedChat** (`BedChat-2.0.0.mcpack`, opcional) | Chat com rank, clã, canais, privado, filtro, anti-spam, silêncio | "APIs Beta" ligadas no mundo |
-| **BedBridge** (`BedBridge-2.0.0.mcpack`, opcional) + serviço `services/bedbridge` | Chat e eventos para o Discord e de volta; entrega de pagamentos | Servidor dedicado, Beta, permissão `@minecraft/server-net`, serviço Node rodando |
+| **BedBridge** (`BedBridge-2.0.0.mcpack`, opcional) + serviço `services/bedbridge` | Chat e eventos para o Discord e de volta; entrega de pagamentos | Beta; para falar com o serviço: **BedNet** (`BedNet-2.0.0.mcpack`), servidor dedicado, permissão `@minecraft/server-net` e o serviço Node rodando |
 
 Cada módulo funciona sem os outros. Instalação dos opcionais: [docs/MODULOS.md](docs/MODULOS.md).
 

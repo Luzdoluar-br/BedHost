@@ -50,6 +50,116 @@ export const EVENTO_CHAT_HISTORICO_RES = "bedhost:chat_historico_res";
 /** BedChat -> BedPanel: estado do chat (mensagem = JSON { ativo, silenciados }). */
 export const EVENTO_CHAT_STATUS = "bedhost:chat_status";
 
+/** BedBridge -> BedNet: pedido de rede em partes (mensagem = JSON ParteRede com rota/metodo na 1ª parte). */
+export const EVENTO_HTTP_REQ = "bedhost:http_req";
+/** BedNet -> BedBridge: resposta em partes (mensagem = JSON ParteRede com status/erro/ms). */
+export const EVENTO_HTTP_RES = "bedhost:http_res";
+
+/** Só estas rotas do serviço BedBridge podem ser chamadas pelo BedNet (nunca um caminho montado a partir de texto externo). */
+export const ROTAS_REDE = { saude: "/mc/saude", eventos: "/mc/eventos", pendentes: "/mc/pendentes", ack: "/mc/ack" } as const;
+export type RotaRede = (typeof ROTAS_REDE)[keyof typeof ROTAS_REDE];
+export const rotaRedeValida = (c: unknown): c is RotaRede => typeof c === "string" && (Object.values(ROTAS_REDE) as string[]).includes(c);
+
+/**
+ * Um script event carrega pouco texto (cerca de 2 mil caracteres), então pedidos e respostas de rede viajam em partes:
+ * { id, i (0..n-1), n, c (pedaço do texto) } e, conforme o sentido, rota/metodo (pedido) ou status/erro/ms (resposta).
+ */
+export interface ParteRede {
+  id: string;
+  i: number;
+  n: number;
+  c: string;
+  rota?: string;
+  metodo?: string;
+  status?: number;
+  erro?: string;
+  ms?: number;
+}
+
+/** Tamanho máximo do pedaço de texto por parte (o JSON da parte fica bem abaixo do limite mesmo com aspas escapadas). */
+export const TAMANHO_PARTE = 600;
+/** Máximo de partes de uma mensagem (~120 mil caracteres): acima disso é recusada. */
+export const MAX_PARTES = 200;
+export const RE_ID_REDE = /^[A-Za-z0-9_-]{4,40}$/;
+
+/** Corta o texto em partes. Texto vazio vira uma parte vazia (a resposta "sem corpo" também precisa chegar). */
+export function partirTexto(id: string, texto: string, extra: Partial<ParteRede> = {}): ParteRede[] {
+  const n = Math.max(1, Math.ceil(texto.length / TAMANHO_PARTE));
+  const partes: ParteRede[] = [];
+  for (let i = 0; i < n; i++) partes.push({ id, i, n, c: texto.slice(i * TAMANHO_PARTE, (i + 1) * TAMANHO_PARTE), ...(i === 0 ? extra : {}) });
+  return partes;
+}
+
+/** Valida uma parte recebida (vem de fora: nada é confiado). */
+export function lerParte(texto: string): ParteRede | undefined {
+  let d: unknown;
+  try {
+    d = JSON.parse(texto);
+  } catch {
+    return undefined;
+  }
+  if (typeof d !== "object" || d === null) return undefined;
+  const o = d as Record<string, unknown>;
+  if (typeof o.id !== "string" || !RE_ID_REDE.test(o.id)) return undefined;
+  if (!Number.isInteger(o.n) || !Number.isInteger(o.i)) return undefined;
+  const n = o.n as number;
+  const i = o.i as number;
+  if (n < 1 || n > MAX_PARTES || i < 0 || i >= n || typeof o.c !== "string" || o.c.length > TAMANHO_PARTE * 2) return undefined;
+  const p: ParteRede = { id: o.id, i, n, c: o.c };
+  if (typeof o.rota === "string") p.rota = o.rota;
+  if (typeof o.metodo === "string") p.metodo = o.metodo;
+  if (typeof o.status === "number" && Number.isFinite(o.status)) p.status = o.status;
+  if (typeof o.erro === "string") p.erro = o.erro.slice(0, 300);
+  if (typeof o.ms === "number" && Number.isFinite(o.ms)) p.ms = o.ms;
+  return p;
+}
+
+export interface MensagemRede {
+  id: string;
+  texto: string;
+  rota?: string;
+  metodo?: string;
+  status?: number;
+  erro?: string;
+  ms?: number;
+}
+
+/** Junta as partes (em qualquer ordem, com repetição) até a mensagem ficar completa. Pura: o tempo vem de fora. */
+export class Remontador {
+  private readonly abertas = new Map<string, { n: number; partes: Map<number, string>; meta: Partial<ParteRede>; desde: number }>();
+  constructor(private readonly validadeMs = 30_000, private readonly maxAbertas = 20) {}
+
+  /** Devolve a mensagem quando a última parte chega; senão undefined. */
+  receber(parte: ParteRede, agora: number): MensagemRede | undefined {
+    this.limpar(agora);
+    let a = this.abertas.get(parte.id);
+    if (a && a.n !== parte.n) {
+      this.abertas.delete(parte.id);
+      a = undefined;
+    }
+    if (!a) {
+      if (this.abertas.size >= this.maxAbertas) return undefined;
+      a = { n: parte.n, partes: new Map(), meta: {}, desde: agora };
+      this.abertas.set(parte.id, a);
+    }
+    a.partes.set(parte.i, parte.c);
+    if (parte.i === 0) a.meta = { rota: parte.rota, metodo: parte.metodo, status: parte.status, erro: parte.erro, ms: parte.ms };
+    if (a.partes.size < a.n) return undefined;
+    this.abertas.delete(parte.id);
+    let texto = "";
+    for (let i = 0; i < a.n; i++) texto += a.partes.get(i) ?? "";
+    return { id: parte.id, texto, ...a.meta };
+  }
+
+  limpar(agora: number): void {
+    for (const [id, a] of this.abertas) if (agora - a.desde > this.validadeMs) this.abertas.delete(id);
+  }
+
+  get emAndamento(): number {
+    return this.abertas.size;
+  }
+}
+
 export interface ManifestoModulo {
   /** Identificador estável: letras minúsculas, números e "-". Ex.: "bedpanel". */
   id: string;

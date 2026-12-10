@@ -2,9 +2,7 @@
 import { sanitizar } from "../../../bedpanel/src/nucleo/texto.ts";
 
 /** Só estas rotas do serviço são chamadas. O pack nunca monta um caminho a partir de texto vindo de fora. */
-export const ROTAS = { saude: "/mc/saude", eventos: "/mc/eventos", pendentes: "/mc/pendentes", ack: "/mc/ack" } as const;
-export type Rota = (typeof ROTAS)[keyof typeof ROTAS];
-export const caminhoValido = (c: string): c is Rota => (Object.values(ROTAS) as string[]).includes(c);
+export { ROTAS_REDE as ROTAS, rotaRedeValida as caminhoValido, type RotaRede as Rota } from "../../../../packages/contracts/src/index.ts";
 
 export interface ItemSaida {
   tipo: string;
@@ -112,7 +110,8 @@ export class Deduplicador {
 
 /** Texto curto e claro para o painel mostrar. */
 export function interpretarFalha(status: number, erro?: string): string {
-  if (erro === "sem_configuracao") return "Faltam bridge_url e bridge_auth na configuração do servidor.";
+  if (erro === "rede_ausente") return "O módulo BedNet não respondeu: instale o BedNet no servidor dedicado (ele faz as chamadas de rede).";
+  if (erro === "sem_configuracao") return "Faltam bridge_url e bridge_auth na configuração do BedNet.";
   if (status === 401 || status === 403) return "O serviço recusou o token (autenticação).";
   if (status === 404) return "Endereço do serviço errado (404).";
   if (status >= 500) return `O serviço respondeu com erro ${status}.`;

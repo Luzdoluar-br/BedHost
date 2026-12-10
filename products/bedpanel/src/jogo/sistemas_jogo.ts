@@ -181,8 +181,8 @@ export function iniciarSistemas(): void {
     if (e.sourceType !== ScriptEventSource.Server) return;
     try {
       if (e.id === EVENTO_PONTE_STATUS) {
-        const d = JSON.parse(e.message) as { ok?: boolean; latenciaMs?: number; erro?: string; discord?: boolean; ultimaTroca?: number };
-        estado.ponte = { ok: d.ok === true, latenciaMs: Number(d.latenciaMs) || 0, erro: String(d.erro ?? "").slice(0, 120), discord: d.discord === true, ultimaTroca: Number(d.ultimaTroca) || 0, recebidoEm: agora() };
+        const d = JSON.parse(e.message) as { ok?: boolean; latenciaMs?: number; erro?: string; discord?: boolean; ultimaTroca?: number; rede?: boolean };
+        estado.ponte = { ok: d.ok === true, latenciaMs: Number(d.latenciaMs) || 0, erro: String(d.erro ?? "").slice(0, 120), discord: d.discord === true, ultimaTroca: Number(d.ultimaTroca) || 0, rede: d.rede === true, recebidoEm: agora() };
       } else if (e.id === EVENTO_CHAT_STATUS) {
         const d = JSON.parse(e.message) as { ativo?: boolean; silenciados?: number };
         estado.chat = { ativo: d.ativo === true, silenciados: Number(d.silenciados) || 0, recebidoEm: agora() };

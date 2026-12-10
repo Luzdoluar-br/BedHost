@@ -1,24 +1,25 @@
 /**
  * BedBridge: leva o chat e os eventos do jogo ao serviço BedBridge (que fala com o Discord) e traz de volta as mensagens do Discord
- * e as entregas de pagamentos confirmados. Só funciona em servidor dedicado com os recursos Beta ligados e a permissão
- * "@minecraft/server-net" em config/default/permissions.json.
- *
- * Configuração no servidor (nunca no repositório):
- *   config/<uuid deste pack>/variables.json  {"bridge_url": "https://seu-servico.exemplo"}
- *   config/<uuid deste pack>/secrets.json    {"bridge_auth": "Bearer <token>"}
+ * e as entregas de pagamentos confirmados. Este pack NÃO usa a rede do jogo: pede cada chamada ao módulo BedNet por script event
+ * (bedhost:http_req / http_res). Por isso ele carrega em qualquer mundo; sem o BedNet (só servidor dedicado) fica avisando "sem rede".
+ * A configuração (bridge_url / bridge_auth) fica no BedNet.
  */
 import { ScriptEventSource, system, world } from "@minecraft/server";
-import { secrets, variables } from "@minecraft/server-admin";
-import { HttpRequest, HttpRequestMethod, http } from "@minecraft/server-net";
 import {
   EVENTO_ANUNCIO,
   EVENTO_CHAT_MSG,
   EVENTO_DISCORD_MSG,
   EVENTO_ENTREGA,
   EVENTO_ENTREGA_OK,
+  EVENTO_HTTP_REQ,
+  EVENTO_HTTP_RES,
   EVENTO_PERGUNTA,
   EVENTO_PONTE_EVENTO,
   EVENTO_PONTE_STATUS,
+  Remontador,
+  lerManifesto,
+  lerParte,
+  partirTexto,
   type ManifestoModulo,
 } from "../../../packages/contracts/src/index.ts";
 import { Deduplicador, FilaSaida, ROTAS, caminhoValido, interpretarFalha, itemDeEvento, validarPendentes, type Rota } from "./nucleo/ponte.ts";
@@ -26,8 +27,7 @@ import { Deduplicador, FilaSaida, ROTAS, caminhoValido, interpretarFalha, itemDe
 const VERSAO = "2.0.0";
 const MANIFESTO: ManifestoModulo = { id: "bedbridge", nome: "BedBridge", versao: VERSAO, contrato: 1, capacidades: ["bridge.http", "bridge.discord", "bridge.payments"], integracoesOpcionais: ["chat.templates"] };
 
-const TEMPO_LIMITE_SEG = 8;
-const LOTE = 20;
+const LOTE = 10;
 const fila = new FilaSaida(200);
 const vistos = new Deduplicador(500);
 
@@ -37,46 +37,46 @@ const confirmadas = new Set<string>();
 const repassadas = new Map<string, number>();
 const REENVIO_MS = 15_000;
 
-const estado = { ok: false, latenciaMs: 0, erro: "Ainda não tentou conectar.", discord: false, ultimaTroca: 0 };
+const estado = { ok: false, latenciaMs: 0, erro: "Ainda não tentou conectar.", discord: false, ultimaTroca: 0, rede: false };
 
-function configuracao(): { base: string; auth: string } | undefined {
-  try {
-    const base = variables.get("bridge_url");
-    const auth = secrets.get("bridge_auth");
-    if (typeof base === "string" && /^https?:\/\//.test(base) && typeof auth === "string" && auth) return { base: base.replace(/\/+$/, ""), auth };
-  } catch {
-    /* sem arquivos de configuração */
-  }
-  return undefined;
-}
+const remontador = new Remontador();
+const aguardando = new Map<string, (r: { status: number; corpo: string; erro?: string; ms: number }) => void>();
+let seq = 0;
+const ESPERA_REDE_MS = 15_000;
+/** O BedNet já se anunciou? (sem ele não há como falar com o serviço) */
+let redeVista = false;
 
-/** Faz uma chamada ao serviço. Nunca lança: devolve o status (0 = sem resposta) e o corpo. */
-async function chamar(rota: Rota, metodo: "GET" | "POST", corpo?: unknown): Promise<{ status: number; corpo: string; erro?: string; ms: number }> {
-  const cfg = configuracao();
-  if (!cfg) return { status: 0, corpo: "", erro: "sem_configuracao", ms: 0 };
-  if (!caminhoValido(rota)) return { status: 0, corpo: "", erro: "rota_invalida", ms: 0 };
-  const inicio = Date.now();
-  try {
-    const req = new HttpRequest(cfg.base + rota);
-    req.setMethod(metodo === "GET" ? HttpRequestMethod.Get : HttpRequestMethod.Post);
-    req.addHeader("Authorization", cfg.auth);
-    req.addHeader("Content-Type", "application/json");
-    req.timeout = TEMPO_LIMITE_SEG;
-    if (corpo !== undefined) req.setBody(JSON.stringify(corpo));
-    const res = await http.request(req);
-    return { status: res.status, corpo: res.body ?? "", ms: Date.now() - inicio };
-  } catch (e) {
-    return { status: 0, corpo: "", erro: String(e), ms: Date.now() - inicio };
-  }
+/** Faz uma chamada ao serviço PELO BedNet. Nunca lança: devolve o status (0 = sem resposta) e o corpo. */
+function chamar(rota: Rota, metodo: "GET" | "POST", corpo?: unknown): Promise<{ status: number; corpo: string; erro?: string; ms: number }> {
+  if (!caminhoValido(rota)) return Promise.resolve({ status: 0, corpo: "", erro: "rota_invalida", ms: 0 });
+  const id = `r${Date.now().toString(36)}${(seq++).toString(36)}`;
+  return new Promise((resolve) => {
+    const inicio = Date.now();
+    const timer = system.runTimeout(() => {
+      if (aguardando.delete(id)) resolve({ status: 0, corpo: "", erro: "rede_ausente", ms: Date.now() - inicio });
+    }, Math.round(ESPERA_REDE_MS / 50));
+    aguardando.set(id, (r) => {
+      system.clearRun(timer);
+      resolve(r);
+    });
+    const partes = partirTexto(id, corpo === undefined ? "" : JSON.stringify(corpo), { rota, metodo });
+    partes.forEach((p, k) => system.runTimeout(() => system.sendScriptEvent(EVENTO_HTTP_REQ, JSON.stringify(p)), 1 + k));
+  });
 }
 
 function publicarEstado(): void {
+  estado.rede = redeVista;
+  if (!redeVista) {
+    estado.ok = false;
+    estado.erro = interpretarFalha(0, "rede_ausente");
+    system.sendScriptEvent(EVENTO_PERGUNTA, ""); // o BedNet pode ter carregado depois: pede que se anuncie
+  }
   system.sendScriptEvent(EVENTO_PONTE_STATUS, JSON.stringify(estado));
 }
 
 let enviando = false;
 async function esvaziarFila(): Promise<void> {
-  if (enviando || fila.tamanho === 0) return;
+  if (enviando || !redeVista || fila.tamanho === 0) return;
   enviando = true;
   const lote = fila.tirar(LOTE);
   try {
@@ -102,7 +102,7 @@ async function esvaziarFila(): Promise<void> {
 
 let consultando = false;
 async function consultar(): Promise<void> {
-  if (consultando) return;
+  if (consultando || !redeVista) return;
   consultando = true;
   try {
     const r = await chamar(ROTAS.pendentes, "GET");
@@ -169,6 +169,13 @@ function aoReceber(e: { id: string; message: string; sourceType: ScriptEventSour
     } catch {
       /* ignora */
     }
+  } else if (e.id === EVENTO_HTTP_RES) {
+    const parte = lerParte(e.message);
+    const m = parte && aguardando.has(parte.id) ? remontador.receber(parte, Date.now()) : undefined;
+    if (m) aguardando.get(m.id)?.({ status: m.status ?? 0, corpo: m.texto, erro: m.erro, ms: m.ms ?? 0 });
+  } else if (e.id === EVENTO_ANUNCIO) {
+    const m = lerManifesto(e.message);
+    if (m?.capacidades.includes("net.http")) redeVista = true;
   } else if (e.id === EVENTO_PERGUNTA) {
     system.sendScriptEvent(EVENTO_ANUNCIO, JSON.stringify(MANIFESTO));
     publicarEstado();
@@ -178,7 +185,7 @@ function aoReceber(e: { id: string; message: string; sourceType: ScriptEventSour
 system.afterEvents.scriptEventReceive.subscribe(aoReceber);
 world.afterEvents.worldLoad.subscribe(() => {
   system.sendScriptEvent(EVENTO_ANUNCIO, JSON.stringify(MANIFESTO));
-  if (!configuracao()) console.warn("[BedBridge] Faltam bridge_url (variables.json) e bridge_auth (secrets.json). A ponte fica parada.");
+  system.sendScriptEvent(EVENTO_PERGUNTA, ""); // descobre o BedNet (se ele carregou antes, perdemos o anúncio dele)
   publicarEstado();
 });
 system.runInterval(() => void esvaziarFila(), 20 * 2);

@@ -2,7 +2,7 @@
   "format_version": 2,
   "header": {
     "name": "BedBridge (BedHost)",
-    "description": "Liga o chat e os eventos ao Discord e entrega pagamentos. Só servidor dedicado com recursos Beta.",
+    "description": "Liga o chat e os eventos ao Discord e entrega pagamentos. A rede fica no BedNet (servidor dedicado).",
     "uuid": "47d6065a-b72f-4dcb-a933-eefbab4cc8b7",
     "version": [
       2,
@@ -32,14 +32,6 @@
     {
       "module_name": "@minecraft/server",
       "version": "2.13.0-beta"
-    },
-    {
-      "module_name": "@minecraft/server-net",
-      "version": "1.0.0-beta"
-    },
-    {
-      "module_name": "@minecraft/server-admin",
-      "version": "1.0.0-beta"
     }
   ],
   "metadata": {

@@ -60,11 +60,12 @@ test("ponte: deduplicador e mensagens de falha", () => {
   assert.match(interpretarFalha(401), /token/);
   assert.match(interpretarFalha(0), /Sem conexão/);
   assert.match(interpretarFalha(0, "sem_configuracao"), /bridge_url/);
+  assert.match(interpretarFalha(0, "rede_ausente"), /BedNet/);
   assert.match(interpretarFalha(500), /500/);
 });
 
 // ------------------------------------------------------------------ manifestos
-test("manifestos: BedPanel, BedChat e BedBridge anunciam capacidades válidas", () => {
+test("manifestos: BedPanel, BedChat, BedBridge e BedNet anunciam capacidades válidas", () => {
   const ler = (arq: string, nome: string): string => {
     const t = readFileSync(arq, "utf8");
     const m = new RegExp(`${nome}[^\\[]*\\[([^\\]]*)\\]`).exec(t);
@@ -75,6 +76,7 @@ test("manifestos: BedPanel, BedChat e BedBridge anunciam capacidades válidas", 
     ["products/bedpanel/src/jogo/contexto.ts", "bedpanel", "BedPanel"],
     ["products/bedchat/src/main.ts", "bedchat", "BedChat"],
     ["products/bedbridge/src/main.ts", "bedbridge", "BedBridge"],
+    ["products/bednet/src/main.ts", "bednet", "BedNet"],
   ];
   for (const [arq, id, nome] of casos) {
     const caps = JSON.parse(ler(arq, "capacidades"));

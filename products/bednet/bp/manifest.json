@@ -1,0 +1,51 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "BedNet (BedHost)",
+    "description": "Rede do BedBridge: faz as chamadas HTTP ao servico. So servidor dedicado com recursos Beta.",
+    "uuid": "dc1d6fec-a077-4bc7-aa89-364b7ad0157a",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      50
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "f4a317ad-e86e-4e4c-94a2-a07e49764f3b",
+      "version": [
+        2,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.13.0-beta"
+    },
+    {
+      "module_name": "@minecraft/server-net",
+      "version": "1.0.0-beta"
+    },
+    {
+      "module_name": "@minecraft/server-admin",
+      "version": "1.0.0-beta"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "BedHost"
+    ],
+    "url": "https://github.com/Luzdoluar-br/BedHost"
+  }
+}

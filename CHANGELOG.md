@@ -22,6 +22,12 @@ Central de Administração completa (fases 2 a 5 do [plano](docs/CENTRAL.md)). B
 
 **BedBridge (novo, módulo opcional, só servidor dedicado)** + **serviço** `services/bedbridge`: chat e eventos do jogo para o Discord e do Discord para o jogo; webhook de pagamento assinado (HMAC) que entrega kit ou rank sem duplicar; diagnóstico de conexão no painel.
 
+### Todos os módulos conversam entre si (ainda 2.0.0)
+- **BedNet (novo pack)**: passou a ser a única peça que usa `@minecraft/server-net`/`server-admin` (só servidor dedicado). O **BedBridge** não depende mais deles e **carrega em qualquer mundo** com Beta ligado; pede as chamadas HTTP ao BedNet por script event (`bedhost:http_req`/`http_res`, em partes de ~600 caracteres, só rotas `/mc/*`). A configuração `bridge_url`/`bridge_auth` agora fica no BedNet.
+- Sem o BedNet, o BedBridge diz "sem rede" no painel em vez de falhar o carregamento.
+- Painel → Integrações mostra quais módulos estão presentes e quem fala com quem.
+- Instalador: `--com-rede` instala o BedNet.
+
 ### Correções da varredura geral (ainda 2.0.0)
 - Chat: canal da equipe e VIP só para quem pode.
 - Kits: itens que não empilham até 64 (espada, pérola) entregues e copiados do inventário corretamente.
