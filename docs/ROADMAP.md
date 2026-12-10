@@ -1,6 +1,6 @@
 # Roadmap
 
-Só o **BedPanel 1.0** existe. O resto é plano, sem data, e pode mudar.
+Só o **BedPanel 1.0** existe. O resto é plano, sem data, e pode mudar. O escopo completo da Central de Administração (um único addon, Zap como moeda, classificação nativo/condicional/externo e fases) está em [CENTRAL.md](CENTRAL.md).
 
 | Módulo | Para quê | Observação |
 | --- | --- | --- |
