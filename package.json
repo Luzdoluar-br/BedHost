@@ -13,7 +13,7 @@
   "devDependencies": {
     "@minecraft/server": "2.10.0",
     "@minecraft/server-ui": "2.2.0",
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "fflate": "^0.8.4",
     "tsx": "^4.19.0",
