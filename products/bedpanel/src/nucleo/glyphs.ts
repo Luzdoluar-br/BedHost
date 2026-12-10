@@ -3,7 +3,7 @@
  * O código de cada um é U+E600 + posição na lista. A ORDEM precisa bater com tools/gerar_assets.py (conferido no build).
  * O jogo só mostra a etiqueta se o jogador tem o BedPanel_RP; sem ele aparece um quadradinho, por isso os glyphs podem ser desligados nas configurações.
  */
-export const GLYPHS = ["dono", "ceo", "dir", "adm", "mod", "ajud", "vip", "vipmais", "mvp", "dev", "staff", "build", "yt", "pro", "jog", "novo", "iespada", "icoroa", "idiamante", "iestrela", "iescudo", "imartelo", "icoracao", "iouro", "iraio", "ichama", "ilivro", "ispada"] as const;
+export const GLYPHS = ["dono", "ceo", "dir", "adm", "mod", "ajud", "vip", "vipmais", "mvp", "dev", "staff", "build", "yt", "pro", "jog", "novo", "iespada", "icoroa", "idiamante", "iestrela", "iescudo", "imartelo", "icoracao", "iouro", "iraio", "ichama", "ilivro", "ispada", "membro"] as const;
 export type NomeGlyph = (typeof GLYPHS)[number];
 
 /** Texto de cada etiqueta (é o que aparece desenhado no jogo). */
@@ -36,7 +36,13 @@ export const ROTULO_GLYPH: Record<NomeGlyph, string> = {
   ichama: "Símbolo: chama",
   ilivro: "Símbolo: livro",
   ispada: "Símbolo: espada de ferro",
+  membro: "MEMBRO",
 };
+
+/** Símbolos (desenhos) e placas (palavra numa plaquinha colorida): o cargo pode ter os dois. Os símbolos começam com "i". */
+const ehSimbolo = (n: NomeGlyph): boolean => n.startsWith("i");
+export const SIMBOLOS: readonly NomeGlyph[] = GLYPHS.filter(ehSimbolo);
+export const PLACAS: readonly NomeGlyph[] = GLYPHS.filter((n) => !ehSimbolo(n));
 
 const BASE = 0xe600;
 

@@ -270,7 +270,7 @@ function aoReceberEvento(e: { id: string; message: string; sourceType: ScriptEve
     switch (e.id) {
       case EVENTO_RANKS_TABELA: {
         const d = JSON.parse(e.message) as { ranks?: unknown; padrao?: unknown };
-        if (Array.isArray(d.ranks)) ranks = { ranks: d.ranks.filter((r): r is RankInfo => typeof r?.id === "string" && typeof r.nome === "string" && typeof r.cor === "string").slice(0, 40), padrao: typeof d.padrao === "string" ? d.padrao : "jogador" };
+        if (Array.isArray(d.ranks)) ranks = { ranks: d.ranks.filter((r): r is RankInfo => typeof r?.id === "string" && typeof r.nome === "string" && typeof r.cor === "string").map((r) => ({ ...r, placa: typeof r.placa === "string" ? r.placa : "" })).slice(0, 40), padrao: typeof d.padrao === "string" ? d.padrao : "jogador" };
         break;
       }
       case EVENTO_CLAS_TABELA: {

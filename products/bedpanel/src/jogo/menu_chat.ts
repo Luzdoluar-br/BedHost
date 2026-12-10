@@ -8,7 +8,7 @@ import { auditar, exigir, kv } from "./contexto.ts";
 import { erro, mensagem, menu, modal, novoModal, ok } from "./ui.ts";
 
 type Voltar = () => void | Promise<void>;
-const VARS = "{player} {rank} {glyph} {rankcolor} {prefix} {message} {clan} {world} {time}";
+const VARS = "{player} {rank} {glyph} {tag} {rankcolor} {prefix} {message} {clan} {world} {time}";
 
 /** Pede a configuração ao BedChat; a resposta chega por script event e abre a tela (ver abrirConfigChat). */
 export function pedirConfigChat(p: Player): void {

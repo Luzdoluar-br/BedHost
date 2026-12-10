@@ -2,9 +2,9 @@
 import { sanitizar } from "../../../bedpanel/src/nucleo/texto.ts";
 
 /** Símbolo do rank, [CARGO] colorido, nome e a mensagem. Sem {glyph} o símbolo não aparece. */
-export const FORMATO_PADRAO = "{glyph} {rankcolor}[{rank}]§r {player} §8»§r {message}";
-/** Formato padrão da versão anterior: quem nunca mudou o formato recebe o novo. */
-const FORMATO_ANTIGO = "{rankcolor}[{rank}]§r {player} §8»§r {message}";
+export const FORMATO_PADRAO = "{glyph} {tag} {player} §8»§r {message}";
+/** Formatos padrão de versões anteriores: quem nunca mudou o formato recebe o novo. */
+const FORMATOS_ANTIGOS = ["{rankcolor}[{rank}]§r {player} §8»§r {message}", "{glyph} {rankcolor}[{rank}]§r {player} §8»§r {message}"];
 
 export interface ConfigChat {
   /** Desligado: o chat volta ao vanilla (o módulo não mexe em nada). */
@@ -69,7 +69,7 @@ export function sanearConfig(bruto: unknown): ConfigChat {
   const palavras = Array.isArray(f.palavras) ? f.palavras.filter((x): x is string => typeof x === "string").map((x) => sanitizar(x, 24).toLowerCase()).filter((x) => x.length >= 2).slice(0, 200) : p.filtro.palavras;
   return {
     ativo: bool(b.ativo, p.ativo),
-    formato: formatoValido(b.formato) && b.formato !== FORMATO_ANTIGO ? b.formato : p.formato,
+    formato: formatoValido(b.formato) && !FORMATOS_ANTIGOS.includes(b.formato) ? b.formato : p.formato,
     formatosPorRank: mapaDeFormatos(b.formatosPorRank, /^[a-z0-9-]{1,24}$/, false),
     formatosPorJogador: mapaDeFormatos(b.formatosPorJogador, /^[^\s§]{1,32}$/, true),
     canais: {

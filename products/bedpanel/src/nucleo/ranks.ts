@@ -14,6 +14,8 @@ export interface Rank {
   cor: string;
   /** Posição na lista GLYPHS, ou null para nenhum. */
   glyph: number | null;
+  /** Placa com o nome do cargo desenhada em pixel art (posição na lista GLYPHS), ou null para usar o nome em texto. */
+  placa: number | null;
   /** Texto curto antes do nome, ex.: "[VIP]". */
   prefixo: string;
 }
@@ -49,19 +51,19 @@ const iconeDe = (nome: (typeof GLYPHS)[number]): number => GLYPHS.indexOf(nome);
 /** Ranks de exemplo (editáveis e apagáveis, menos o padrão). Do mais alto para o mais baixo. */
 export function ranksIniciais(): Rank[] {
   return [
-    { id: "dono", nome: "Dono", cor: "6", glyph: iconeDe("icoroa"), prefixo: "" },
-    { id: "ceo", nome: "CEO", cor: "9", glyph: iconeDe("idiamante"), prefixo: "" },
-    { id: "diretor", nome: "Diretor", cor: "5", glyph: iconeDe("iestrela"), prefixo: "" },
-    { id: "administrador", nome: "Administrador", cor: "c", glyph: iconeDe("iescudo"), prefixo: "" },
-    { id: "moderador", nome: "Moderador", cor: "b", glyph: iconeDe("imartelo"), prefixo: "" },
-    { id: "ajudante", nome: "Ajudante", cor: "a", glyph: iconeDe("icoracao"), prefixo: "" },
-    { id: "vip", nome: "VIP", cor: "e", glyph: iconeDe("iouro"), prefixo: "" },
-    PADRAO,
+    { id: "dono", nome: "Dono", cor: "6", glyph: iconeDe("icoroa"), placa: iconeDe("dono"), prefixo: "" },
+    { id: "ceo", nome: "CEO", cor: "9", glyph: iconeDe("idiamante"), placa: iconeDe("ceo"), prefixo: "" },
+    { id: "diretor", nome: "Diretor", cor: "5", glyph: iconeDe("iestrela"), placa: iconeDe("dir"), prefixo: "" },
+    { id: "administrador", nome: "Administrador", cor: "c", glyph: iconeDe("iescudo"), placa: iconeDe("adm"), prefixo: "" },
+    { id: "moderador", nome: "Moderador", cor: "b", glyph: iconeDe("imartelo"), placa: iconeDe("mod"), prefixo: "" },
+    { id: "ajudante", nome: "Ajudante", cor: "a", glyph: iconeDe("icoracao"), placa: iconeDe("ajud"), prefixo: "" },
+    { id: "vip", nome: "VIP", cor: "e", glyph: iconeDe("iouro"), placa: iconeDe("vip"), prefixo: "" },
+    { ...PADRAO },
   ];
 }
 
 /** Rank que todo mundo tem (id interno "jogador", nome "Membro", espada azul). */
-const PADRAO: Rank = { id: ID_PADRAO, nome: "Membro", cor: "9", glyph: GLYPHS.indexOf("iespada"), prefixo: "" };
+const PADRAO: Rank = { id: ID_PADRAO, nome: "Membro", cor: "9", glyph: GLYPHS.indexOf("iespada"), placa: GLYPHS.indexOf("membro"), prefixo: "" };
 
 /** Ranks de exemplo da versão anterior (etiquetas de texto): se o dono nunca mexeu neles, passam para os símbolos novos. */
 const ANTIGOS: Record<string, { nome: string; glyph: string; novo: string }> = {
@@ -74,20 +76,27 @@ const ANTIGOS: Record<string, { nome: string; glyph: string; novo: string }> = {
   vip: { nome: "VIP", glyph: "vip", novo: "iouro" },
 };
 function atualizarExemplos(lista: Rank[]): Rank[] {
-  return lista.map((r) => {
+  return lista.map((bruto) => {
+    const r: Rank = { ...bruto, placa: bruto.placa ?? null }; // rank salvo antes das placas
     if (r.id === ID_PADRAO && r.nome === "Jogador" && r.glyph === null && r.cor === "f" && r.prefixo === "") return { ...PADRAO };
+    if (r.id === ID_PADRAO && r.nome === "Membro" && r.placa === null && r.prefixo === "") return { ...r, placa: PADRAO.placa };
     const a = ANTIGOS[r.id];
-    if (a && r.nome === a.nome && r.glyph === GLYPHS.indexOf(a.glyph as (typeof GLYPHS)[number]) && r.prefixo === "") return { ...r, glyph: GLYPHS.indexOf(a.novo as (typeof GLYPHS)[number]) };
-    return r;
+    if (!a || r.nome !== a.nome || r.prefixo !== "" || r.placa !== null) return r;
+    const rotulo = GLYPHS.indexOf(a.glyph as (typeof GLYPHS)[number]);
+    const simbolo = GLYPHS.indexOf(a.novo as (typeof GLYPHS)[number]);
+    // exemplo que o dono não mexeu: etiqueta de texto antiga ou símbolo novo -> símbolo + placa
+    return r.glyph === rotulo || r.glyph === simbolo ? { ...r, glyph: simbolo, placa: rotulo } : r;
   });
 }
+
+const indiceOuNulo = (v: unknown): boolean => v === null || (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < GLYPHS.length);
 
 function rankValido(r: unknown): r is Rank {
   if (typeof r !== "object" || r === null) return false;
   const x = r as Record<string, unknown>;
   return (
     typeof x.id === "string" && /^[a-z0-9-]{1,24}$/.test(x.id) && typeof x.nome === "string" && x.nome.length > 0 && typeof x.cor === "string" && CODIGOS.has(x.cor) &&
-    (x.glyph === null || (typeof x.glyph === "number" && Number.isInteger(x.glyph) && x.glyph >= 0 && x.glyph < GLYPHS.length)) && typeof x.prefixo === "string"
+    indiceOuNulo(x.glyph) && (x.placa === undefined || indiceOuNulo(x.placa)) && typeof x.prefixo === "string"
   );
 }
 
@@ -107,17 +116,21 @@ export interface DadosRank {
   nome: string;
   cor: string;
   glyph: number | null;
+  /** Placa do cargo (opcional). */
+  placa?: number | null;
   prefixo: string;
 }
 
 export type Resultado<T = undefined> = { ok: true; valor: T } | { ok: false; motivo: string };
 
-function limpar(d: DadosRank): DadosRank | string {
+function limpar(d: DadosRank): Required<DadosRank> | string {
   const nome = sanitizar(d.nome, 20);
   if (nome.length < 2) return "O nome precisa ter pelo menos 2 letras.";
   if (!CODIGOS.has(d.cor)) return "Cor inválida.";
   if (d.glyph !== null && !caractereDoGlyph(d.glyph)) return "Glyph inválido.";
-  return { nome, cor: d.cor, glyph: d.glyph, prefixo: sanitizar(d.prefixo, 10) };
+  const placa = d.placa ?? null;
+  if (placa !== null && !caractereDoGlyph(placa)) return "Placa inválida.";
+  return { nome, cor: d.cor, glyph: d.glyph, placa, prefixo: sanitizar(d.prefixo, 10) };
 }
 
 function idLivre(lista: Rank[], nome: string): string {
@@ -160,7 +173,7 @@ export function duplicar(kv: KV, id: string): Resultado<Rank> {
   let nome = `${r.nome} 2`.slice(0, 20);
   const lista = listar(kv);
   for (let i = 3; nomeEmUso(lista, nome); i++) nome = `${r.nome.slice(0, 17)} ${i}`;
-  return criar(kv, { nome, cor: r.cor, glyph: r.glyph, prefixo: r.prefixo });
+  return criar(kv, { nome, cor: r.cor, glyph: r.glyph, placa: r.placa, prefixo: r.prefixo });
 }
 
 /** Apaga um rank. Quem tinha esse rank volta ao rank padrão. O rank padrão não pode ser apagado. */
@@ -257,6 +270,6 @@ export function nomeNaPlaca(r: Rank, nomeJogador: string, comGlyph: boolean): st
 }
 
 /** Tabela pública dos ranks, enviada a outros módulos (BedChat) por script event. Só dados de exibição. */
-export function tabelaPublica(kv: KV): { ranks: { id: string; nome: string; cor: string; glyph: string; prefixo: string }[]; padrao: string } {
-  return { ranks: listar(kv).map((r) => ({ id: r.id, nome: r.nome, cor: r.cor, glyph: caractereDoGlyph(r.glyph), prefixo: r.prefixo })), padrao: ID_PADRAO };
+export function tabelaPublica(kv: KV, comGlyph = true): { ranks: { id: string; nome: string; cor: string; glyph: string; placa: string; prefixo: string }[]; padrao: string } {
+  return { ranks: listar(kv).map((r) => ({ id: r.id, nome: r.nome, cor: r.cor, glyph: comGlyph ? caractereDoGlyph(r.glyph) : "", placa: comGlyph ? caractereDoGlyph(r.placa) : "", prefixo: r.prefixo })), padrao: ID_PADRAO };
 }

@@ -27,7 +27,7 @@ export function aplicarRank(p: Player): void {
 }
 
 export function publicarTabela(): void {
-  system.sendScriptEvent(EVENTO_RANKS_TABELA, JSON.stringify(tabelaPublica(kv)));
+  system.sendScriptEvent(EVENTO_RANKS_TABELA, JSON.stringify(tabelaPublica(kv, config().glyphs)));
 }
 
 /** Depois de mexer em rank, configuração ou atribuição: atualiza todo mundo que está online e avisa outros módulos. */

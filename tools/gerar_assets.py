@@ -598,12 +598,13 @@ GLYPH_ARTE = {
     "ichama": ("@chama", (235, 110, 30), None),
     "ilivro": ("@livro", (120, 80, 200), None),
     "ispada": ("@espada", (210, 215, 225), None),
+    "membro": ("MEMBRO", (60, 130, 240), CLARO_TXT),
 }
 GLYPH_CELULA = 32
 
 # Símbolos (9x9, com contorno): K contorno, M cor principal, L brilho, D sombra, Y ouro, B madeira.
 ICONE_FORMAS = {
-    "espada": ["....K....", "...KLK...", "...KLK...", "...KMK...", "...KMK...", ".KKKMKKK.", ".KYYYYYK.", "...KBK...", "...KKK..."],
+    "espada": ["......KLM", ".....KLMK", ".K..KLMK.", "KDKKLMK..", ".KDLMK...", "..KDK....", ".KDKDK...", "KDK.KDK..", "DK...K..."],  # diagonal, toda azul (guarda e cabo na sombra)
     "coroa": [".........", "K...K...K", "KK.KYK.KK", "KYKKYKKYK", "KYYYYYYYK", "KYLYYYLYK", "KYYYYYYYK", "KDDDDDDDK", "KKKKKKKKK"],
     "diamante": [".........", "..KKKKK..", ".KLMMMMK.", "KLMMLMMMK", "KKKKKKKKK", ".KMMMMMK.", "..KMMMK..", "...KMK...", "....K...."],
     "estrela": ["....K....", "...KMK...", "...KMK...", "KKKKLMKKK", "KMMMMMMMK", ".KMMMMMK.", ".KMMKMMK.", "KMMK.KMMK", "KKK...KKK"],
@@ -637,7 +638,8 @@ def glyph_celula(texto, fill, fg):
         return icone_celula(texto[1:], fill)
     letras = [FONTE_3X5[c] for c in texto]
     larg_texto = sum(len(l[0]) for l in letras) + (len(letras) - 1)
-    w, h = larg_texto + 6, 9  # contorno 1 + folga 2 de cada lado; 5 de letra + 2 de folga + contorno em cima e embaixo
+    folga = 3 if larg_texto + 6 <= GLYPH_CELULA else 2  # contorno 1 + folga 2 de cada lado (1 se a palavra for longa)
+    w, h = larg_texto + 2 * folga, 9
     assert w <= GLYPH_CELULA, f"etiqueta {texto} larga demais"
     im = Image.new("RGBA", (w, h), CONTORNO_GLYPH + (255,))
     d = ImageDraw.Draw(im)
@@ -645,7 +647,7 @@ def glyph_celula(texto, fill, fg):
     # cantos arredondados: tira o pixel de cada canto
     for x, y in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
         im.putpixel((x, y), (0, 0, 0, 0))
-    x0 = 3
+    x0 = folga
     for l in letras:
         for y, linha in enumerate(l):
             for x, ch in enumerate(linha):

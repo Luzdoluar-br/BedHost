@@ -151,7 +151,10 @@ test("ranks: o padrão antigo (Jogador, sem símbolo) vira Membro com espada, ma
   }
   assert.equal(por(ID_PADRAO)?.nome, "Membro");
   assert.equal(por("dono")?.glyph, GLYPHS.indexOf("icoroa"), "exemplo intocado passa para o símbolo");
+  assert.equal(por("dono")?.placa, GLYPHS.indexOf("dono"), "e ganha a placa DONO em pixel art");
+  assert.equal(por(ID_PADRAO)?.placa, GLYPHS.indexOf("membro"));
   assert.equal(por("vip")?.glyph, GLYPHS.indexOf("vip"), "rank renomeado pelo dono não muda");
+  assert.equal(por("vip")?.placa, null, "nem ganha placa");
 });
 
 test("ranks: o padrão antigo (Jogador, sem símbolo) vira Membro com espada, mas rank editado pelo dono não é tocado", async () => {
@@ -169,5 +172,20 @@ test("ranks: o padrão antigo (Jogador, sem símbolo) vira Membro com espada, ma
   assert.equal(lista.length, 3);
   assert.equal(por(ID_PADRAO)?.nome, "Membro");
   assert.equal(por("dono")?.glyph, GLYPHS.indexOf("icoroa"), "exemplo intocado passa para o símbolo");
+  assert.equal(por("dono")?.placa, GLYPHS.indexOf("dono"), "e ganha a placa DONO em pixel art");
+  assert.equal(por(ID_PADRAO)?.placa, GLYPHS.indexOf("membro"));
   assert.equal(por("vip")?.glyph, GLYPHS.indexOf("vip"), "rank renomeado pelo dono não muda");
+  assert.equal(por("vip")?.placa, null, "nem ganha placa");
+});
+
+test("chat: {tag} usa a placa em pixel art e cai para [Cargo] em texto quando o cargo não tem placa", async () => {
+  const { renderizar, FORMATO_PADRAO: _ } = await import("../products/bedchat/src/nucleo/formato.ts").then((m) => ({ ...m, FORMATO_PADRAO: "" }));
+  const { FORMATO_PADRAO } = await import("../products/bedchat/src/nucleo/config.ts");
+  const base = { jogador: "Ana", mundo: "Overworld", hora: "12:00", mensagem: "oi" };
+  const comPlaca = { id: "m", nome: "Membro", cor: "9", glyph: "\uE61A", placa: "\uE620", prefixo: "" };
+  assert.equal(renderizar(FORMATO_PADRAO, { ...base, rank: comPlaca }), "§f\uE61A§r §f\uE620§r Ana §8»§r oi");
+  const semPlaca = { ...comPlaca, nome: "Lenda", placa: "" };
+  assert.equal(renderizar(FORMATO_PADRAO, { ...base, rank: semPlaca }), "§f\uE61A§r §9[Lenda]§r Ana §8»§r oi");
+  assert.equal(renderizar(FORMATO_PADRAO, base), "Ana §8»§r oi", "sem rank nada sobra no começo");
+  void _;
 });

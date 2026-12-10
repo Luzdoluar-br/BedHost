@@ -100,7 +100,7 @@ async function previaChat(p: Player, voltar: Voltar): Promise<void> {
   const r = ranks[Number(v[2])];
   const linha = renderizar(formato, {
     jogador: sanitizar(v[1], 32) || "Teste",
-    rank: r ? { id: r.id, nome: r.nome, cor: r.cor, glyph: config().glyphs ? caractereDoGlyph(r.glyph) : "", prefixo: r.prefixo } : undefined,
+    rank: r ? { id: r.id, nome: r.nome, cor: r.cor, glyph: config().glyphs ? caractereDoGlyph(r.glyph) : "", placa: config().glyphs ? caractereDoGlyph(r.placa) : "", prefixo: r.prefixo } : undefined,
     mundo: "Overworld",
     hora: "12:00",
     mensagem: sanitizar(v[3], 256),

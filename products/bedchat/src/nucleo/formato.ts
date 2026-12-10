@@ -2,7 +2,7 @@
 import { normalizar, sanitizar } from "../../../bedpanel/src/nucleo/texto.ts";
 import type { ConfigChat } from "./config.ts";
 
-export const VARIAVEIS = ["player", "rank", "glyph", "rankcolor", "prefix", "message", "clan", "world", "time"] as const;
+export const VARIAVEIS = ["player", "rank", "glyph", "tag", "rankcolor", "prefix", "message", "clan", "world", "time"] as const;
 export type Variavel = (typeof VARIAVEIS)[number];
 
 export interface RankInfo {
@@ -11,6 +11,8 @@ export interface RankInfo {
   cor: string;
   /** Caractere do glyph (vazio se o rank não tem). */
   glyph: string;
+  /** Placa do cargo em pixel art (caractere da fonte); vazio = usar o nome em texto. */
+  placa?: string;
   prefixo: string;
 }
 
@@ -50,6 +52,7 @@ export function valoresDas(d: DadosLinha): Record<Variavel, string> {
     player: limpo(d.jogador, 32),
     rank: limpo(d.rank?.nome ?? "", 24),
     glyph: d.rank?.glyph ? `§f${d.rank.glyph}§r` : "", // §f: o símbolo mantém as cores do desenho
+    tag: d.rank?.placa ? `§f${d.rank.placa}§r` : d.rank?.nome ? `§${d.rank.cor ?? "7"}[${limpo(d.rank.nome, 24)}]§r` : "",
     rankcolor: d.rank?.cor ? `§${d.rank.cor}` : "§7",
     prefix: d.rank?.prefixo ? `${limpo(d.rank.prefixo, 12)} ` : "",
     message: d.mensagem,
