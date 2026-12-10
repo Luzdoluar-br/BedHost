@@ -15,6 +15,11 @@ export const MARCA_VISUAL = "§h§b§p§r";
 export const MARCA_HUB = "§h§b§p§h§r";
 /** O hub tem 10 lugares (5 de cada lado); acima disso o menu cai para a lista normal. */
 export const VAGAS_HUB = 10;
+/**
+ * No hub cada botão recebe um marcador invisível no começo do texto com o número da vaga (0..9; par = coluna esquerda, ímpar = direita, a
+ * linha é vaga/2). O pack lê o marcador para posicionar o botão e a linha de conexão. Precisa ser igual ao de rp/ui/bedhost/bedhost_menu.json.
+ */
+export const marcaVaga = (n: number): string => `§p§${n}§r`;
 /** Jogador com esta tag recebe sempre o menu padrão (saída de emergência se o visual não carregar direito). */
 export const TAG_SEM_VISUAL = "bedhost:visual_off";
 
@@ -65,8 +70,9 @@ export async function menu(p: Player, titulo: string, corpo: string, botoes: Bot
   const f = new ActionFormData().title(!visual ? `${TITULO} §8| §f${titulo}` : `${hub ? MARCA_HUB : MARCA_VISUAL}${titulo}`);
   const texto = hub ? (corpo.split("\n")[0] ?? "") : corpo;
   if (texto) f.body(texto);
-  for (const b of botoes) f.button(b.texto, b.icone ? `textures/bedhost/ui/${b.icone}` : undefined);
-  if (voltar) f.button("§7Voltar", "textures/bedhost/ui/voltar");
+  const rotulo = (n: number, t: string): string => (hub ? `${marcaVaga(n)}${t}` : t);
+  botoes.forEach((b, i) => f.button(rotulo(i, b.texto), b.icone ? `textures/bedhost/ui/${b.icone}` : undefined));
+  if (voltar) f.button(rotulo(botoes.length, "§7Voltar"), "textures/bedhost/ui/voltar");
   const r: ActionFormResponse | undefined = await comRetentativa(() => f.show(p));
   if (!r || r.canceled || r.selection === undefined) return;
   const escolhido = botoes[r.selection];

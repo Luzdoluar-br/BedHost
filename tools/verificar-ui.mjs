@@ -94,6 +94,8 @@ else {
   if (!jsonTexto.includes(hub)) erros.push("o marcador do hub (MARCA_HUB) não aparece nos arquivos de JSON UI");
   if (marca && hub.includes(marca)) erros.push("MARCA_HUB não pode conter MARCA_VISUAL");
 }
+for (let n = 0; n < 10; n++) if (!jsonTexto.includes(`§p§${n}§r`)) erros.push(`marcador da vaga ${n} (marcaVaga) não aparece no JSON UI`);
+if (!/marcaVaga\s*=\s*\(n: number\): string => `§p§\$\{n\}§r`/.test(readFileSync(join(raiz, "products", "bedpanel", "src", "jogo", "ui.ts"), "utf8"))) erros.push("marcaVaga em ui.ts mudou de formato; ajuste o JSON UI e este teste");
 // as 10 linhas de conexão, o nó central e os anéis têm de existir (o hub referencia liga_0..liga_9)
 for (const n of ["no_central", "aneis", ...Array.from({ length: 10 }, (_, i) => `liga_${i}`)])
   if (!existsSync(join(rp, "textures", "bedhost", "ui", `${n}.png`))) erros.push(`textura do hub não existe: ${n}.png`);
