@@ -66,6 +66,8 @@ export interface Pendentes {
 }
 
 const RE_ID = /^[A-Za-z0-9_.:-]{1,64}$/;
+/** Id de entrega (pagamento): o mesmo formato que o serviço e o BedPanel aceitam. */
+const RE_ID_ENTREGA = /^[A-Za-z0-9_-]{4,64}$/;
 
 /** Valida a resposta do serviço: nunca confia no formato. Itens inválidos são ignorados, não derrubam o resto. */
 export function validarPendentes(corpo: string): Pendentes | undefined {
@@ -88,7 +90,7 @@ export function validarPendentes(corpo: string): Pendentes | undefined {
   for (const e of Array.isArray(o.entregas) ? o.entregas.slice(0, 50) : []) {
     const x = e as Record<string, unknown>;
     const jogador = sanitizar(x?.jogador, 32);
-    if (typeof x?.id === "string" && RE_ID.test(x.id) && typeof x.produto === "string" && RE_ID.test(x.produto) && jogador) entregas.push({ id: x.id, jogador, produto: x.produto });
+    if (typeof x?.id === "string" && RE_ID_ENTREGA.test(x.id) && typeof x.produto === "string" && RE_ID.test(x.produto) && jogador) entregas.push({ id: x.id, jogador, produto: x.produto });
   }
   return { mensagens, entregas, discord: o.discord === true };
 }

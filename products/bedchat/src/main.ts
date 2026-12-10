@@ -71,6 +71,14 @@ function rankDo(p: Player): RankInfo | undefined {
   return ranks.ranks.find((r) => r.id === id) ?? ranks.ranks.find((r) => r.id === ranks.padrao);
 }
 
+/** O jogador tem o rank VIP (ou um acima dele na lista)? Se o servidor não tem rank "vip", só a equipe usa o canal. */
+function temVip(p: Player): boolean {
+  const ordem = ranks.ranks.map((r) => r.id);
+  const minimo = ordem.indexOf("vip");
+  const meu = ordem.indexOf(rankDo(p)?.id ?? "");
+  return minimo >= 0 && meu >= 0 && meu <= minimo;
+}
+
 function claDo(p: Player): ClaInfo | undefined {
   const tag = p.getTags().find((t) => t.startsWith(TAG_CLA));
   return tag ? clas[tag.slice(TAG_CLA.length)] : undefined;
@@ -116,10 +124,7 @@ function destinatarios(canal: Canal, de: Player, todos: Player[]): Player[] | nu
       return tag ? todos.filter((p) => p.hasTag(tag)) : [de];
     }
     case "vip": {
-      const ordem = ranks.ranks.map((r) => r.id);
-      const minimo = ordem.indexOf("vip");
-      if (minimo < 0) return todos.filter((p) => p.id === de.id || ehStaff(p));
-      return todos.filter((p) => p.id === de.id || ehStaff(p) || (() => { const i = ordem.indexOf(rankDo(p)?.id ?? ""); return i >= 0 && i <= minimo; })());
+      return todos.filter((p) => p.id === de.id || ehStaff(p) || temVip(p));
     }
     case "local": {
       const raio = config.canais.raioLocal;
@@ -140,7 +145,7 @@ function aoFalar(ev: import("./jogo/beta.ts").ChatSendBeforeEvent): void {
   let privado = false;
   try {
     const todos = ev.targets ?? world.getAllPlayers();
-    const r: Remetente = { id: ev.sender.id, nome: ev.sender.name, rank: rankDo(ev.sender), cla: claDo(ev.sender), staff: ehStaff(ev.sender), mundo: nomeDoMundo(ev.sender.dimension.id) };
+    const r: Remetente = { id: ev.sender.id, nome: ev.sender.name, rank: rankDo(ev.sender), cla: claDo(ev.sender), staff: ehStaff(ev.sender), mundo: nomeDoMundo(ev.sender.dimension.id), vip: temVip(ev.sender) };
     const saida = processar({ remetente: r, mensagem: ev.message, agora: agora(), hora: hora(), nomesOnline: world.getAllPlayers().map((p) => p.name) }, config, anti, silencios);
     if (saida.acao === "bloquear") {
       ev.cancel = true;

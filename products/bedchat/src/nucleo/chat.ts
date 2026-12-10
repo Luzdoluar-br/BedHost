@@ -14,6 +14,8 @@ export interface Remetente {
   /** Faz parte da equipe (Ajudante ou mais): isento de anti-spam e modo lento, e pode usar o canal de anúncios. */
   staff: boolean;
   mundo: string;
+  /** Tem o rank mínimo do canal VIP. Se não vier, vale como "tem" (quem monta a entrada decide). */
+  vip?: boolean;
 }
 
 export interface Entrada {
@@ -40,6 +42,8 @@ export function processar(e: Entrada, cfg: ConfigChat, anti: AntiSpam, silencios
   const { canal, texto: bruto, ligado } = analisarCanal(limparMensagem(e.mensagem), cfg);
   if (!ligado) return bloquear("Esse canal está desligado neste servidor.");
   if (canal === "anuncios" && !r.staff) return bloquear("Só a equipe pode usar o canal de anúncios.");
+  if (canal === "staff" && !r.staff) return bloquear("Só a equipe pode usar o canal da equipe.");
+  if (canal === "vip" && !r.staff && r.vip === false) return bloquear("O canal VIP é só para quem tem VIP.");
   if (canal === "cla" && !r.cla) return bloquear("Você não está em um clã.");
   if (bruto === "") return bloquear("Escreva a mensagem depois do prefixo do canal.");
 

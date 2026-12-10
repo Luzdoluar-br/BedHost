@@ -141,7 +141,7 @@ export function transferir(kv: KV, de: string, nomeDe: string, para: string, nom
   if (!Number.isInteger(valor) || valor <= 0) return falha("O valor precisa ser um número inteiro maior que zero.");
   if (valor > cfg.maxTransferencia) return falha(`O máximo por transferência é ${formatarZap(cfg.maxTransferencia)}.`);
   recuperarPendencia(kv);
-  const taxa = Math.floor((valor * cfg.taxa) / 100);
+  const taxa = Math.ceil((valor * cfg.taxa) / 100);
   const total = valor + taxa;
   const sDe = saldo(kv, de);
   if (sDe < total) return falha(`Saldo insuficiente (precisa de ${formatarZap(total)}${taxa ? `, com taxa de ${formatarZap(taxa)}` : ""}).`);

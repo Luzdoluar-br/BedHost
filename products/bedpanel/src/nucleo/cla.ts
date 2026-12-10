@@ -136,7 +136,7 @@ export function editar(kv: KV, id: string, quem: string, dados: DadosCla, agora:
 }
 
 const convitesDe = (kv: KV, jogador: string, agora: number): Convite[] =>
-  lerLista<Convite>(kv, P_CONVITES + jogador, (x): x is Convite => typeof x === "object" && x !== null && typeof (x as Convite).cla === "string").filter((c) => agora - c.t < VALIDADE_CONVITE && !!obter(kv, c.cla));
+  lerLista<Convite>(kv, P_CONVITES + jogador, (x): x is Convite => typeof x === "object" && x !== null && typeof (x as Convite).cla === "string").filter((c) => agora - c.t < VALIDADE_CONVITE && (obter(kv, c.cla)?.criado ?? Infinity) <= c.t);
 export const convitesPendentes = (kv: KV, jogador: string, agora: number): Convite[] => (idValido(jogador) ? convitesDe(kv, jogador, agora) : []);
 
 export function convidar(kv: KV, claId: string, quem: string, alvo: { id: string; nome: string }, agora: number): Resultado {
@@ -298,6 +298,7 @@ export function sacar(kv: KV, claId: string, quem: string, valor: number, agora:
   if (!Number.isInteger(valor) || valor <= 0) return falha("Valor inválido.");
   if (c.banco < valor) return falha("O banco do clã não tem esse valor.");
   c.banco -= valor;
+  c.xp = Math.max(0, c.xp - Math.floor(valor / 10)); // o XP do depósito sai junto: senão dá para fazer XP depositando e sacando
   nota(c, agora, `${c.membros.find((m) => m.id === quem)?.nome ?? "?"} sacou ${valor}`);
   return gravarCla(kv, c) ? certo(c) : falha("Não consegui gravar.");
 }

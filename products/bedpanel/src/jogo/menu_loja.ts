@@ -3,7 +3,7 @@ import { world, type Player } from "@minecraft/server";
 import { todas } from "../nucleo/jogadores.ts";
 import { listar as listarKits, obter as obterKit } from "../nucleo/kits.ts";
 import * as loja from "../nucleo/loja.ts";
-import { atribuir, listar as listarRanks, obter as obterRank } from "../nucleo/ranks.ts";
+import { atribuirCompra, listar as listarRanks, obter as obterRank } from "../nucleo/ranks.ts";
 import { formatarData } from "../nucleo/texto.ts";
 import * as zap from "../nucleo/zap.ts";
 import { agora, auditar, exigir, kv } from "./contexto.ts";
@@ -28,11 +28,10 @@ export function entregarProduto(prod: loja.Produto, jogadorId: string, onlinePla
   if (prod.tipo === "kit") {
     const k = obterKit(kv, prod.ref);
     if (!k || !onlinePlayer) return false;
-    darItens(onlinePlayer, k.itens);
-    return true;
+    return darItens(onlinePlayer, k.itens) < k.itens.length; // todos os itens inválidos = nada entregue: quem chamou devolve o dinheiro
   }
   if (!obterRank(kv, prod.ref)) return false;
-  const r = atribuir(kv, jogadorId, prod.ref, prod.dias > 0 ? agora() + prod.dias * DIA_MS : undefined);
+  const r = atribuirCompra(kv, jogadorId, prod.ref, prod.dias, agora());
   if (r.ok) reaplicarTodos();
   return r.ok;
 }

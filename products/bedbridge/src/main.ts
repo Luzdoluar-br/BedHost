@@ -15,6 +15,7 @@ import {
   EVENTO_CHAT_MSG,
   EVENTO_DISCORD_MSG,
   EVENTO_ENTREGA,
+  EVENTO_ENTREGA_OK,
   EVENTO_PERGUNTA,
   EVENTO_PONTE_EVENTO,
   EVENTO_PONTE_STATUS,
@@ -29,6 +30,12 @@ const TEMPO_LIMITE_SEG = 8;
 const LOTE = 20;
 const fila = new FilaSaida(200);
 const vistos = new Deduplicador(500);
+
+/** Entregas que o BedPanel já gravou (ou recusou): só estas são confirmadas ao serviço, que senão reenvia. */
+const confirmadas = new Set<string>();
+/** Quando cada entrega foi repassada ao painel pela última vez (ms): reenvia a cada 15 s até ele confirmar. */
+const repassadas = new Map<string, number>();
+const REENVIO_MS = 15_000;
 
 const estado = { ok: false, latenciaMs: 0, erro: "Ainda não tentou conectar.", discord: false, ultimaTroca: 0 };
 
@@ -122,14 +129,26 @@ async function consultar(): Promise<void> {
         estado.ultimaTroca = Date.now();
       }
     }
+    // pagamento: nunca confirma antes do BedPanel gravar na fila dele (se ele estiver fora do ar, o serviço guarda e reenvia)
     for (const e of p.entregas) {
-      ids.push(e.id);
-      if (vistos.novo(`e:${e.id}`)) {
+      if (confirmadas.has(e.id)) {
+        ids.push(e.id);
+        continue;
+      }
+      const ultima = repassadas.get(e.id) ?? 0;
+      if (Date.now() - ultima >= REENVIO_MS) {
+        repassadas.set(e.id, Date.now());
         system.sendScriptEvent(EVENTO_ENTREGA, JSON.stringify({ id: e.id, jogador: e.jogador, produto: e.produto }));
         estado.ultimaTroca = Date.now();
       }
     }
-    if (ids.length) await chamar(ROTAS.ack, "POST", { ids }); // se falhar, o serviço reenvia e o Deduplicador ignora
+    if (ids.length) {
+      const r2 = await chamar(ROTAS.ack, "POST", { ids }); // se falhar, o serviço reenvia: mensagens o Deduplicador ignora, entregas o painel ignora (mesmo id)
+      if (r2.status >= 200 && r2.status < 300) for (const id of ids) {
+        confirmadas.delete(id);
+        repassadas.delete(id);
+      }
+    }
   } finally {
     consultando = false;
   }
@@ -143,6 +162,13 @@ function aoReceber(e: { id: string; message: string; sourceType: ScriptEventSour
   } else if (e.id === EVENTO_PONTE_EVENTO) {
     const i = itemDeEvento("evento", e.message, Date.now());
     if (i) fila.empurrar(i);
+  } else if (e.id === EVENTO_ENTREGA_OK) {
+    try {
+      const d = JSON.parse(e.message) as { id?: unknown };
+      if (typeof d.id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(d.id) && confirmadas.size < 500) confirmadas.add(d.id);
+    } catch {
+      /* ignora */
+    }
   } else if (e.id === EVENTO_PERGUNTA) {
     system.sendScriptEvent(EVENTO_ANUNCIO, JSON.stringify(MANIFESTO));
     publicarEstado();

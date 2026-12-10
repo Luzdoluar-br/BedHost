@@ -22,6 +22,14 @@ Central de Administração completa (fases 2 a 5 do [plano](docs/CENTRAL.md)). B
 
 **BedBridge (novo, módulo opcional, só servidor dedicado)** + **serviço** `services/bedbridge`: chat e eventos do jogo para o Discord e do Discord para o jogo; webhook de pagamento assinado (HMAC) que entrega kit ou rank sem duplicar; diagnóstico de conexão no painel.
 
+### Correções da varredura geral (ainda 2.0.0)
+- Chat: canal da equipe e VIP só para quem pode.
+- Kits: itens que não empilham até 64 (espada, pérola) entregues e copiados do inventário corretamente.
+- Loja: renovar rank soma ao tempo restante; kit sem itens válidos devolve os Zaps.
+- Pagamento: a ponte só confirma ao serviço depois de o painel gravar (`bedhost:entrega_ok`); fila do serviço agora em disco (`DADOS_DIR`); ids de pagamento iguais nos dois lados.
+- Zaps: taxa de transferência arredondada para cima. Clãs: sem XP infinito e sem convite velho valendo para clã novo; tag do clã aparece em até 5 s.
+- Detalhes e riscos que ficaram em `docs/VARREDURA.md`.
+
 ## BedPanel 1.2.0 - 2026-12-10
 Fase 2 da [Central de Administração](docs/CENTRAL.md): BedRanks.
 

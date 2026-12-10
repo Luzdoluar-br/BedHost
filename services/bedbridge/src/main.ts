@@ -1,4 +1,6 @@
 /** Ponto de partida do serviço: lê o .env/variáveis de ambiente, liga o Discord (se houver token) e sobe o servidor HTTP. */
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { AdaptadorFalso, criarAdaptadorDiscord, type AdaptadorDiscord } from "./discord.ts";
 import { Filas, type Config } from "./nucleo.ts";
 import { criarServidor } from "./servidor.ts";
@@ -43,7 +45,30 @@ if (ler("DISCORD_TOKEN")) {
   discord = new AdaptadorFalso();
 }
 
-const servidor = criarServidor({ config, discord, filas: new Filas(), log: (m) => console.log(`[${new Date().toISOString()}] ${m}`) });
+// pagamentos pendentes e já aceitos ficam em disco: um reinício (deploy) não pode perder uma compra paga nem entregá-la duas vezes
+// Na hospedagem use um volume persistente apontando para DADOS_DIR, senão o disco some a cada deploy.
+const pasta = ler("DADOS_DIR") || "./dados";
+const arquivo = join(pasta, "filas.json");
+const gravarEstado = (): void => {
+  try {
+    mkdirSync(pasta, { recursive: true });
+    writeFileSync(`${arquivo}.tmp`, JSON.stringify(filas.exportar()));
+    renameSync(`${arquivo}.tmp`, arquivo);
+  } catch (e) {
+    console.error(`Não consegui gravar ${arquivo}: ${e}`);
+  }
+};
+const filas = new Filas(100, gravarEstado);
+if (existsSync(arquivo)) {
+  try {
+    filas.restaurar(JSON.parse(readFileSync(arquivo, "utf8")));
+    console.log(`Estado restaurado: ${filas.exportar().entregas.length} entrega(s) pendente(s).`);
+  } catch (e) {
+    console.error(`Arquivo ${arquivo} ilegível (${e}). Começando vazio.`);
+  }
+}
+
+const servidor = criarServidor({ config, discord, filas, log: (m) => console.log(`[${new Date().toISOString()}] ${m}`) });
 servidor.listen(config.porta, () => console.log(`BedBridge ouvindo na porta ${config.porta}.`));
 for (const sinal of ["SIGINT", "SIGTERM"] as const) {
   process.on(sinal, () => {

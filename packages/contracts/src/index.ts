@@ -37,6 +37,8 @@ export const EVENTO_PONTE_EVENTO = "bedhost:ponte_evento";
 export const EVENTO_PONTE_STATUS = "bedhost:ponte_status";
 /** BedBridge -> BedPanel: pagamento confirmado fora do jogo (mensagem = JSON { id, jogador, produto }). */
 export const EVENTO_ENTREGA = "bedhost:entrega";
+/** BedPanel -> BedBridge: a entrega foi gravada na fila do painel (ou recusada de vez). Só então a ponte confirma ao serviço. Corpo: {"id","ok"}. */
+export const EVENTO_ENTREGA_OK = "bedhost:entrega_ok";
 /** BedChat -> BedPanel: configuração atual para o painel mostrar (mensagem = JSON { para: ID do jogador, config }). */
 export const EVENTO_CHAT_CONFIG_ATUAL = "bedhost:chat_config_atual";
 /** BedPanel -> BedChat: nova configuração (mensagem = JSON { por: nome, config }). O BedChat valida tudo de novo. */

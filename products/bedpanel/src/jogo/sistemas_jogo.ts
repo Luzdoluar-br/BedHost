@@ -3,7 +3,7 @@
  * mensagens automáticas, entregas, validade de ranks), clãs publicados em tags, boas-vindas e eventos para o Discord.
  */
 import { BlockTypes, Player, ScriptEventSource, system, world, type Entity } from "@minecraft/server";
-import { EVENTO_CHAT_CONFIG_ATUAL, EVENTO_CHAT_HISTORICO_RES, EVENTO_CHAT_STATUS, EVENTO_CLAS_TABELA, EVENTO_ENTREGA, EVENTO_PONTE_EVENTO, EVENTO_PONTE_STATUS, TAG_CLA } from "../../../../packages/contracts/src/index.ts";
+import { EVENTO_CHAT_CONFIG_ATUAL, EVENTO_CHAT_HISTORICO_RES, EVENTO_CHAT_STATUS, EVENTO_CLAS_TABELA, EVENTO_ENTREGA, EVENTO_ENTREGA_OK, EVENTO_PONTE_EVENTO, EVENTO_PONTE_STATUS, TAG_CLA } from "../../../../packages/contracts/src/index.ts";
 import * as aut from "../nucleo/automaticas.ts";
 import * as cla from "../nucleo/cla.ts";
 import { Limitador } from "../nucleo/comum.ts";
@@ -174,6 +174,7 @@ export function iniciarSistemas(): void {
     for (const p of world.getAllPlayers()) registrarProgresso(p, "jogar", "qualquer", 1);
   }, TICKS_MINUTO);
   system.runInterval(agendador, TICKS_AGENDADOR);
+  system.runInterval(sincronizarClas, 20 * 5); // o clã novo aparece no chat em até 5 s
 
   // mensagens de outros módulos
   system.afterEvents.scriptEventReceive.subscribe((e) => {
@@ -198,8 +199,13 @@ export function iniciarSistemas(): void {
       } else if (e.id === EVENTO_ENTREGA) {
         const d = JSON.parse(e.message) as { id?: unknown; jogador?: unknown; produto?: unknown };
         const r = loja.enfileirarEntrega(kv, { id: String(d.id ?? ""), jogador: String(d.jogador ?? ""), produto: String(d.produto ?? "") });
-        if (!r.ok) console.warn(`[BedPanel] entrega externa recusada: ${r.motivo}`);
-        else processarEntregas();
+        const idEntrega = String(d.id ?? "");
+        if (!r.ok) {
+          console.warn(`[BedPanel] entrega externa recusada: ${r.motivo}`);
+          for (const j of world.getAllPlayers()) if (pode(j, "loja.gerenciar")) j.sendMessage(`§c[Loja] Uma compra externa foi recusada (${r.motivo}). Confira os SKUs do BedBridge.`);
+        } else processarEntregas();
+        // avisa a ponte que a entrega está guardada (ou foi recusada de vez): só então ela confirma ao serviço
+        if (/^[A-Za-z0-9_-]{1,64}$/.test(idEntrega)) system.sendScriptEvent(EVENTO_ENTREGA_OK, JSON.stringify({ id: idEntrega, ok: r.ok }));
       }
     } catch (err) {
       console.warn(`[BedPanel] mensagem de módulo inválida (${e.id}): ${err}`);

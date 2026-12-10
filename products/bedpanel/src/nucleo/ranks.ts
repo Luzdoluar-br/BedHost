@@ -175,6 +175,24 @@ export function atribuir(kv: KV, jogadorId: string, rankId: string | null, ate?:
   return { ok: true, valor: undefined };
 }
 
+/**
+ * Rank comprado (loja ou pagamento externo). Se o jogador JÁ tem esse rank, a compra soma ao que ele tem em vez de recomeçar:
+ * comprar "VIP 30 dias" com 20 dias sobrando dá 50; quem tem o rank permanente não perde nada ao comprar um temporário.
+ * `dias` 0 = permanente. Rank diferente do atual substitui (política simples; ver docs/VARREDURA).
+ */
+export function atribuirCompra(kv: KV, jogadorId: string, rankId: string, dias: number, agora: number): Resultado {
+  if (!idValido(jogadorId)) return { ok: false, motivo: "Jogador inválido." };
+  if (!obter(kv, rankId)) return { ok: false, motivo: "Esse rank não existe mais." };
+  const DIA = 86_400_000;
+  const atual = lerAtribuicao(kv.get(PREFIXO_JOGADOR + jogadorId));
+  if (dias <= 0) return atribuir(kv, jogadorId, rankId);
+  if (atual?.id === rankId) {
+    if (atual.ate === 0) return { ok: true, valor: undefined }; // já é permanente: nada a somar
+    if (atual.ate > agora) return atribuir(kv, jogadorId, rankId, atual.ate + dias * DIA);
+  }
+  return atribuir(kv, jogadorId, rankId, agora + dias * DIA);
+}
+
 /** Separa "id" ou "id|fim" gravado na atribuição. */
 function lerAtribuicao(valor: string | undefined): { id: string; ate: number } | undefined {
   if (!valor) return undefined;

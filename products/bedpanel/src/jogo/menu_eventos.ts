@@ -118,6 +118,10 @@ async function premiar(p: Player, n: number, voltar: Voltar): Promise<void> {
   if (!v) return detalheEvento(p, n, voltar);
   if (!exigir(p, "eventos.gerenciar")) return;
   const ids: string[] = [];
+  if (lugares > 1 && Number(v[0]) === 0 && v.slice(1, lugares).some((x) => Number(x) > 0)) {
+    erro(p, "Escolha o 1º lugar antes do 2º e do 3º.");
+    return premiar(p, n, voltar);
+  }
   for (let i = 0; i < lugares; i++) {
     const escolhido = e.participantes[Number(v[i]) - 1];
     if (escolhido) ids.push(escolhido.id);

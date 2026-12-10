@@ -32,20 +32,23 @@ export function temRankMinimo(p: Player, rankId: string | null): boolean {
   return meu >= 0 && meu <= minimo;
 }
 
-/** Entrega itens no inventário; o que não couber cai aos pés do jogador. Devolve quantos itens (tipos) não puderam ser criados. */
+/** Entrega itens no inventário (respeitando o tamanho de pilha de cada item); o que não couber cai aos pés do jogador. Devolve quantos itens (tipos) não puderam ser criados. */
 export function darItens(p: Player, itens: readonly { t: string; q: number }[]): number {
   let invalidos = 0;
   const inv = p.getComponent(EntityComponentTypes.Inventory)?.container;
   for (const i of itens) {
-    let pilha: ItemStack;
+    // cada item tem o seu tamanho de pilha (espada = 1, pérola = 16, pão = 64): `new ItemStack(id, 64)` de uma espada lança erro
+    let maximo: number;
     try {
-      pilha = new ItemStack(i.t, i.q);
+      maximo = Math.max(1, new ItemStack(i.t, 1).maxAmount);
     } catch {
       invalidos++;
       continue;
     }
-    const sobra = inv?.addItem(pilha);
-    if (sobra) p.dimension.spawnItem(sobra, p.location);
+    for (let resto = i.q; resto > 0; resto -= maximo) {
+      const sobra = inv?.addItem(new ItemStack(i.t, Math.min(maximo, resto)));
+      if (sobra) p.dimension.spawnItem(sobra, p.location);
+    }
   }
   return invalidos;
 }
@@ -53,16 +56,16 @@ export function darItens(p: Player, itens: readonly { t: string; q: number }[]):
 /** Copia o inventário do jogador como lista de itens (junta pilhas iguais; máx. `limite` tipos). */
 export function lerInventario(p: Player, limite: number): { t: string; q: number }[] {
   const inv = p.getComponent(EntityComponentTypes.Inventory)?.container;
-  const soma = new Map<string, number>();
+  const soma = new Map<string, { q: number; max: number }>();
   if (inv) {
     for (let i = 0; i < inv.size; i++) {
       const it = inv.getItem(i);
-      if (it) soma.set(it.typeId, (soma.get(it.typeId) ?? 0) + it.amount);
+      if (it) soma.set(it.typeId, { q: (soma.get(it.typeId)?.q ?? 0) + it.amount, max: Math.max(1, Math.min(64, it.maxAmount)) });
     }
   }
   const saida: { t: string; q: number }[] = [];
-  for (const [t, q] of soma) {
-    for (let resto = q; resto > 0 && saida.length < limite; resto -= 64) saida.push({ t, q: Math.min(64, resto) });
+  for (const [t, { q, max }] of soma) {
+    for (let resto = q; resto > 0 && saida.length < limite; resto -= max) saida.push({ t, q: Math.min(max, resto) });
   }
   return saida.slice(0, limite);
 }
