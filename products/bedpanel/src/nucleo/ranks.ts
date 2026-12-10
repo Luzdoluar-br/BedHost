@@ -147,7 +147,7 @@ export function excluir(kv: KV, id: string): Resultado {
   const lista = listar(kv);
   if (!lista.some((r) => r.id === id)) return { ok: false, motivo: "Esse rank não existe mais." };
   if (!salvar(kv, lista.filter((r) => r.id !== id))) return { ok: false, motivo: "Não consegui gravar." };
-  for (const k of kv.chaves(PREFIXO_JOGADOR)) if (kv.get(k) === id) kv.delete(k);
+  for (const k of kv.chaves(PREFIXO_JOGADOR)) if (lerAtribuicao(kv.get(k))?.id === id) kv.delete(k);
   return { ok: true, valor: undefined };
 }
 
@@ -163,23 +163,34 @@ export function mover(kv: KV, id: string, passo: -1 | 1): Resultado {
   return salvar(kv, lista) ? { ok: true, valor: undefined } : { ok: false, motivo: "Não consegui gravar." };
 }
 
-/** Define o rank de um jogador. `rankId` null volta ao padrão. */
-export function atribuir(kv: KV, jogadorId: string, rankId: string | null): Resultado {
+/** Define o rank de um jogador. `rankId` null volta ao padrão. `ate` (ms) faz o rank vencer (loja/VIP com duração); sem `ate` vale para sempre. */
+export function atribuir(kv: KV, jogadorId: string, rankId: string | null, ate?: number): Resultado {
   if (!idValido(jogadorId)) return { ok: false, motivo: "Jogador inválido." };
   if (rankId === null || rankId === ID_PADRAO) {
     kv.delete(PREFIXO_JOGADOR + jogadorId);
     return { ok: true, valor: undefined };
   }
   if (!obter(kv, rankId)) return { ok: false, motivo: "Esse rank não existe mais." };
-  kv.set(PREFIXO_JOGADOR + jogadorId, rankId);
+  kv.set(PREFIXO_JOGADOR + jogadorId, ate !== undefined && ate > 0 ? `${rankId}|${Math.floor(ate)}` : rankId);
   return { ok: true, valor: undefined };
 }
 
-/** Rank do jogador (nunca falha: sem rank, ou rank apagado, vale o padrão). */
-export function rankDe(kv: KV, jogadorId: string): Rank {
+/** Separa "id" ou "id|fim" gravado na atribuição. */
+function lerAtribuicao(valor: string | undefined): { id: string; ate: number } | undefined {
+  if (!valor) return undefined;
+  const [id, fim] = valor.split("|");
+  return id ? { id, ate: fim ? Number(fim) || 0 : 0 } : undefined;
+}
+
+/** Quando o rank do jogador vence (ms), ou 0 se é permanente ou não há rank escolhido. */
+export const fimDoRank = (kv: KV, jogadorId: string): number => (idValido(jogadorId) ? (lerAtribuicao(kv.get(PREFIXO_JOGADOR + jogadorId))?.ate ?? 0) : 0);
+
+/** Rank do jogador (nunca falha: sem rank, rank apagado ou rank vencido vale o padrão). `agora` (ms) liga a checagem de validade. */
+export function rankDe(kv: KV, jogadorId: string, agora = 0): Rank {
   const lista = listar(kv);
-  const id = idValido(jogadorId) ? kv.get(PREFIXO_JOGADOR + jogadorId) : undefined;
-  return lista.find((r) => r.id === id) ?? (lista.find((r) => r.id === ID_PADRAO) as Rank);
+  const a = idValido(jogadorId) ? lerAtribuicao(kv.get(PREFIXO_JOGADOR + jogadorId)) : undefined;
+  const vencido = !!a && a.ate > 0 && agora > 0 && agora >= a.ate;
+  return (!vencido && lista.find((r) => r.id === a?.id)) || (lista.find((r) => r.id === ID_PADRAO) as Rank);
 }
 
 /** Quantos jogadores têm cada rank escolhido (o padrão não entra: vale para todo o resto). */
@@ -187,7 +198,7 @@ export function contagens(kv: KV): Record<string, number> {
   const saida: Record<string, number> = {};
   const validos = new Set(listar(kv).map((r) => r.id));
   for (const k of kv.chaves(PREFIXO_JOGADOR)) {
-    const id = kv.get(k);
+    const id = lerAtribuicao(kv.get(k))?.id;
     if (id && validos.has(id)) saida[id] = (saida[id] ?? 0) + 1;
   }
   return saida;
