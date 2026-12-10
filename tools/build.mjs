@@ -37,6 +37,11 @@ console.log("• conferindo tipos (tsc)...");
 const tsc = spawnSync(process.execPath, [join(raiz, "node_modules", "typescript", "bin", "tsc"), "-p", join(raiz, "tsconfig.json"), "--noEmit"], { stdio: "inherit" });
 if (tsc.status !== 0) falhar("o TypeScript encontrou erros.");
 
+// 2b. visual (JSON UI)
+console.log("• conferindo o visual (JSON UI)...");
+const vis = spawnSync(process.execPath, [join(raiz, "tools", "verificar-ui.mjs")], { stdio: "inherit" });
+if (vis.status !== 0) falhar("o visual tem problemas.");
+
 // 3. pastas dos packs
 rmSync(dist, { recursive: true, force: true });
 const bpDir = join(dist, "BedPanel_BP");

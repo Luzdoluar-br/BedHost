@@ -5,7 +5,8 @@ Segue [versionamento semântico](https://semver.org/lang/pt-BR/).
 ## BedPanel 1.0.0 - 2026-12-10
 Primeira versão.
 
-- Painel em formulários nativos (item **Painel BedHost** e comando `/bedhost:painel`), em português, com ícones e tema azul-marinho.
+- Painel em formulários nativos (item **Painel BedHost** e comando `/bedhost:painel`), em português.
+- Visual azul-marinho próprio (pack opcional BedPanel_RP): painel com cabeçalho e logo, botões com ícone e destaque, rolagem. Saída de emergência: tag `bedhost:visual_off` ou o ajuste nas configurações.
 - Jogadores: online, busca por nome (inclusive offline), perfil, equipe, ir até/trazer.
 - Moderação: advertir, expulsar, banir com duração, desbanir, histórico de punições; o ban bloqueia a entrada.
 - Mundo: hora, clima, spawn, warps.

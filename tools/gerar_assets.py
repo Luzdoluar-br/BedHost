@@ -238,6 +238,63 @@ ICONES = {
 }
 
 
+# ---------------------------------------------------------------- texturas do menu estilizado (nine-slice em pixel art)
+def caixa(tam: int, fundo, borda, brilho=None, cantos: int = 2) -> Image.Image:
+    """Caixa quadrada em pixel art: fundo, borda de 1 px, canto cortado e (opcional) linha de brilho no topo. Pensada para nine-slice."""
+    im = Image.new("RGBA", (tam, tam), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, tam - 1, tam - 1], fill=borda + (255,))
+    d.rectangle([1, 1, tam - 2, tam - 2], fill=fundo + (255,))
+    if brilho:
+        d.line([(2, 1), (tam - 3, 1)], fill=brilho + (255,))
+    for (x, y) in ((0, 0), (tam - 1, 0), (0, tam - 1), (tam - 1, tam - 1)):
+        for k in range(cantos):
+            for j in range(cantos - k):
+                px = x + (j if x == 0 else -j)
+                py = y + (k if y == 0 else -k)
+                im.putpixel((px, py), (0, 0, 0, 0))
+    return im
+
+
+def sidecar(caminho: Path, nineslice: int, base: int) -> None:
+    caminho.with_suffix(".json").write_text(
+        '{\n  "nineslice_size": %d,\n  "base_size": [%d, %d]\n}\n' % (nineslice, base, base), encoding="utf-8"
+    )
+
+
+def texturas_menu(logo: Image.Image) -> None:
+    ui = RP / "textures" / "bedhost" / "ui"
+    ui.mkdir(parents=True, exist_ok=True)
+    A = (4, 12, 34)  # fundo do painel
+    # painel e cabeçalho
+    caixa(16, A, ELETRICO, brilho=(30, 70, 150)).save(ui / "painel.png")
+    sidecar(ui / "painel.png", 4, 16)
+    caixa(16, MARINHO_2, ELETRICO, brilho=(60, 110, 200)).save(ui / "cabecalho.png")
+    sidecar(ui / "cabecalho.png", 4, 16)
+    # botões: normal, hover, pressionado
+    estados = {
+        "botao": ((10, 26, 66), (33, 90, 190), (35, 70, 140)),
+        "botao_hover": ((20, 52, 120), CLARO, (70, 130, 220)),
+        "botao_press": ((6, 16, 44), ELETRICO, None),
+    }
+    for nome, (fundo, borda, brilho) in estados.items():
+        caixa(16, fundo, borda, brilho=brilho).save(ui / f"{nome}.png")
+        sidecar(ui / f"{nome}.png", 4, 16)
+    # botão de fechar (X)
+    for nome, (fundo, borda, cor) in {
+        "fechar": ((10, 26, 66), (33, 90, 190), CLARO),
+        "fechar_hover": ((120, 24, 40), (255, 120, 130), BRANCO),
+        "fechar_press": ((70, 12, 24), (255, 80, 90), BRANCO),
+    }.items():
+        im = caixa(16, fundo, borda)
+        d = ImageDraw.Draw(im)
+        d.line([(5, 5), (10, 10)], fill=cor + (255,), width=1)
+        d.line([(10, 5), (5, 10)], fill=cor + (255,), width=1)
+        im.save(ui / f"{nome}.png")
+    # logo pequena do cabeçalho
+    logo.resize((32, 32), Image.LANCZOS).save(ui / "logo.png")
+
+
 def main() -> None:
     logo = logo_transparente()
     logo.save(MARCA / "logo-transparente.png")
@@ -248,6 +305,7 @@ def main() -> None:
     icone_item(logo).save(RP / "textures" / "items" / "bedhost_painel.png")
     ui = RP / "textures" / "bedhost" / "ui"
     ui.mkdir(parents=True, exist_ok=True)
+    texturas_menu(logo)
     for nome, desenhar in ICONES.items():
         im, d = base()
         desenhar(d)

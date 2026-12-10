@@ -1,5 +1,7 @@
 // Instala os packs compilados (dist/) direto num mundo do Minecraft Bedrock para Windows, para testar.
-//   node tools/instalar-dev.mjs "NomeDoMundo"
+//   node tools/instalar-dev.mjs "NomeDoMundo" [--sem-visual]
+//   --sem-visual: não instala (e remove, se houver) o pack BedPanel_RP. Use em mundos onde outro addon também muda os formulários
+//                 (só um pack pode sobrescrever ui/server_form.json; o que ficar por cima vence).
 // - Procura o mundo pelo nome (levelname.txt) em todas as pastas com.mojang conhecidas.
 // - Copia BedPanel_BP e BedPanel_RP para dentro do mundo (behavior_packs / resource_packs).
 // - Ativa os packs em world_behavior_packs.json / world_resource_packs.json, guardando uma cópia (.bak_bedhost) antes da PRIMEIRA mudança.
@@ -10,6 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const nomeMundo = process.argv[2];
+const semVisual = process.argv.includes("--sem-visual");
 if (!nomeMundo) {
   console.error('Uso: node tools/instalar-dev.mjs "NomeDoMundo"');
   process.exit(1);
@@ -83,12 +86,28 @@ function ativar(arquivo, id, versao) {
   writeFileSync(caminho, JSON.stringify(lista, null, 2));
 }
 
+function desativar(arquivo, id) {
+  const caminho = join(mundo, arquivo);
+  if (!existsSync(caminho)) return;
+  const bruto = readFileSync(caminho, "utf8").replace(/^\uFEFF/, "").trim();
+  const lista = bruto ? JSON.parse(bruto) : [];
+  if (!lista.some((x) => x.pack_id === id)) return;
+  const bak = `${caminho}.bak_bedhost`;
+  if (!existsSync(bak)) copyFileSync(caminho, bak);
+  writeFileSync(caminho, JSON.stringify(lista.filter((x) => x.pack_id !== id), null, 2));
+}
+
 const bp = manifesto(join(bpSrc, "manifest.json"));
 const rp = manifesto(join(rpSrc, "manifest.json"));
 copiar(bpSrc, join(mundo, "behavior_packs"), "BedPanel_BP");
-copiar(rpSrc, join(mundo, "resource_packs"), "BedPanel_RP");
 ativar("world_behavior_packs.json", bp.header.uuid, bp.header.version);
-ativar("world_resource_packs.json", rp.header.uuid, rp.header.version);
+if (semVisual) {
+  rmSync(join(mundo, "resource_packs", "BedPanel_RP"), { recursive: true, force: true });
+  desativar("world_resource_packs.json", rp.header.uuid);
+} else {
+  copiar(rpSrc, join(mundo, "resource_packs"), "BedPanel_RP");
+  ativar("world_resource_packs.json", rp.header.uuid, rp.header.version);
+}
 
-console.log(`Instalado no mundo "${nomeMundo}":\n  ${mundo}\n  BedPanel_BP ${bp.header.version.join(".")} e BedPanel_RP ${rp.header.version.join(".")} ativados.`);
+console.log(`Instalado no mundo "${nomeMundo}":\n  ${mundo}\n  BedPanel_BP ${bp.header.version.join(".")} ativado; visual (BedPanel_RP) ${semVisual ? "NÃO instalado" : `${rp.header.version.join(".")} ativado`}.`);
 console.log("Abra o mundo e use /give @s bedhost:painel ou /bedhost:painel.");

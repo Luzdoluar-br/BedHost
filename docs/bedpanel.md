@@ -6,6 +6,9 @@
 - Quem não é da equipe vê "O painel é só para a equipe do servidor".
 - Se o chat estiver aberto, o formulário espera até você fechá-lo (tenta por cerca de 9 segundos).
 
+## Visual
+Os menus de botões usam o visual azul do pack **BedPanel_RP**. Telas de confirmação e de digitar usam o padrão do jogo. Se o menu aparecer em branco: `/tag @s add bedhost:visual_off` (só para você) ou *Configurações > Visual azul personalizado*. Só um pack por mundo pode mudar `ui/server_form.json`.
+
 ## Cargos
 Dados por tag. Vale o maior cargo que a pessoa tiver.
 

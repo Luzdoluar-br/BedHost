@@ -1,7 +1,17 @@
 /** Utilidades de formulário: repetição quando o jogador está com o chat aberto e um construtor de menu simples. */
 import { system, type Player } from "@minecraft/server";
 import { ActionFormData, FormCancelationReason, MessageFormData, ModalFormData, type ActionFormResponse, type MessageFormResponse, type ModalFormResponse } from "@minecraft/server-ui";
-import { TITULO } from "./contexto.ts";
+import { TITULO, config } from "./contexto.ts";
+
+/**
+ * Marcador invisível no começo do título (só códigos de formatação). O pack BedPanel_RP detecta esse marcador e desenha o menu azul no lugar do
+ * padrão. Sem o pack, o marcador não aparece e o menu padrão do jogo é usado. Precisa ser igual ao de rp/ui/server_form.json (conferido no build).
+ */
+export const MARCA_VISUAL = "§h§b§p§r";
+/** Jogador com esta tag recebe sempre o menu padrão (saída de emergência se o visual não carregar direito). */
+export const TAG_SEM_VISUAL = "bedhost:visual_off";
+
+const usaVisual = (p: Player): boolean => config().visual && !p.hasTag(TAG_SEM_VISUAL);
 
 const TENTATIVAS = 12;
 const ESPERA_TICKS = 15;
@@ -38,7 +48,7 @@ export interface Botao {
 
 /** Menu de botões. `voltar` acrescenta o botão "Voltar" no fim. Fechar o menu (ESC) encerra sem fazer nada. */
 export async function menu(p: Player, titulo: string, corpo: string, botoes: Botao[], voltar?: () => void | Promise<void>): Promise<void> {
-  const f = new ActionFormData().title(`${TITULO} §8| §f${titulo}`);
+  const f = new ActionFormData().title(usaVisual(p) ? `${MARCA_VISUAL}${titulo}` : `${TITULO} §8| §f${titulo}`);
   if (corpo) f.body(corpo);
   for (const b of botoes) f.button(b.texto, b.icone ? `textures/bedhost/ui/${b.icone}` : undefined);
   if (voltar) f.button("§7Voltar", "textures/bedhost/ui/voltar");

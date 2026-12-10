@@ -5,6 +5,7 @@
 
 ## Código e arte próprios
 - Todo o código em `products/` e `packages/`, os testes e as ferramentas foram escritos para este projeto, do zero. **Nenhum código de outro projeto foi copiado.**
+- A técnica de JSON UI usada no visual (marcador no título + `server_form_factory`) é conhecida na comunidade de addons; o código e as texturas do `BedPanel_RP` foram escritos do zero para a BedHost.
 - Os 22 ícones dos botões do menu são desenhados por código em `tools/gerar_assets.py` (formas geométricas simples, sem material de terceiros).
 
 ## Dependências (somente desenvolvimento; nada disso vai dentro dos packs)

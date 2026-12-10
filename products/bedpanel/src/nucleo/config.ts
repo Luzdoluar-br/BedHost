@@ -6,6 +6,8 @@ export interface Config {
   opsSaoDonos: boolean;
   /** Avisa a equipe online quando alguém é advertido, expulso ou banido. */
   avisarEquipe: boolean;
+  /** Usa o visual azul personalizado (precisa do pack BedPanel_RP). Desligue se outro addon também mudar os formulários. */
+  visual: boolean;
   /** Quantas ações o registro da equipe guarda (as mais antigas saem primeiro). */
   maxAuditoria: number;
   /** Níveis mínimos alterados pelo Dono (só o que difere do padrão). */
@@ -15,7 +17,7 @@ export interface Config {
 export const LIMITE_AUDITORIA = { min: 20, max: 300 } as const;
 
 export function configPadrao(): Config {
-  return { opsSaoDonos: true, avisarEquipe: true, maxAuditoria: 150, permissoes: {} };
+  return { opsSaoDonos: true, avisarEquipe: true, visual: true, maxAuditoria: 150, permissoes: {} };
 }
 
 const CHAVE = "bp:c";
@@ -30,6 +32,7 @@ export function sanearConfig(bruto: unknown): Config {
   return {
     opsSaoDonos: typeof b.opsSaoDonos === "boolean" ? b.opsSaoDonos : padrao.opsSaoDonos,
     avisarEquipe: typeof b.avisarEquipe === "boolean" ? b.avisarEquipe : padrao.avisarEquipe,
+    visual: typeof b.visual === "boolean" ? b.visual : padrao.visual,
     maxAuditoria: Math.min(LIMITE_AUDITORIA.max, Math.max(LIMITE_AUDITORIA.min, max)),
     permissoes: sanearSobrescritas(b.permissoes),
   };

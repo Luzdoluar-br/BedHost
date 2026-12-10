@@ -40,5 +40,5 @@ Hoje o BedPanel só **lista** os módulos encontrados; nenhuma integração depe
 ## Decisões e alternativas descartadas
 
 - **Sem bundle de bibliotecas:** só o código próprio vai no pack; `@minecraft/*` é fornecido pelo jogo.
-- **Sem sobrescrever a interface (JSON UI):** conflita com outros addons que também mexem em `server_form.json`.
+- **Visual por marcador no título:** os menus de botões levam um marcador invisível (`MARCA_VISUAL`, só códigos de formatação) no título; o `BedPanel_RP` esconde a tela padrão quando o vê e desenha a azul. Sem o pack o marcador não aparece e tudo segue padrão. Limite: só um pack por mundo pode sobrescrever `ui/server_form.json`, então há saída de emergência (tag `bedhost:visual_off` e ajuste `visual`). `tools/verificar-ui.mjs` confere JSON, texturas, referências e o marcador no build.
 - **Sem "silenciar":** exige o evento de chat, que só existe em APIs Beta. Previsto no BedChat.

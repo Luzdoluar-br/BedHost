@@ -28,6 +28,14 @@ Funciona **sozinho**: não precisa de nenhum outro módulo. Quando outros módul
 2. Dê dois cliques: o Minecraft importa os dois packs (**BedPanel_BP** é o painel; **BedPanel_RP** são os ícones e é opcional).
 3. No mundo, ative os dois packs (em servidor dedicado, copie para `behavior_packs/` e `resource_packs/` e liste no `world_behavior_packs.json` e `world_resource_packs.json`).
 
+### Visual azul (BedPanel_RP)
+
+O pack **BedPanel_RP** troca os menus de botões por um painel azul-marinho com cabeçalho, logo, ícones e botões com destaque ao passar o mouse. Ele é **opcional**: sem ele o painel funciona igual, com a tela padrão do jogo.
+
+- Só **um** pack pode sobrescrever `ui/server_form.json` (a tela dos formulários). Se outro addon do mesmo mundo também faz isso, o que ficar por cima vence e o outro volta ao padrão. Nesse caso instale só o BedPanel_BP, ou desligue o visual em *Administração > Configurações*.
+- Se o menu aparecer em branco ou estranho: `/tag @s add bedhost:visual_off` (só para você volta ao padrão) ou desligue "Visual azul personalizado" nas configurações.
+- A conferência automática (`npm run build`) valida o JSON, as texturas e as referências do visual, mas **só olhar no jogo confirma** como ficou (veja [docs/TESTES.md](docs/TESTES.md)).
+
 ### Primeiros passos
 
 1. **Operadores do mundo já entram como Dono.** Para outra pessoa, dê um cargo com uma tag:
@@ -56,7 +64,7 @@ Detalhes e modelo de ameaças: [SECURITY.md](SECURITY.md).
 - O **tempo jogado** conta só a partir da instalação do painel; o painel só **conhece** quem entrou depois dela.
 - O ban é do painel (o Bedrock não tem ban na Script API): ele expulsa com o comando `kick` do jogo quando a pessoa entra. Se o jogo recusar o comando (por exemplo, em alguns mundos de um só jogador), o painel avisa a equipe online.
 - O diagnóstico mostra contagens e tamanhos medidos de verdade. **Não** mede TPS nem consumo do servidor, porque a Script API não fornece isso.
-- O tema azul usa cores dos textos e ícones próprios; o fundo dos formulários continua o padrão do jogo (sobrescrever a interface do jogo conflita com outros addons).
+- Só os menus de botões têm o visual azul personalizado. Confirmações (Sim/Não) e formulários de digitar (motivo, nome da warp, configurações) usam a tela padrão do jogo.
 
 ### Compilar e testar
 

@@ -1,0 +1,632 @@
+{
+  "namespace": "bedhost_menu",
+  "root": {
+    "type": "panel",
+    "$bh_texto|default": [
+      0.86,
+      0.93,
+      1.0
+    ],
+    "$bh_mudo|default": [
+      0.55,
+      0.7,
+      0.95
+    ],
+    "controls": [
+      {
+        "lista@bedhost_menu.lista": {
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '§h§b§p§r') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "lista": {
+    "type": "panel",
+    "size": [
+      290,
+      232
+    ],
+    "layer": 2,
+    "property_bag": {
+      "#visible": false
+    },
+    "visible": "#visible",
+    "controls": [
+      {
+        "quadro@bedhost_menu.quadro": {}
+      },
+      {
+        "rolagem@common.scrolling_panel": {
+          "size": [
+            "100% - 12px",
+            "100% - 38px"
+          ],
+          "offset": [
+            0,
+            32
+          ],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "layer": 3,
+          "$show_background": false,
+          "$scrolling_content": "bedhost_menu.conteudo",
+          "$scroll_size": [
+            5,
+            "100% - 4px"
+          ],
+          "$scrolling_pane_size": [
+            "100% - 4px",
+            "100% - 2px"
+          ],
+          "$scrolling_pane_offset": [
+            2,
+            0
+          ],
+          "$scroll_bar_right_padding_size": [
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "quadro": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "fundo": {
+          "type": "image",
+          "texture": "textures/bedhost/ui/painel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1
+        }
+      },
+      {
+        "faixa": {
+          "type": "image",
+          "texture": "textures/bedhost/ui/cabecalho",
+          "size": [
+            "100% - 4px",
+            26
+          ],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            2
+          ],
+          "layer": 2
+        }
+      },
+      {
+        "logo": {
+          "type": "image",
+          "texture": "textures/bedhost/ui/logo",
+          "size": [
+            20,
+            20
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            5
+          ],
+          "layer": 6
+        }
+      },
+      {
+        "titulo@bedhost_menu.titulo": {}
+      },
+      {
+        "fechar@bedhost_menu.fechar": {}
+      }
+    ]
+  },
+  "titulo": {
+    "type": "label",
+    "text": "#text",
+    "size": [
+      "100% - 80px",
+      10
+    ],
+    "max_size": [
+      "100% - 80px",
+      10
+    ],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [
+      0,
+      10
+    ],
+    "text_alignment": "center",
+    "font_type": "MinecraftTen",
+    "backup_font_type": "UIFont",
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "shadow": true,
+    "layer": 6,
+    "bindings": [
+      {
+        "binding_name": "#title_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(#title_text - '§h§b§p§r')",
+        "target_property_name": "#text"
+      }
+    ]
+  },
+  "fechar": {
+    "type": "button",
+    "size": [
+      16,
+      16
+    ],
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [
+      -7,
+      6
+    ],
+    "layer": 6,
+    "focus_enabled": true,
+    "sound_name": "random.click",
+    "default_control": "default",
+    "hover_control": "hover",
+    "pressed_control": "pressed",
+    "locked_control": "",
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.menu_exit",
+        "mapping_type": "pressed"
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "button.menu_exit",
+        "mapping_type": "focused"
+      }
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "texture": "textures/bedhost/ui/fechar",
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "textures/bedhost/ui/fechar_hover",
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "textures/bedhost/ui/fechar_press",
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      }
+    ]
+  },
+  "conteudo": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100% - 4px",
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "texto@bedhost_menu.texto": {}
+      },
+      {
+        "botoes@bedhost_menu.botoes": {}
+      }
+    ]
+  },
+  "texto": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%c + 6px"
+    ],
+    "bindings": [
+      {
+        "binding_name": "#form_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#form_text = ''))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "rotulo": {
+          "type": "label",
+          "text": "#form_text",
+          "size": [
+            "100% - 4px",
+            "default"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            2,
+            2
+          ],
+          "text_alignment": "left",
+          "color": "$bh_texto",
+          "shadow": true,
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "botoes": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "factory": {
+      "name": "buttons",
+      "control_ids": {
+        "button": "@bedhost_menu.item",
+        "label": "@bedhost_menu.rotulo",
+        "header": "@bedhost_menu.secao",
+        "divider": "@bedhost_menu.divisor"
+      },
+      "factory_variables": [
+        "$bh_texto",
+        "$bh_mudo"
+      ]
+    },
+    "collection_name": "form_buttons",
+    "bindings": [
+      {
+        "binding_name": "#form_button_contents",
+        "binding_name_override": "#collection_length"
+      }
+    ]
+  },
+  "item": {
+    "type": "panel",
+    "size": [
+      "100%",
+      34
+    ],
+    "controls": [
+      {
+        "conteudo": {
+          "type": "panel",
+          "size": [
+            "100%",
+            32
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "controls": [
+            {
+              "botao@bedhost_menu.botao": {}
+            },
+            {
+              "linha@bedhost_menu.linha": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "botao": {
+    "type": "button",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 3,
+    "focus_enabled": true,
+    "focus_magnet_enabled": true,
+    "sound_name": "random.click",
+    "default_control": "default",
+    "hover_control": "hover",
+    "pressed_control": "pressed",
+    "locked_control": "",
+    "bindings": [
+      {
+        "binding_type": "collection_details",
+        "binding_collection_name": "form_buttons"
+      }
+    ],
+    "button_mappings": [
+      {
+        "from_button_id": "button.menu_select",
+        "to_button_id": "button.form_button_click",
+        "mapping_type": "pressed"
+      },
+      {
+        "from_button_id": "button.menu_ok",
+        "to_button_id": "button.form_button_click",
+        "mapping_type": "focused"
+      }
+    ],
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "texture": "textures/bedhost/ui/botao",
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "hover": {
+          "type": "image",
+          "texture": "textures/bedhost/ui/botao_hover",
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      },
+      {
+        "pressed": {
+          "type": "image",
+          "texture": "textures/bedhost/ui/botao_press",
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      }
+    ]
+  },
+  "linha": {
+    "type": "stack_panel",
+    "orientation": "horizontal",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 4,
+    "controls": [
+      {
+        "margem": {
+          "type": "panel",
+          "size": [
+            5,
+            "100%"
+          ]
+        }
+      },
+      {
+        "area_icone@bedhost_menu.area_icone": {}
+      },
+      {
+        "area_texto": {
+          "type": "panel",
+          "size": [
+            "fill",
+            "100%"
+          ],
+          "controls": [
+            {
+              "rotulo@bedhost_menu.rotulo_botao": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "area_icone": {
+    "type": "panel",
+    "size": [
+      28,
+      "100%"
+    ],
+    "bindings": [
+      {
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_name": "#form_button_texture"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not (#form_button_texture = ''))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "icone@bedhost_menu.icone": {}
+      }
+    ]
+  },
+  "icone": {
+    "type": "image",
+    "size": [
+      22,
+      22
+    ],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "bindings": [
+      {
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_name": "#form_button_texture",
+        "binding_name_override": "#texture"
+      },
+      {
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_name": "#form_button_texture_file_system",
+        "binding_name_override": "#texture_file_system"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "rotulo_botao": {
+    "type": "label",
+    "text": "#form_button_text",
+    "size": [
+      "100% - 4px",
+      "default"
+    ],
+    "max_size": [
+      "100% - 4px",
+      30
+    ],
+    "anchor_from": "left_middle",
+    "anchor_to": "left_middle",
+    "text_alignment": "left",
+    "color": "$bh_texto",
+    "shadow": true,
+    "bindings": [
+      {
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons",
+        "binding_name": "#form_button_text"
+      }
+    ]
+  },
+  "rotulo": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%c + 4px"
+    ],
+    "controls": [
+      {
+        "texto": {
+          "type": "label",
+          "text": "#form_button_text",
+          "size": [
+            "100% - 4px",
+            "default"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            2,
+            2
+          ],
+          "text_alignment": "left",
+          "color": "$bh_texto",
+          "shadow": true,
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_name": "#form_button_text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "secao": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%c + 8px"
+    ],
+    "controls": [
+      {
+        "texto": {
+          "type": "label",
+          "text": "#form_button_text",
+          "size": [
+            "100% - 4px",
+            "default"
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            2,
+            5
+          ],
+          "text_alignment": "left",
+          "font_type": "MinecraftTen",
+          "backup_font_type": "UIFont",
+          "shadow": true,
+          "color": "$bh_mudo",
+          "bindings": [
+            {
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_name": "#form_button_text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "divisor": {
+    "type": "panel",
+    "size": [
+      "100%",
+      8
+    ],
+    "controls": [
+      {
+        "linha": {
+          "type": "image",
+          "texture": "textures/bedhost/ui/cabecalho",
+          "size": [
+            "100%",
+            2
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center"
+        }
+      }
+    ]
+  }
+}

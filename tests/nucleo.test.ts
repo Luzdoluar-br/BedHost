@@ -103,7 +103,8 @@ test("config: padrão, sanitização e gravação", () => {
   const kv = new MemoriaKV();
   assert.equal(lerConfig(kv).opsSaoDonos, true);
   const c = sanearConfig({ opsSaoDonos: "sim", avisarEquipe: false, maxAuditoria: 99999, permissoes: { "mod.banir": 2, "x": 4 } });
-  assert.deepEqual(c, { opsSaoDonos: true, avisarEquipe: false, maxAuditoria: 300, permissoes: { "mod.banir": 2 } });
+  assert.deepEqual(c, { opsSaoDonos: true, avisarEquipe: false, visual: true, maxAuditoria: 300, permissoes: { "mod.banir": 2 } });
+  assert.equal(sanearConfig({ visual: false }).visual, false);
   assert.equal(sanearConfig({ maxAuditoria: 1 }).maxAuditoria, 20);
   assert.equal(sanearConfig(42).maxAuditoria, 150);
   assert.equal(gravarConfig(kv, c), true);
