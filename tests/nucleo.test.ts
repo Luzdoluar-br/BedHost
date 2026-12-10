@@ -291,7 +291,10 @@ test("ranks: placa de nome, etiqueta e tabela pública", async () => {
   const com = r.nomeNaPlaca(dono, "Ana", true);
   assert.ok(com.includes(g.caractereDoGlyph(dono.glyph)) && com.includes("§6Ana"));
   assert.ok(!r.nomeNaPlaca(dono, "Ana", false).includes(""), "sem glyph quando desligado");
-  assert.equal(r.nomeNaPlaca(r.rankDe(kv, "9"), "Beto", true), "§fBeto§r", "rank padrão sem glyph nem prefixo");
+  const membro = r.rankDe(kv, "9");
+  assert.equal(membro.nome, "Membro", "o rank que todo mundo tem se chama Membro");
+  assert.equal(r.nomeNaPlaca(membro, "Beto", true), `§f${g.caractereDoGlyph(membro.glyph)}§r §9Beto§r`, "Membro: espada azul e nome azul");
+  assert.ok(g.caractereDoGlyph(membro.glyph) !== "", "Membro tem símbolo");
   const t = r.tabelaPublica(kv);
   assert.equal(t.padrao, r.ID_PADRAO);
   assert.ok(t.ranks.every((x) => typeof x.glyph === "string"));

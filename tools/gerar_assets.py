@@ -585,11 +585,56 @@ GLYPH_ARTE = {
     "pro": ("PRO", (30, 60, 150), CLARO_TXT),
     "jog": ("JOG", (120, 125, 135), CLARO_TXT),
     "novo": ("NOVO", (115, 205, 95), ESCURO_TXT),
+    # símbolos (texto "@forma", cor principal): vão ao lado do [CARGO] no chat
+    "iespada": ("@espada", (60, 130, 240), None),
+    "icoroa": ("@coroa", (240, 190, 40), None),
+    "idiamante": ("@diamante", (60, 200, 230), None),
+    "iestrela": ("@estrela", (150, 80, 225), None),
+    "iescudo": ("@escudo", (220, 55, 60), None),
+    "imartelo": ("@martelo", (60, 170, 215), None),
+    "icoracao": ("@coracao", (70, 190, 90), None),
+    "iouro": ("@estrela", (245, 200, 50), None),
+    "iraio": ("@raio", (250, 215, 60), None),
+    "ichama": ("@chama", (235, 110, 30), None),
+    "ilivro": ("@livro", (120, 80, 200), None),
+    "ispada": ("@espada", (210, 215, 225), None),
 }
 GLYPH_CELULA = 32
 
+# Símbolos (9x9, com contorno): K contorno, M cor principal, L brilho, D sombra, Y ouro, B madeira.
+ICONE_FORMAS = {
+    "espada": ["....K....", "...KLK...", "...KLK...", "...KMK...", "...KMK...", ".KKKMKKK.", ".KYYYYYK.", "...KBK...", "...KKK..."],
+    "coroa": [".........", "K...K...K", "KK.KYK.KK", "KYKKYKKYK", "KYYYYYYYK", "KYLYYYLYK", "KYYYYYYYK", "KDDDDDDDK", "KKKKKKKKK"],
+    "diamante": [".........", "..KKKKK..", ".KLMMMMK.", "KLMMLMMMK", "KKKKKKKKK", ".KMMMMMK.", "..KMMMK..", "...KMK...", "....K...."],
+    "estrela": ["....K....", "...KMK...", "...KMK...", "KKKKLMKKK", "KMMMMMMMK", ".KMMMMMK.", ".KMMKMMK.", "KMMK.KMMK", "KKK...KKK"],
+    "escudo": ["KKKKKKKKK", "KMMMLMMMK", "KMMMLMMMK", "KLLLLLLLK", "KMMMLMMDK", ".KMMLMDK.", "..KMLDK..", "...KDK...", "....K...."],
+    "martelo": [".........", "KKKKKKKKK", "KLLMMMMDK", "KLMMMMMDK", "KKKKBKKKK", "...KBK...", "...KBK...", "...KBK...", "...KKK..."],
+    "coracao": [".........", ".KKK.KKK.", "KLLMKMMMK", "KLMMMMMMK", "KMMMMMMDK", ".KMMMMDK.", "..KMMDK..", "...KDK...", "....K...."],
+    "raio": ["....KKK..", "...KMMK..", "..KMMK...", ".KMMMMK..", "KKKKMMK..", "...KMMK..", "...KMK...", "..KMK....", "..KK....."],
+    "chama": ["....K....", "...KMK...", "..KKMMK..", ".KMMLMMK.", ".KMLLLMK.", "KMLLLLLMK", "KMMLLLMMK", ".KMMMMMK.", "..KKKKK.."],
+    "livro": [".........", ".KKKKKKK.", "KMMMKLLLK", "KMLMKLLLK", "KMMMKLLLK", "KMMMKLLLK", "KDDDKDDDK", ".KKKKKKK.", "........."],
+}
+
+
+def icone_celula(forma, principal):
+    brilho = tuple(min(255, int(c + (255 - c) * 0.55)) for c in principal)
+    sombra = tuple(int(c * 0.6) for c in principal)
+    cores = {"K": CONTORNO_GLYPH, "M": principal, "L": brilho, "D": sombra, "Y": (250, 214, 60), "B": (140, 90, 45)}
+    mapa = ICONE_FORMAS[forma]
+    im = Image.new("RGBA", (9, 9), (0, 0, 0, 0))
+    for y, linha in enumerate(mapa):
+        assert len(linha) == 9, f"ícone {forma} linha {y} tem {len(linha)} colunas"
+        for x, ch in enumerate(linha):
+            if ch != ".":
+                im.putpixel((x, y), cores[ch] + (255,))
+    cel = Image.new("RGBA", (GLYPH_CELULA, GLYPH_CELULA), (0, 0, 0, 0))
+    cel.alpha_composite(im, (0, (GLYPH_CELULA - 9) // 2))
+    return cel
+
 
 def glyph_celula(texto, fill, fg):
+    if texto.startswith("@"):
+        return icone_celula(texto[1:], fill)
     letras = [FONTE_3X5[c] for c in texto]
     larg_texto = sum(len(l[0]) for l in letras) + (len(letras) - 1)
     w, h = larg_texto + 6, 9  # contorno 1 + folga 2 de cada lado; 5 de letra + 2 de folga + contorno em cima e embaixo

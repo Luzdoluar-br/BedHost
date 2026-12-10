@@ -49,15 +49,37 @@ const iconeDe = (nome: (typeof GLYPHS)[number]): number => GLYPHS.indexOf(nome);
 /** Ranks de exemplo (editáveis e apagáveis, menos o padrão). Do mais alto para o mais baixo. */
 export function ranksIniciais(): Rank[] {
   return [
-    { id: "dono", nome: "Dono", cor: "6", glyph: iconeDe("dono"), prefixo: "" },
-    { id: "ceo", nome: "CEO", cor: "9", glyph: iconeDe("ceo"), prefixo: "" },
-    { id: "diretor", nome: "Diretor", cor: "5", glyph: iconeDe("dir"), prefixo: "" },
-    { id: "administrador", nome: "Administrador", cor: "c", glyph: iconeDe("adm"), prefixo: "" },
-    { id: "moderador", nome: "Moderador", cor: "b", glyph: iconeDe("mod"), prefixo: "" },
-    { id: "ajudante", nome: "Ajudante", cor: "a", glyph: iconeDe("ajud"), prefixo: "" },
-    { id: "vip", nome: "VIP", cor: "e", glyph: iconeDe("vip"), prefixo: "" },
-    { id: ID_PADRAO, nome: "Jogador", cor: "f", glyph: null, prefixo: "" },
+    { id: "dono", nome: "Dono", cor: "6", glyph: iconeDe("icoroa"), prefixo: "" },
+    { id: "ceo", nome: "CEO", cor: "9", glyph: iconeDe("idiamante"), prefixo: "" },
+    { id: "diretor", nome: "Diretor", cor: "5", glyph: iconeDe("iestrela"), prefixo: "" },
+    { id: "administrador", nome: "Administrador", cor: "c", glyph: iconeDe("iescudo"), prefixo: "" },
+    { id: "moderador", nome: "Moderador", cor: "b", glyph: iconeDe("imartelo"), prefixo: "" },
+    { id: "ajudante", nome: "Ajudante", cor: "a", glyph: iconeDe("icoracao"), prefixo: "" },
+    { id: "vip", nome: "VIP", cor: "e", glyph: iconeDe("iouro"), prefixo: "" },
+    PADRAO,
   ];
+}
+
+/** Rank que todo mundo tem (id interno "jogador", nome "Membro", espada azul). */
+const PADRAO: Rank = { id: ID_PADRAO, nome: "Membro", cor: "9", glyph: GLYPHS.indexOf("iespada"), prefixo: "" };
+
+/** Ranks de exemplo da versão anterior (etiquetas de texto): se o dono nunca mexeu neles, passam para os símbolos novos. */
+const ANTIGOS: Record<string, { nome: string; glyph: string; novo: string }> = {
+  dono: { nome: "Dono", glyph: "dono", novo: "icoroa" },
+  ceo: { nome: "CEO", glyph: "ceo", novo: "idiamante" },
+  diretor: { nome: "Diretor", glyph: "dir", novo: "iestrela" },
+  administrador: { nome: "Administrador", glyph: "adm", novo: "iescudo" },
+  moderador: { nome: "Moderador", glyph: "mod", novo: "imartelo" },
+  ajudante: { nome: "Ajudante", glyph: "ajud", novo: "icoracao" },
+  vip: { nome: "VIP", glyph: "vip", novo: "iouro" },
+};
+function atualizarExemplos(lista: Rank[]): Rank[] {
+  return lista.map((r) => {
+    if (r.id === ID_PADRAO && r.nome === "Jogador" && r.glyph === null && r.cor === "f" && r.prefixo === "") return { ...PADRAO };
+    const a = ANTIGOS[r.id];
+    if (a && r.nome === a.nome && r.glyph === GLYPHS.indexOf(a.glyph as (typeof GLYPHS)[number]) && r.prefixo === "") return { ...r, glyph: GLYPHS.indexOf(a.novo as (typeof GLYPHS)[number]) };
+    return r;
+  });
 }
 
 function rankValido(r: unknown): r is Rank {
@@ -72,8 +94,8 @@ function rankValido(r: unknown): r is Rank {
 /** Lista na ordem de hierarquia (primeiro = mais alto). Sem nada gravado devolve os exemplos; o rank padrão sempre existe. */
 export function listar(kv: KV): Rank[] {
   const bruto = ler<unknown>(kv, CHAVE, VERSAO, () => undefined);
-  let lista = Array.isArray(bruto) ? bruto.filter(rankValido) : ranksIniciais();
-  if (!lista.some((r) => r.id === ID_PADRAO)) lista = [...lista, { id: ID_PADRAO, nome: "Jogador", cor: "f", glyph: null, prefixo: "" }];
+  let lista = Array.isArray(bruto) ? atualizarExemplos(bruto.filter(rankValido)) : ranksIniciais();
+  if (!lista.some((r) => r.id === ID_PADRAO)) lista = [...lista, { ...PADRAO }];
   return lista;
 }
 

@@ -46,7 +46,7 @@ test("formato: variáveis, ordem de escolha e valores não são reinterpretados"
   assert.equal(escolherFormato(cfg, "Ana", "vip"), "{glyph} {player} » {message}");
   assert.equal(escolherFormato(cfg, "BETO", "vip"), "Beto disse {message}", "jogador vence rank");
   const d = { jogador: "Ana", rank: vip, cla: ana.cla, mundo: "Overworld", hora: "12:00", mensagem: "oi" };
-  assert.equal(renderizar("{glyph} {player} » {message}", d), " Ana » oi");
+  assert.equal(renderizar("{glyph} {player} » {message}", d), `§f${vip.glyph}§r Ana » oi`, "o símbolo vai em branco para manter as cores do desenho");
   assert.equal(renderizar("{clan} {player} {rank} {world} {time}", d), "§6[LOB]§r Ana VIP Overworld 12:00");
   assert.equal(renderizar("{rankcolor}{player}§r {desconhecida}{message}", d), "§eAna§r oi", "variável desconhecida some");
   assert.equal(renderizar("{clan} {player} » {message}", { ...d, cla: undefined }), "Ana » oi", "variável vazia não deixa espaço duplo");
@@ -136,7 +136,7 @@ test("chat: fluxo completo (formato, canal, menção, discord)", () => {
   assert.ok(r.acao === "enviar");
   if (r.acao === "enviar") {
     assert.equal(r.canal, "global");
-    assert.equal(r.linha, "§6[LOB]§r  Ana » oi §e@Beto§r, tudo bem?");
+    assert.equal(r.linha, `§6[LOB]§r §f${vip.glyph}§r Ana » oi §e@Beto§r, tudo bem?`);
     assert.deepEqual(r.mencionados, ["Beto"]);
     assert.equal(r.discord, true);
     assert.equal(r.texto, "oi @Beto, tudo bem?", "o texto do Discord não leva cor");

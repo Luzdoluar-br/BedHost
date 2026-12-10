@@ -132,3 +132,42 @@ test("simulação: 6 jogadores fazendo 3000 operações aleatórias de Zaps nunc
   assert.equal(zap.totalCirculando(kv), entrou - saiu, "o que existe = o que entrou - o que saiu (gasto e taxa)");
   assert.equal(zap.recuperarPendencia(kv), false, "nenhuma transferência ficou pela metade");
 });
+
+test("ranks: o padrão antigo (Jogador, sem símbolo) vira Membro com espada, mas rank editado pelo dono não é tocado", async () => {
+  const { listar, ID_PADRAO } = await import("../products/bedpanel/src/nucleo/ranks.ts");
+  const { GLYPHS } = await import("../products/bedpanel/src/nucleo/glyphs.ts");
+  const kv = new MemoriaKV();
+  const antigo = [
+    { id: "dono", nome: "Dono", cor: "6", glyph: GLYPHS.indexOf("dono"), prefixo: "" },
+    { id: "vip", nome: "VIP Ouro", cor: "e", glyph: GLYPHS.indexOf("vip"), prefixo: "" }, // o dono renomeou
+    { id: ID_PADRAO, nome: "Jogador", cor: "f", glyph: null, prefixo: "" },
+  ];
+  kv.set("bp:rk", JSON.stringify({ v: 1, d: antigo }));
+  const lista = listar(kv);
+  const por = (id: string) => lista.find((r) => r.id === id);
+  if (!lista.length || lista.length !== 3) {
+    // a chave de armazenamento não é a esperada: o teste precisa ser ajustado, não ignorado
+    assert.fail(`lista inesperada: ${JSON.stringify(lista.map((r) => r.id))}`);
+  }
+  assert.equal(por(ID_PADRAO)?.nome, "Membro");
+  assert.equal(por("dono")?.glyph, GLYPHS.indexOf("icoroa"), "exemplo intocado passa para o símbolo");
+  assert.equal(por("vip")?.glyph, GLYPHS.indexOf("vip"), "rank renomeado pelo dono não muda");
+});
+
+test("ranks: o padrão antigo (Jogador, sem símbolo) vira Membro com espada, mas rank editado pelo dono não é tocado", async () => {
+  const { listar, ID_PADRAO } = await import("../products/bedpanel/src/nucleo/ranks.ts");
+  const { GLYPHS } = await import("../products/bedpanel/src/nucleo/glyphs.ts");
+  const kv = new MemoriaKV();
+  const antigo = [
+    { id: "dono", nome: "Dono", cor: "6", glyph: GLYPHS.indexOf("dono"), prefixo: "" },
+    { id: "vip", nome: "VIP Ouro", cor: "e", glyph: GLYPHS.indexOf("vip"), prefixo: "" }, // o dono renomeou
+    { id: ID_PADRAO, nome: "Jogador", cor: "f", glyph: null, prefixo: "" },
+  ];
+  kv.set("bp:rk", JSON.stringify({ v: 1, d: antigo }));
+  const lista = listar(kv);
+  const por = (id: string) => lista.find((r) => r.id === id);
+  assert.equal(lista.length, 3);
+  assert.equal(por(ID_PADRAO)?.nome, "Membro");
+  assert.equal(por("dono")?.glyph, GLYPHS.indexOf("icoroa"), "exemplo intocado passa para o símbolo");
+  assert.equal(por("vip")?.glyph, GLYPHS.indexOf("vip"), "rank renomeado pelo dono não muda");
+});

@@ -49,7 +49,7 @@ export function valoresDas(d: DadosLinha): Record<Variavel, string> {
   return {
     player: limpo(d.jogador, 32),
     rank: limpo(d.rank?.nome ?? "", 24),
-    glyph: d.rank?.glyph ?? "",
+    glyph: d.rank?.glyph ? `§f${d.rank.glyph}§r` : "", // §f: o símbolo mantém as cores do desenho
     rankcolor: d.rank?.cor ? `§${d.rank.cor}` : "§7",
     prefix: d.rank?.prefixo ? `${limpo(d.rank.prefixo, 12)} ` : "",
     message: d.mensagem,
