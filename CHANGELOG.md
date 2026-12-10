@@ -2,6 +2,16 @@
 
 Segue [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## BedPanel 1.2.0 - 2026-12-10
+Fase 2 da [Central de Administração](docs/CENTRAL.md): BedRanks.
+
+- **Ranks próprios** (menu **Ranks** no painel): criar, editar, duplicar, apagar e ordenar a hierarquia; nome, cor, etiqueta (glyph) e prefixo, com pré-visualização antes de aplicar. Vêm 8 exemplos (Dono, CEO, Diretor, Administrador, Moderador, Ajudante, VIP, Jogador), todos editáveis. O rank padrão (Jogador) vale para quem não tem rank e não pode ser apagado.
+- **Etiquetas (glyphs) de 2 a 5 letras** em pixel art, na fonte do resource pack (16 prontas: DONO, CEO, DIR, ADM, MOD, AJUD, VIP, VIP+, MVP, DEV, STAFF, BUILD, YT, PRO, JOG, NOVO). Precisam do BedPanel_RP; dá para desligar nas configurações.
+- **Placa de nome** sobre a cabeça mostra a etiqueta, o prefixo e o nome na cor do rank (liga/desliga nas configurações).
+- **Alterar rank** no perfil do jogador (online ou offline). Só ranks do seu nível ou abaixo, a não ser que seja Dono; não mexe em quem tem rank acima do seu.
+- Para outros módulos (BedChat): tag `bedhost:rank:<id>` em cada jogador com rank e a tabela dos ranks publicada no script event `bedhost:ranks_tabela`. Capacidade `ranks.identity`.
+- Novas permissões: `ranks.gerenciar` e `ranks.atribuir` (Administrador por padrão).
+
 ## BedPanel 1.1.0 - 2026-12-10
 Fase 1 da [Central de Administração](docs/CENTRAL.md).
 

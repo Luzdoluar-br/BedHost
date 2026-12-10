@@ -4,7 +4,7 @@
     "name": "BedPanel (BedHost)",
     "description": "Painel de administração do BedHost: jogadores, moderação, mundo e registro da equipe.",
     "uuid": "d8481c83-9144-416b-ba77-1f99f82b3a4e",
-    "version": [1, 1, 0],
+    "version": [1, 2, 0],
     "min_engine_version": [1, 26, 50]
   },
   "modules": [
@@ -12,7 +12,7 @@
       "type": "script",
       "language": "javascript",
       "uuid": "2419727f-3ef5-4a34-953e-ccf628146205",
-      "version": [1, 1, 0],
+      "version": [1, 2, 0],
       "entry": "scripts/main.js"
     }
   ],

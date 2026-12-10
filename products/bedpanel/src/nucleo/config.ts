@@ -8,6 +8,10 @@ export interface Config {
   avisarEquipe: boolean;
   /** Usa o visual azul personalizado (precisa do pack BedPanel_RP). Desligue se outro addon também mudar os formulários. */
   visual: boolean;
+  /** Mostra o rank (glyph e prefixo) na placa de nome sobre a cabeça. */
+  nomeComRank: boolean;
+  /** Usa os glyphs de rank (precisa do pack BedPanel_RP em quem joga; sem ele aparece um quadradinho). */
+  glyphs: boolean;
   /** Quantas ações o registro da equipe guarda (as mais antigas saem primeiro). */
   maxAuditoria: number;
   /** Níveis mínimos alterados pelo Dono (só o que difere do padrão). */
@@ -17,7 +21,7 @@ export interface Config {
 export const LIMITE_AUDITORIA = { min: 20, max: 300 } as const;
 
 export function configPadrao(): Config {
-  return { opsSaoDonos: true, avisarEquipe: true, visual: true, maxAuditoria: 150, permissoes: {} };
+  return { opsSaoDonos: true, avisarEquipe: true, visual: true, nomeComRank: true, glyphs: true, maxAuditoria: 150, permissoes: {} };
 }
 
 const CHAVE = "bp:c";
@@ -33,6 +37,8 @@ export function sanearConfig(bruto: unknown): Config {
     opsSaoDonos: typeof b.opsSaoDonos === "boolean" ? b.opsSaoDonos : padrao.opsSaoDonos,
     avisarEquipe: typeof b.avisarEquipe === "boolean" ? b.avisarEquipe : padrao.avisarEquipe,
     visual: typeof b.visual === "boolean" ? b.visual : padrao.visual,
+    nomeComRank: typeof b.nomeComRank === "boolean" ? b.nomeComRank : padrao.nomeComRank,
+    glyphs: typeof b.glyphs === "boolean" ? b.glyphs : padrao.glyphs,
     maxAuditoria: Math.min(LIMITE_AUDITORIA.max, Math.max(LIMITE_AUDITORIA.min, max)),
     permissoes: sanearSobrescritas(b.permissoes),
   };

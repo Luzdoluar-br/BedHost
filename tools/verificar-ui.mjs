@@ -97,6 +97,16 @@ else {
 for (let n = 1; n < 5; n++) if (!jsonTexto.includes(`§e§${n}§r`)) erros.push(`marcador da logo ${n} (§e§${n}§r) não aparece no JSON UI`);
 if (!/EMBLEMAS\s*=\s*\["painel", "jogadores", "moderacao", "mundo", "admin"\]/.test(readFileSync(join(raiz, "products", "bedpanel", "src", "jogo", "ui.ts"), "utf8"))) erros.push("EMBLEMAS em ui.ts mudou: ajuste o JSON UI, tools/gerar_assets.py e este teste");
 for (const n of ["painel", "jogadores", "moderacao", "mundo", "admin"]) if (!existsSync(join(rp, "textures", "bedhost", "ui", `emb_${n}.png`))) erros.push(`logo do menu não existe: emb_${n}.png`);
+// glyphs de rank: a ordem em src/nucleo/glyphs.ts tem de ser a do desenho em tools/gerar_assets.py, e a folha tem de existir
+{
+  const ts = readFileSync(join(raiz, "products", "bedpanel", "src", "nucleo", "glyphs.ts"), "utf8");
+  const py = readFileSync(join(raiz, "tools", "gerar_assets.py"), "utf8");
+  const listaTs = /GLYPHS\s*=\s*\[([^\]]+)\]/.exec(ts)?.[1]?.match(/"([a-z]+)"/g)?.map((s) => s.replaceAll('"', ""));
+  const bloco = /GLYPH_ARTE\s*=\s*\{([\s\S]*?)\n\}/.exec(py)?.[1] ?? "";
+  const listaPy = [...bloco.matchAll(/^\s*"([a-z]+)":/gm)].map((m) => m[1]);
+  if (!listaTs || listaTs.join() !== listaPy.join()) erros.push(`a lista de glyphs de ts (${listaTs?.join(",")}) não bate com a do gerador (${listaPy.join(",")})`);
+  if (!existsSync(join(rp, "font", "glyph_E6.png"))) erros.push("rp/font/glyph_E6.png não existe (rode python tools/gerar_assets.py)");
+}
 // as 10 linhas de conexão, o nó central e os anéis têm de existir (o hub referencia liga_0..liga_9)
 for (const n of ["no_central", "aneis", ...Array.from({ length: 10 }, (_, i) => `liga_${i}`)])
   if (!existsSync(join(rp, "textures", "bedhost", "ui", `${n}.png`))) erros.push(`textura do hub não existe: ${n}.png`);

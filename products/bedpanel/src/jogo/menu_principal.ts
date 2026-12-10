@@ -5,6 +5,7 @@ import { visaoGeral } from "./menu_visao.ts";
 import { menuAdmin } from "./menu_admin.ts";
 import { menuJogadores } from "./menu_jogadores.ts";
 import { menuModeracao } from "./menu_moderacao.ts";
+import { menuRanks } from "./menu_ranks.ts";
 import { menuMundo } from "./menu_mundo.ts";
 import { menu, type Botao } from "./ui.ts";
 
@@ -17,6 +18,7 @@ export async function abrirPrincipal(p: Player): Promise<void> {
   if (pode(p, "jogadores.ver")) botoes.push({ texto: "Jogadores", icone: "jogadores", ao: () => menuJogadores(p) });
   if (temAlguma(p, "mod.")) botoes.push({ texto: "Moderação", icone: "moderacao", ao: () => menuModeracao(p) });
   if (temAlguma(p, "mundo.")) botoes.push({ texto: "Mundo", icone: "mundo", ao: () => menuMundo(p) });
+  if (pode(p, "ranks.gerenciar")) botoes.push({ texto: "Ranks", icone: "equipe", ao: () => menuRanks(p) });
   botoes.push({ texto: "Administração", icone: "admin", ao: () => menuAdmin(p) });
   await menu(
     p,

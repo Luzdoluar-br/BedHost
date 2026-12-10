@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { RegistroDeModulos, VERSAO_CONTRATO, contratoCompativel, lerManifesto } from "../packages/contracts/src/index.ts";
 
-const bom = { id: "bedpanel", nome: "BedPanel", versao: "1.1.0", contrato: 1, capacidades: ["panel.administration"], integracoesOpcionais: ["ranks.identity"] };
+const bom = { id: "bedpanel", nome: "BedPanel", versao: "1.2.0", contrato: 1, capacidades: ["panel.administration"], integracoesOpcionais: ["ranks.identity"] };
 
 test("contratos: manifesto válido é aceito", () => {
   assert.deepEqual(lerManifesto(JSON.stringify(bom)), bom);

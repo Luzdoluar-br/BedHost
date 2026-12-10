@@ -103,7 +103,7 @@ test("config: padrão, sanitização e gravação", () => {
   const kv = new MemoriaKV();
   assert.equal(lerConfig(kv).opsSaoDonos, true);
   const c = sanearConfig({ opsSaoDonos: "sim", avisarEquipe: false, maxAuditoria: 99999, permissoes: { "mod.banir": 2, "x": 4 } });
-  assert.deepEqual(c, { opsSaoDonos: true, avisarEquipe: false, visual: true, maxAuditoria: 300, permissoes: { "mod.banir": 2 } });
+  assert.deepEqual(c, { opsSaoDonos: true, avisarEquipe: false, visual: true, nomeComRank: true, glyphs: true, maxAuditoria: 300, permissoes: { "mod.banir": 2 } });
   assert.equal(sanearConfig({ visual: false }).visual, false);
   assert.equal(sanearConfig({ maxAuditoria: 1 }).maxAuditoria, 20);
   assert.equal(sanearConfig(42).maxAuditoria, 150);
@@ -237,4 +237,73 @@ test("denúncias: regras de abuso, encerramento e limite", async () => {
   assert.equal(d.encerrar(kv, 1, "rejeitada", "Staff", 10), undefined, "já encerrada");
   assert.equal(d.contarAbertas(kv), 2);
   assert.equal(d.listar(kv, "resolvida").length, 1);
+});
+
+test("ranks: exemplos, criar, editar, nome repetido, ordem e rank padrão", async () => {
+  const r = await import("../products/bedpanel/src/nucleo/ranks.ts");
+  const g = await import("../products/bedpanel/src/nucleo/glyphs.ts");
+  const kv = new MemoriaKV();
+  assert.deepEqual(r.listar(kv).map((x) => x.id).slice(0, 2), ["dono", "ceo"]);
+  assert.equal(r.listar(kv).at(-1)?.id, r.ID_PADRAO);
+  const novo = r.criar(kv, { nome: "Super VIP", cor: "d", glyph: g.GLYPHS.indexOf("vipmais"), prefixo: "[SV]" });
+  assert.ok(novo.ok);
+  assert.equal(r.listar(kv).at(-1)?.id, r.ID_PADRAO, "novo entra antes do padrão");
+  assert.equal(r.criar(kv, { nome: "super vip", cor: "d", glyph: null, prefixo: "" }).ok, false, "nome repetido (sem acento/maiúscula)");
+  assert.equal(r.criar(kv, { nome: "x", cor: "d", glyph: null, prefixo: "" }).ok, false, "nome curto");
+  assert.equal(r.criar(kv, { nome: "Teste", cor: "z", glyph: null, prefixo: "" }).ok, false, "cor inválida");
+  assert.equal(r.criar(kv, { nome: "Teste", cor: "a", glyph: 99, prefixo: "" }).ok, false, "glyph inválido");
+  assert.equal(r.criar(kv, { nome: "§cHack\nNome", cor: "a", glyph: null, prefixo: "§k[X]" }).ok && r.obter(kv, "hack-nome")?.prefixo, "[X]", "texto é limpo");
+  const id = novo.ok ? novo.valor.id : "";
+  assert.ok(r.editar(kv, id, { nome: "Super VIP", cor: "b", glyph: null, prefixo: "" }).ok);
+  assert.equal(r.obter(kv, id)?.cor, "b");
+  assert.ok(r.mover(kv, id, -1).ok);
+  assert.equal(r.mover(kv, r.ID_PADRAO, -1).ok, false, "padrão não se move");
+  assert.equal(r.mover(kv, "dono", -1).ok, false, "o primeiro não sobe");
+});
+
+test("ranks: atribuir, apagar volta ao padrão, contagem, duplicar e limites", async () => {
+  const r = await import("../products/bedpanel/src/nucleo/ranks.ts");
+  const kv = new MemoriaKV();
+  assert.equal(r.rankDe(kv, "10").id, r.ID_PADRAO);
+  assert.ok(r.atribuir(kv, "10", "vip").ok);
+  assert.ok(r.atribuir(kv, "11", "vip").ok);
+  assert.equal(r.rankDe(kv, "10").id, "vip");
+  assert.deepEqual(r.contagens(kv), { vip: 2 });
+  assert.equal(r.atribuir(kv, "10", "naoexiste").ok, false);
+  assert.equal(r.atribuir(kv, "../x", "vip").ok, false, "id de jogador inválido");
+  assert.equal(r.excluir(kv, r.ID_PADRAO).ok, false, "padrão não se apaga");
+  assert.ok(r.excluir(kv, "vip").ok);
+  assert.equal(r.rankDe(kv, "10").id, r.ID_PADRAO, "quem tinha o rank apagado volta ao padrão");
+  assert.deepEqual(r.contagens(kv), {});
+  const d = r.duplicar(kv, "moderador");
+  assert.ok(d.ok && d.valor.nome === "Moderador 2");
+  let i = 0;
+  while (r.criar(kv, { nome: `Rank ${i}`, cor: "a", glyph: null, prefixo: "" }).ok) i++;
+  assert.equal(r.listar(kv).length, r.MAX_RANKS, "respeita o limite");
+});
+
+test("ranks: placa de nome, etiqueta e tabela pública", async () => {
+  const r = await import("../products/bedpanel/src/nucleo/ranks.ts");
+  const g = await import("../products/bedpanel/src/nucleo/glyphs.ts");
+  const kv = new MemoriaKV();
+  const dono = r.obter(kv, "dono");
+  assert.ok(dono);
+  const com = r.nomeNaPlaca(dono, "Ana", true);
+  assert.ok(com.includes(g.caractereDoGlyph(dono.glyph)) && com.includes("§6Ana"));
+  assert.ok(!r.nomeNaPlaca(dono, "Ana", false).includes(""), "sem glyph quando desligado");
+  assert.equal(r.nomeNaPlaca(r.rankDe(kv, "9"), "Beto", true), "§fBeto§r", "rank padrão sem glyph nem prefixo");
+  const t = r.tabelaPublica(kv);
+  assert.equal(t.padrao, r.ID_PADRAO);
+  assert.ok(t.ranks.every((x) => typeof x.glyph === "string"));
+  assert.equal(g.caractereDoGlyph(-1), "");
+  assert.equal(g.caractereDoGlyph(g.GLYPHS.length), "");
+});
+
+test("ranks: dados corrompidos viram os exemplos sem quebrar", async () => {
+  const r = await import("../products/bedpanel/src/nucleo/ranks.ts");
+  const kv = new MemoriaKV();
+  kv.set("bp:rk", "{isso não é json");
+  assert.equal(r.listar(kv).length, r.ranksIniciais().length);
+  kv.set("bp:rk", JSON.stringify({ v: 1, d: [{ id: "ok", nome: "Ok", cor: "a", glyph: null, prefixo: "" }, { id: "../ruim", nome: "x", cor: "a", glyph: null, prefixo: "" }, 7] }));
+  assert.deepEqual(r.listar(kv).map((x) => x.id), ["ok", r.ID_PADRAO], "descarta o inválido e garante o padrão");
 });

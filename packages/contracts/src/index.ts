@@ -14,6 +14,11 @@ export const EVENTO_ANUNCIO = "bedhost:anuncio";
 /** Script event para pedir que todos os módulos se anunciem de novo. */
 export const EVENTO_PERGUNTA = "bedhost:quem_esta_ai";
 
+/** Script event em que o BedPanel publica a tabela de ranks (mensagem = JSON: { ranks: [{ id, nome, cor, glyph, prefixo }], padrao }). Quem formata chat ou placar usa isto. */
+export const EVENTO_RANKS_TABELA = "bedhost:ranks_tabela";
+/** Cada jogador carrega a tag `bedhost:rank:<id do rank>` (só se escolheram um rank; sem tag vale o rank padrão da tabela). */
+export const TAG_RANK = "bedhost:rank:";
+
 export interface ManifestoModulo {
   /** Identificador estável: letras minúsculas, números e "-". Ex.: "bedpanel". */
   id: string;

@@ -36,3 +36,16 @@ Marque aqui apenas o que foi realmente conferido, com a data e o nome de quem te
 - [ ] Entradas e saídas: entrar e sair mostra as linhas + / - com o nome certo.
 - [ ] Reiniciar o servidor mantém recorde, denúncias e entradas/saídas (persistência).
 - [ ] Logos dos menus: cada menu em hub mostra a sua no centro — Painel (raio B), Jogadores (constelação), Moderação (escudo), Mundo (ilhota), Administração (engrenagem); todas pulsam e ficam na frente das linhas.
+
+## 1.2.0 (BedRanks)
+- [ ] Painel > Ranks: lista os 8 exemplos com a etiqueta colorida ao lado do nome e a contagem de jogadores.
+- [ ] As etiquetas (DONO, CEO, ADM...) aparecem **legíveis** e coloridas, não como quadradinho. Se aparecer quadrado: conferir se o BedPanel_RP está ativo no mundo e no seu perfil.
+- [ ] Criar rank: nome, cor, etiqueta, prefixo; a pré-visualização mostra como fica; nome repetido e nome com 1 letra são recusados com mensagem.
+- [ ] Editar, duplicar, subir/descer na hierarquia; o rank padrão (Jogador) não sobe, não desce e não apaga.
+- [ ] Perfil de um jogador > Alterar rank: a placa de nome sobre a cabeça muda na hora (com outra conta olhando); sair e entrar mantém.
+- [ ] Apagar um rank usado por alguém: pede confirmação, e quem tinha volta ao padrão.
+- [ ] Configurações: desligar "Mostrar o rank sobre a cabeça" devolve o nome normal; desligar "Usar etiquetas" tira só a etiqueta.
+- [ ] Hierarquia: um Administrador (sem ser Dono) não consegue dar um rank acima do dele nem mexer em quem tem rank acima.
+- [ ] Reiniciar o mundo mantém ranks, ordem e quem tem qual rank.
+- [ ] `/tag @s list` mostra `bedhost:rank:<id>` para quem tem rank (usado pelo BedChat no futuro).
+

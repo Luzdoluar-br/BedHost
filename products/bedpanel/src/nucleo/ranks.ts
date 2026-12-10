@@ -1,0 +1,211 @@
+import { LIMITE_VALOR, gravar, ler, type KV } from "./armazenamento.ts";
+import { idValido } from "./banimentos.ts";
+import { GLYPHS, caractereDoGlyph } from "./glyphs.ts";
+import { normalizar, sanitizar } from "./texto.ts";
+
+/**
+ * Rank: cargo VISUAL e de benefícios do servidor (Dono, VIP, Jogador...). Não dá permissão no painel: isso continua sendo o cargo da equipe
+ * (Ajudante...Dono). Um jogador tem no máximo um rank; sem rank escolhido ele usa o rank padrão.
+ */
+export interface Rank {
+  id: string;
+  nome: string;
+  /** Código de cor do Minecraft (um caractere, ex.: "6"). */
+  cor: string;
+  /** Posição na lista GLYPHS, ou null para nenhum. */
+  glyph: number | null;
+  /** Texto curto antes do nome, ex.: "[VIP]". */
+  prefixo: string;
+}
+
+export const CORES = [
+  { codigo: "0", nome: "Preto" },
+  { codigo: "1", nome: "Azul escuro" },
+  { codigo: "2", nome: "Verde escuro" },
+  { codigo: "3", nome: "Ciano escuro" },
+  { codigo: "4", nome: "Vermelho escuro" },
+  { codigo: "5", nome: "Roxo" },
+  { codigo: "6", nome: "Dourado" },
+  { codigo: "7", nome: "Cinza" },
+  { codigo: "8", nome: "Cinza escuro" },
+  { codigo: "9", nome: "Azul" },
+  { codigo: "a", nome: "Verde" },
+  { codigo: "b", nome: "Ciano" },
+  { codigo: "c", nome: "Vermelho" },
+  { codigo: "d", nome: "Rosa" },
+  { codigo: "e", nome: "Amarelo" },
+  { codigo: "f", nome: "Branco" },
+] as const;
+
+const CODIGOS = new Set<string>(CORES.map((c) => c.codigo));
+export const MAX_RANKS = 30;
+export const ID_PADRAO = "jogador";
+
+const CHAVE = "bp:rk";
+const PREFIXO_JOGADOR = "bp:rj:";
+const VERSAO = 1;
+const iconeDe = (nome: (typeof GLYPHS)[number]): number => GLYPHS.indexOf(nome);
+
+/** Ranks de exemplo (editáveis e apagáveis, menos o padrão). Do mais alto para o mais baixo. */
+export function ranksIniciais(): Rank[] {
+  return [
+    { id: "dono", nome: "Dono", cor: "6", glyph: iconeDe("dono"), prefixo: "" },
+    { id: "ceo", nome: "CEO", cor: "9", glyph: iconeDe("ceo"), prefixo: "" },
+    { id: "diretor", nome: "Diretor", cor: "5", glyph: iconeDe("dir"), prefixo: "" },
+    { id: "administrador", nome: "Administrador", cor: "c", glyph: iconeDe("adm"), prefixo: "" },
+    { id: "moderador", nome: "Moderador", cor: "b", glyph: iconeDe("mod"), prefixo: "" },
+    { id: "ajudante", nome: "Ajudante", cor: "a", glyph: iconeDe("ajud"), prefixo: "" },
+    { id: "vip", nome: "VIP", cor: "e", glyph: iconeDe("vip"), prefixo: "" },
+    { id: ID_PADRAO, nome: "Jogador", cor: "f", glyph: null, prefixo: "" },
+  ];
+}
+
+function rankValido(r: unknown): r is Rank {
+  if (typeof r !== "object" || r === null) return false;
+  const x = r as Record<string, unknown>;
+  return (
+    typeof x.id === "string" && /^[a-z0-9-]{1,24}$/.test(x.id) && typeof x.nome === "string" && x.nome.length > 0 && typeof x.cor === "string" && CODIGOS.has(x.cor) &&
+    (x.glyph === null || (typeof x.glyph === "number" && Number.isInteger(x.glyph) && x.glyph >= 0 && x.glyph < GLYPHS.length)) && typeof x.prefixo === "string"
+  );
+}
+
+/** Lista na ordem de hierarquia (primeiro = mais alto). Sem nada gravado devolve os exemplos; o rank padrão sempre existe. */
+export function listar(kv: KV): Rank[] {
+  const bruto = ler<unknown>(kv, CHAVE, VERSAO, () => undefined);
+  let lista = Array.isArray(bruto) ? bruto.filter(rankValido) : ranksIniciais();
+  if (!lista.some((r) => r.id === ID_PADRAO)) lista = [...lista, { id: ID_PADRAO, nome: "Jogador", cor: "f", glyph: null, prefixo: "" }];
+  return lista;
+}
+
+const salvar = (kv: KV, lista: Rank[]): boolean => lista.length <= MAX_RANKS && JSON.stringify(lista).length < LIMITE_VALOR && gravar(kv, CHAVE, VERSAO, lista);
+
+export const obter = (kv: KV, id: string): Rank | undefined => listar(kv).find((r) => r.id === id);
+
+export interface DadosRank {
+  nome: string;
+  cor: string;
+  glyph: number | null;
+  prefixo: string;
+}
+
+export type Resultado<T = undefined> = { ok: true; valor: T } | { ok: false; motivo: string };
+
+function limpar(d: DadosRank): DadosRank | string {
+  const nome = sanitizar(d.nome, 20);
+  if (nome.length < 2) return "O nome precisa ter pelo menos 2 letras.";
+  if (!CODIGOS.has(d.cor)) return "Cor inválida.";
+  if (d.glyph !== null && !caractereDoGlyph(d.glyph)) return "Glyph inválido.";
+  return { nome, cor: d.cor, glyph: d.glyph, prefixo: sanitizar(d.prefixo, 10) };
+}
+
+function idLivre(lista: Rank[], nome: string): string {
+  const base = normalizar(nome).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 20) || "rank";
+  let id = base;
+  for (let i = 2; lista.some((r) => r.id === id); i++) id = `${base.slice(0, 20)}-${i}`;
+  return id;
+}
+
+const nomeEmUso = (lista: Rank[], nome: string, ignorar?: string): boolean => lista.some((r) => r.id !== ignorar && normalizar(r.nome) === normalizar(nome));
+
+/** Cria um rank abaixo de todos (o dono ajusta a posição depois). */
+export function criar(kv: KV, dados: DadosRank): Resultado<Rank> {
+  const d = limpar(dados);
+  if (typeof d === "string") return { ok: false, motivo: d };
+  const lista = listar(kv);
+  if (lista.length >= MAX_RANKS) return { ok: false, motivo: `O limite é de ${MAX_RANKS} ranks.` };
+  if (nomeEmUso(lista, d.nome)) return { ok: false, motivo: "Já existe um rank com esse nome." };
+  const novo: Rank = { id: idLivre(lista, d.nome), ...d };
+  // entra antes do rank padrão, que fica sempre por último
+  const i = lista.findIndex((r) => r.id === ID_PADRAO);
+  lista.splice(i < 0 ? lista.length : i, 0, novo);
+  return salvar(kv, lista) ? { ok: true, valor: novo } : { ok: false, motivo: "Não consegui gravar." };
+}
+
+export function editar(kv: KV, id: string, dados: DadosRank): Resultado<Rank> {
+  const d = limpar(dados);
+  if (typeof d === "string") return { ok: false, motivo: d };
+  const lista = listar(kv);
+  const r = lista.find((x) => x.id === id);
+  if (!r) return { ok: false, motivo: "Esse rank não existe mais." };
+  if (nomeEmUso(lista, d.nome, id)) return { ok: false, motivo: "Já existe um rank com esse nome." };
+  Object.assign(r, d);
+  return salvar(kv, lista) ? { ok: true, valor: r } : { ok: false, motivo: "Não consegui gravar." };
+}
+
+export function duplicar(kv: KV, id: string): Resultado<Rank> {
+  const r = obter(kv, id);
+  if (!r) return { ok: false, motivo: "Esse rank não existe mais." };
+  let nome = `${r.nome} 2`.slice(0, 20);
+  const lista = listar(kv);
+  for (let i = 3; nomeEmUso(lista, nome); i++) nome = `${r.nome.slice(0, 17)} ${i}`;
+  return criar(kv, { nome, cor: r.cor, glyph: r.glyph, prefixo: r.prefixo });
+}
+
+/** Apaga um rank. Quem tinha esse rank volta ao rank padrão. O rank padrão não pode ser apagado. */
+export function excluir(kv: KV, id: string): Resultado {
+  if (id === ID_PADRAO) return { ok: false, motivo: "O rank padrão não pode ser apagado (ele vale para quem não tem rank)." };
+  const lista = listar(kv);
+  if (!lista.some((r) => r.id === id)) return { ok: false, motivo: "Esse rank não existe mais." };
+  if (!salvar(kv, lista.filter((r) => r.id !== id))) return { ok: false, motivo: "Não consegui gravar." };
+  for (const k of kv.chaves(PREFIXO_JOGADOR)) if (kv.get(k) === id) kv.delete(k);
+  return { ok: true, valor: undefined };
+}
+
+/** Sobe (-1) ou desce (+1) um rank na hierarquia. O rank padrão fica sempre por último. */
+export function mover(kv: KV, id: string, passo: -1 | 1): Resultado {
+  const lista = listar(kv);
+  const i = lista.findIndex((r) => r.id === id);
+  if (i < 0) return { ok: false, motivo: "Esse rank não existe mais." };
+  if (id === ID_PADRAO) return { ok: false, motivo: "O rank padrão fica sempre por último." };
+  const j = i + passo;
+  if (j < 0 || lista[j]?.id === ID_PADRAO || j >= lista.length) return { ok: false, motivo: passo < 0 ? "Já é o mais alto." : "Já é o mais baixo." };
+  [lista[i], lista[j]] = [lista[j] as Rank, lista[i] as Rank];
+  return salvar(kv, lista) ? { ok: true, valor: undefined } : { ok: false, motivo: "Não consegui gravar." };
+}
+
+/** Define o rank de um jogador. `rankId` null volta ao padrão. */
+export function atribuir(kv: KV, jogadorId: string, rankId: string | null): Resultado {
+  if (!idValido(jogadorId)) return { ok: false, motivo: "Jogador inválido." };
+  if (rankId === null || rankId === ID_PADRAO) {
+    kv.delete(PREFIXO_JOGADOR + jogadorId);
+    return { ok: true, valor: undefined };
+  }
+  if (!obter(kv, rankId)) return { ok: false, motivo: "Esse rank não existe mais." };
+  kv.set(PREFIXO_JOGADOR + jogadorId, rankId);
+  return { ok: true, valor: undefined };
+}
+
+/** Rank do jogador (nunca falha: sem rank, ou rank apagado, vale o padrão). */
+export function rankDe(kv: KV, jogadorId: string): Rank {
+  const lista = listar(kv);
+  const id = idValido(jogadorId) ? kv.get(PREFIXO_JOGADOR + jogadorId) : undefined;
+  return lista.find((r) => r.id === id) ?? (lista.find((r) => r.id === ID_PADRAO) as Rank);
+}
+
+/** Quantos jogadores têm cada rank escolhido (o padrão não entra: vale para todo o resto). */
+export function contagens(kv: KV): Record<string, number> {
+  const saida: Record<string, number> = {};
+  const validos = new Set(listar(kv).map((r) => r.id));
+  for (const k of kv.chaves(PREFIXO_JOGADOR)) {
+    const id = kv.get(k);
+    if (id && validos.has(id)) saida[id] = (saida[id] ?? 0) + 1;
+  }
+  return saida;
+}
+
+/** Marcador do rank, como aparece ao lado do nome: glyph (se ligado) + prefixo, na cor do rank. */
+export function etiqueta(r: Rank, comGlyph: boolean): string {
+  const g = comGlyph ? caractereDoGlyph(r.glyph) : "";
+  return `${g ? `§f${g}§r ` : ""}${r.prefixo ? `§${r.cor}${r.prefixo}§r ` : ""}`.trim();
+}
+
+/** Nome para a placa sobre a cabeça: "<glyph> <prefixo> <Nome>" na cor do rank. */
+export function nomeNaPlaca(r: Rank, nomeJogador: string, comGlyph: boolean): string {
+  const e = etiqueta(r, comGlyph);
+  return `${e ? `${e} ` : ""}§${r.cor}${nomeJogador}§r`;
+}
+
+/** Tabela pública dos ranks, enviada a outros módulos (BedChat) por script event. Só dados de exibição. */
+export function tabelaPublica(kv: KV): { ranks: { id: string; nome: string; cor: string; glyph: string; prefixo: string }[]; padrao: string } {
+  return { ranks: listar(kv).map((r) => ({ id: r.id, nome: r.nome, cor: r.cor, glyph: caractereDoGlyph(r.glyph), prefixo: r.prefixo })), padrao: ID_PADRAO };
+}

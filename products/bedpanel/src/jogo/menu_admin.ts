@@ -8,6 +8,7 @@ import { formatarData, formatarDuracao } from "../nucleo/texto.ts";
 import * as warps from "../nucleo/warps.ts";
 import { API_ALVO, MANIFESTO, VERSAO_PAINEL, agora, auditar, config, exigir, kv, modulos, pode } from "./contexto.ts";
 import { abrirPrincipal } from "./menu_principal.ts";
+import { reaplicarTodos } from "./ranks_jogo.ts";
 import { confirmar, erro, mensagem, menu, modal, novoModal, ok, type Botao } from "./ui.ts";
 
 const POR_PAGINA = 8;
@@ -32,17 +33,20 @@ async function menuConfig(p: Player): Promise<void> {
       .toggle("Operadores do mundo contam como Dono", { defaultValue: c.opsSaoDonos, tooltip: "Desligue só depois de ter a tag bedhost:dono (/tag SEU_NOME add bedhost:dono), senão você perde o acesso." })
       .toggle("Avisar a equipe online sobre punições e mudanças", { defaultValue: c.avisarEquipe })
       .toggle("Visual azul personalizado", { defaultValue: c.visual, tooltip: "Desligue se o menu aparecer em branco ou se outro addon também mudar os formulários." })
+      .toggle("Mostrar o rank sobre a cabeça dos jogadores", { defaultValue: c.nomeComRank })
+      .toggle("Usar etiquetas (glyphs) nos ranks", { defaultValue: c.glyphs, tooltip: "As etiquetas precisam do pack BedPanel_RP em quem joga; sem ele aparece um quadradinho." })
       .slider("Ações guardadas no registro da equipe", LIMITE_AUDITORIA.min, LIMITE_AUDITORIA.max, { defaultValue: c.maxAuditoria, valueStep: 10 }),
   );
   if (!v) return menuAdmin(p);
   if (!exigir(p, "admin.config")) return;
-  const novo = { ...config(), opsSaoDonos: v[0] === true, avisarEquipe: v[1] === true, visual: v[2] === true, maxAuditoria: Number(v[3]) };
+  const novo = { ...config(), opsSaoDonos: v[0] === true, avisarEquipe: v[1] === true, visual: v[2] === true, nomeComRank: v[3] === true, glyphs: v[4] === true, maxAuditoria: Number(v[5]) };
   if (!novo.opsSaoDonos && !p.hasTag(TAG_NIVEL[4])) {
     erro(p, `Para desligar isso você precisa da tag ${TAG_NIVEL[4]}. Use: /tag @s add ${TAG_NIVEL[4]}`);
     return menuConfig(p);
   }
   if (!gravarConfig(kv, novo)) return erro(p, "Não consegui gravar as configurações.");
   auditar(p, "admin.config", undefined, `ops=${novo.opsSaoDonos} avisar=${novo.avisarEquipe} visual=${novo.visual} max=${novo.maxAuditoria}`, true);
+  reaplicarTodos();
   ok(p, "Configurações salvas.");
   await menuAdmin(p);
 }

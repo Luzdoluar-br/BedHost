@@ -6,6 +6,7 @@ import { atualizarRecorde, registrar as registrarSessao } from "../nucleo/sessoe
 import { MANIFESTO, agora, kv, modulos, nivelDe, pode } from "./contexto.ts";
 import { abrirPrincipal } from "./menu_principal.ts";
 import { denunciar } from "./menu_denuncias.ts";
+import { aplicarRank, publicarTabela } from "./ranks_jogo.ts";
 import { aplicarBanimentoSeHouver } from "./punicoes.ts";
 
 export const ITEM_PAINEL = "bedhost:painel";
@@ -67,9 +68,11 @@ export function iniciar(): void {
       registrarEntrada(kv, p.id, p.name, agora(), nivelDe(p));
       desde.set(p.id, agora());
       nomes.set(p.id, p.name);
+      aplicarRank(p);
     }
     atualizarRecorde(kv, world.getAllPlayers().length, agora());
     anunciar();
+    publicarTabela();
   });
 
   world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
@@ -80,6 +83,7 @@ export function iniciar(): void {
       nomes.set(player.id, player.name);
       registrarSessao(kv, { t: agora(), id: player.id, nome: player.name, tipo: "entrou" });
       atualizarRecorde(kv, world.getAllPlayers().length, agora());
+      aplicarRank(player);
       aplicarBanimentoSeHouver(player);
     } catch (e) {
       console.warn(`[BedPanel] entrada de ${player.name}: ${e}`);
@@ -116,6 +120,7 @@ export function iniciar(): void {
       if (!modulos.registrar(ev.message)) console.warn("[BedPanel] anúncio de módulo inválido ignorado.");
     } else if (ev.id === EVENTO_PERGUNTA) {
       anunciar();
+      publicarTabela();
     }
   });
 }

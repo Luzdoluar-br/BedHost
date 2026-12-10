@@ -7,7 +7,7 @@ import { COR_NIVEL, NOMES_NIVEL, nivelEfetivo, permitido, type Acao, type Nivel 
 import { obter as obterFicha } from "../nucleo/jogadores.ts";
 import { KVMundo } from "./kv_mundo.ts";
 
-export const VERSAO_PAINEL = "1.1.0";
+export const VERSAO_PAINEL = "1.2.0";
 export const API_ALVO = "@minecraft/server 2.10.0 · @minecraft/server-ui 2.2.0";
 export const TITULO = "§l§9Bed§bPanel§r";
 
@@ -20,8 +20,8 @@ export const MANIFESTO: ManifestoModulo = {
   nome: "BedPanel",
   versao: VERSAO_PAINEL,
   contrato: 1,
-  capacidades: ["panel.administration", "panel.moderation", "panel.warps"],
-  integracoesOpcionais: ["ranks.identity", "chat.templates"],
+  capacidades: ["panel.administration", "panel.moderation", "panel.warps", "ranks.identity"],
+  integracoesOpcionais: ["chat.templates"],
 };
 
 export const config = (): Config => lerConfig(kv);

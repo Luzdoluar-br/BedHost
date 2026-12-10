@@ -477,6 +477,81 @@ def texturas_emblemas(logo: Image.Image) -> None:
         im.save(ui / f"emb_{nome}.png")
 
 
+# ---------------------------------------------------------------- glyphs de rank (fonte do resource pack)
+# Etiquetas de texto curtas (2 a 5 letras) em fonte de pixels, cada uma numa plaquinha colorida: bem mais fáceis de ler do que símbolos.
+# Folha 512x512 com células de 32, 1 texel = 1 px de GUI (mesma técnica dos glyphs da VULPUS), plaquinha com 9 px de altura,
+# encostada à esquerda e centrada na vertical. Código = U+E600 + posição. A ORDEM bate com src/nucleo/glyphs.ts (o build confere).
+FONTE_3X5 = {
+    "A": [".X.", "X.X", "XXX", "X.X", "X.X"], "B": ["XX.", "X.X", "XX.", "X.X", "XX."], "C": [".XX", "X..", "X..", "X..", ".XX"],
+    "D": ["XX.", "X.X", "X.X", "X.X", "XX."], "E": ["XXX", "X..", "XX.", "X..", "XXX"], "F": ["XXX", "X..", "XX.", "X..", "X.."],
+    "G": [".XX", "X..", "X.X", "X.X", ".XX"], "H": ["X.X", "X.X", "XXX", "X.X", "X.X"], "I": ["XXX", ".X.", ".X.", ".X.", "XXX"],
+    "J": ["..X", "..X", "..X", "X.X", ".X."], "L": ["X..", "X..", "X..", "X..", "XXX"],
+    "M": ["X...X", "XX.XX", "X.X.X", "X...X", "X...X"], "N": ["X..X", "XX.X", "X.XX", "X..X", "X..X"],
+    "O": [".X.", "X.X", "X.X", "X.X", ".X."], "P": ["XX.", "X.X", "XX.", "X..", "X.."], "R": ["XX.", "X.X", "XX.", "X.X", "X.X"],
+    "S": [".XX", "X..", ".X.", "..X", "XX."], "T": ["XXX", ".X.", ".X.", ".X.", ".X."], "U": ["X.X", "X.X", "X.X", "X.X", "XXX"],
+    "V": ["X.X", "X.X", "X.X", "X.X", ".X."], "Y": ["X.X", "X.X", ".X.", ".X.", ".X."], "+": ["...", ".X.", "XXX", ".X.", "..."],
+}
+CLARO_TXT, ESCURO_TXT = (255, 255, 255), (50, 28, 0)
+CONTORNO_GLYPH = (14, 10, 28)
+# nome: (texto, cor da plaquinha, cor das letras)
+GLYPH_ARTE = {
+    "dono": ("DONO", (232, 172, 22), ESCURO_TXT),
+    "ceo": ("CEO", (40, 100, 230), CLARO_TXT),
+    "dir": ("DIR", (130, 60, 210), CLARO_TXT),
+    "adm": ("ADM", (210, 40, 50), CLARO_TXT),
+    "mod": ("MOD", (20, 150, 190), CLARO_TXT),
+    "ajud": ("AJUD", (40, 150, 70), CLARO_TXT),
+    "vip": ("VIP", (250, 222, 60), ESCURO_TXT),
+    "vipmais": ("VIP+", (238, 120, 20), CLARO_TXT),
+    "mvp": ("MVP", (200, 50, 170), CLARO_TXT),
+    "dev": ("DEV", (30, 145, 125), CLARO_TXT),
+    "staff": ("STAFF", (90, 105, 130), CLARO_TXT),
+    "build": ("BUILD", (150, 100, 50), CLARO_TXT),
+    "yt": ("YT", (220, 30, 30), CLARO_TXT),
+    "pro": ("PRO", (30, 60, 150), CLARO_TXT),
+    "jog": ("JOG", (120, 125, 135), CLARO_TXT),
+    "novo": ("NOVO", (115, 205, 95), ESCURO_TXT),
+}
+GLYPH_CELULA = 32
+
+
+def glyph_celula(texto, fill, fg):
+    letras = [FONTE_3X5[c] for c in texto]
+    larg_texto = sum(len(l[0]) for l in letras) + (len(letras) - 1)
+    w, h = larg_texto + 6, 9  # contorno 1 + folga 2 de cada lado; 5 de letra + 2 de folga + contorno em cima e embaixo
+    assert w <= GLYPH_CELULA, f"etiqueta {texto} larga demais"
+    im = Image.new("RGBA", (w, h), CONTORNO_GLYPH + (255,))
+    d = ImageDraw.Draw(im)
+    d.rectangle([1, 1, w - 2, h - 2], fill=fill + (255,))
+    # cantos arredondados: tira o pixel de cada canto
+    for x, y in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        im.putpixel((x, y), (0, 0, 0, 0))
+    x0 = 3
+    for l in letras:
+        for y, linha in enumerate(l):
+            for x, ch in enumerate(linha):
+                if ch == "X":
+                    im.putpixel((x0 + x, 2 + y), fg + (255,))
+        x0 += len(l[0]) + 1
+    cel = Image.new("RGBA", (GLYPH_CELULA, GLYPH_CELULA), (0, 0, 0, 0))
+    cel.alpha_composite(im, (0, (GLYPH_CELULA - h) // 2))
+    return cel
+
+
+def folha_glyphs():
+    folha = Image.new("RGBA", (16 * GLYPH_CELULA, 16 * GLYPH_CELULA), (0, 0, 0, 0))
+    for i, (nome, (texto, fill, fg)) in enumerate(GLYPH_ARTE.items()):
+        l, c = divmod(i, 16)
+        folha.alpha_composite(glyph_celula(texto, fill, fg), (c * GLYPH_CELULA, l * GLYPH_CELULA))
+    return folha
+
+
+def texturas_glyphs() -> None:
+    pasta = RP / "font"
+    pasta.mkdir(parents=True, exist_ok=True)
+    folha_glyphs().save(pasta / "glyph_E6.png")
+
+
 def main() -> None:
     logo = logo_transparente()
     logo.save(MARCA / "logo-transparente.png")
@@ -490,6 +565,7 @@ def main() -> None:
     texturas_menu(logo)
     texturas_hub(logo)
     texturas_emblemas(logo)
+    texturas_glyphs()
     for nome, desenhar in ICONES.items():
         im, d = base()
         desenhar(d)

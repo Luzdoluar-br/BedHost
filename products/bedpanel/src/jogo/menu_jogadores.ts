@@ -4,9 +4,11 @@ import * as hist from "../nucleo/historico.ts";
 import { ROTULO_PUNICAO } from "../nucleo/historico.ts";
 import * as jog from "../nucleo/jogadores.ts";
 import { COR_NIVEL, NOMES_NIVEL, TAG_NIVEL, podeAgirSobre, podeAtribuir, type Nivel } from "../nucleo/niveis.ts";
+import { etiqueta, rankDe } from "../nucleo/ranks.ts";
 import { formatarData, formatarDuracao, formatarRestante, sanitizar } from "../nucleo/texto.ts";
 import { agora, auditar, exigir, jogadorOnline, kv, nivelDe, nivelPorId, pode, rotuloNivel } from "./contexto.ts";
 import { abrirPrincipal } from "./menu_principal.ts";
+import { escolherRank } from "./menu_ranks.ts";
 import { advertir, banir, desbanir, expulsar } from "./punicoes.ts";
 import { confirmar, erro, mensagem, menu, modal, novoModal, ok, type Botao } from "./ui.ts";
 
@@ -94,6 +96,7 @@ export async function perfil(p: Player, id: string, voltar: () => void | Promise
   const linhas = [
     `§7ID: §f${id}`,
     `§7Cargo: ${rotuloNivel(nivelAlvo)}`,
+    `§7Rank: ${etiqueta(rankDe(kv, id), true)} §f${rankDe(kv, id).nome}`,
     `§7Estado: ${vivo ? "§aonline" : "§8offline"}`,
     ficha ? `§7Primeira entrada: §f${formatarData(ficha.primeira)}` : "",
     ficha ? `§7Última entrada: §f${formatarData(ficha.ultima)}` : "",
@@ -130,6 +133,7 @@ export async function perfil(p: Player, id: string, voltar: () => void | Promise
     botoes.push({ texto: "Trazer para mim", icone: "teleporte", ao: () => trazer(p, id, voltar) });
   }
   if (vivo && pode(p, "admin.cargos") && id !== p.id && meu > nivelAlvo) botoes.push({ texto: "Alterar cargo", icone: "equipe", ao: () => alterarCargo(p, id, voltar) });
+  if (pode(p, "ranks.atribuir")) botoes.push({ texto: "Alterar rank", icone: "equipe", ao: () => escolherRank(p, id, nome, () => perfil(p, id, voltar)) });
   botoes.push({ texto: "Histórico de punições", icone: "historico", ao: () => historico(p, alvo, () => perfil(p, id, voltar)) });
   await menu(p, nome, linhas.filter(Boolean).join("\n"), botoes, voltar);
 }
