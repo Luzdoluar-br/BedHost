@@ -1,0 +1,94 @@
+// Instala os packs compilados (dist/) direto num mundo do Minecraft Bedrock para Windows, para testar.
+//   node tools/instalar-dev.mjs "NomeDoMundo"
+// - Procura o mundo pelo nome (levelname.txt) em todas as pastas com.mojang conhecidas.
+// - Copia BedPanel_BP e BedPanel_RP para dentro do mundo (behavior_packs / resource_packs).
+// - Ativa os packs em world_behavior_packs.json / world_resource_packs.json, guardando uma cópia (.bak_bedhost) antes da PRIMEIRA mudança.
+// - Não mexe em nada além disso. Feche o mundo no jogo antes de rodar.
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, copyFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const raiz = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const nomeMundo = process.argv[2];
+if (!nomeMundo) {
+  console.error('Uso: node tools/instalar-dev.mjs "NomeDoMundo"');
+  process.exit(1);
+}
+
+function pastasMojang() {
+  const appdata = process.env.APPDATA;
+  const local = process.env.LOCALAPPDATA;
+  const saida = [];
+  if (appdata) {
+    const usuarios = join(appdata, "Minecraft Bedrock", "Users");
+    if (existsSync(usuarios)) {
+      for (const u of readdirSync(usuarios)) saida.push(join(usuarios, u, "games", "com.mojang"));
+    }
+  }
+  if (local) saida.push(join(local, "Packages", "Microsoft.MinecraftUWP_8wekyb3d8bbwe", "LocalState", "games", "com.mojang"));
+  return saida.filter((p) => existsSync(join(p, "minecraftWorlds")));
+}
+
+function acharMundo() {
+  const achados = [];
+  for (const mojang of pastasMojang()) {
+    const mundos = join(mojang, "minecraftWorlds");
+    for (const id of readdirSync(mundos)) {
+      const arq = join(mundos, id, "levelname.txt");
+      if (existsSync(arq) && readFileSync(arq, "utf8").trim().toLowerCase() === nomeMundo.toLowerCase()) achados.push(join(mundos, id));
+    }
+  }
+  return achados;
+}
+
+const mundos = acharMundo();
+if (mundos.length === 0) {
+  console.error(`Mundo "${nomeMundo}" não encontrado. Crie-o no jogo primeiro (ou confira o nome).`);
+  process.exit(1);
+}
+if (mundos.length > 1) {
+  console.error(`Há ${mundos.length} mundos com o nome "${nomeMundo}":\n${mundos.join("\n")}\nUse um nome único.`);
+  process.exit(1);
+}
+const mundo = mundos[0];
+
+const manifesto = (caminho) => JSON.parse(readFileSync(caminho, "utf8").replace(/^﻿/, ""));
+const bpSrc = join(raiz, "dist", "BedPanel_BP");
+const rpSrc = join(raiz, "dist", "BedPanel_RP");
+if (!existsSync(bpSrc) || !existsSync(rpSrc)) {
+  console.error("Rode `npm run build` antes (a pasta dist/ não existe).");
+  process.exit(1);
+}
+
+function copiar(src, destinoPai, nome) {
+  mkdirSync(destinoPai, { recursive: true });
+  const destino = join(destinoPai, nome);
+  rmSync(destino, { recursive: true, force: true });
+  cpSync(src, destino, { recursive: true });
+  return destino;
+}
+
+function ativar(arquivo, id, versao) {
+  const caminho = join(mundo, arquivo);
+  let lista = [];
+  if (existsSync(caminho)) {
+    const bruto = readFileSync(caminho, "utf8").replace(/^﻿/, "").trim();
+    lista = bruto ? JSON.parse(bruto) : [];
+    if (!Array.isArray(lista)) throw new Error(`${arquivo} não é uma lista`);
+    const bak = `${caminho}.bak_bedhost`;
+    if (!existsSync(bak)) copyFileSync(caminho, bak);
+  }
+  lista = lista.filter((x) => x.pack_id !== id);
+  lista.push({ pack_id: id, version: versao });
+  writeFileSync(caminho, JSON.stringify(lista, null, 2));
+}
+
+const bp = manifesto(join(bpSrc, "manifest.json"));
+const rp = manifesto(join(rpSrc, "manifest.json"));
+copiar(bpSrc, join(mundo, "behavior_packs"), "BedPanel_BP");
+copiar(rpSrc, join(mundo, "resource_packs"), "BedPanel_RP");
+ativar("world_behavior_packs.json", bp.header.uuid, bp.header.version);
+ativar("world_resource_packs.json", rp.header.uuid, rp.header.version);
+
+console.log(`Instalado no mundo "${nomeMundo}":\n  ${mundo}\n  BedPanel_BP ${bp.header.version.join(".")} e BedPanel_RP ${rp.header.version.join(".")} ativados.`);
+console.log("Abra o mundo e use /give @s bedhost:painel ou /bedhost:painel.");

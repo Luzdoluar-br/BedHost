@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tipos
+        run: npm run check
+      - name: Testes
+        run: npm test
+      - name: Auditoria de dependências
+        run: npm audit --audit-level=high
+      - name: Build
+        run: npm run build
+      - name: Hashes do build
+        run: cat dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bedpanel-dist
+          path: |
+            dist/*.mcaddon
+            dist/*.mcpack
+            dist/SHA256SUMS.txt

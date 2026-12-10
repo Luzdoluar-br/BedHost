@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bedhost:painel",
+      "menu_category": { "category": "items" }
+    },
+    "components": {
+      "minecraft:icon": { "textures": { "default": "bedhost_painel" } },
+      "minecraft:display_name": { "value": "§l§9Bed§bPanel§r §7(Painel BedHost)" },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

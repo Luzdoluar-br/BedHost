@@ -1,0 +1,7 @@
+{
+  "resource_pack_name": "bedhost_bedpanel",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "bedhost_painel": { "textures": "textures/items/bedhost_painel" }
+  }
+}

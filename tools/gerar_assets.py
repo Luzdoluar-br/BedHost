@@ -1,0 +1,259 @@
+"""Gera os recursos visuais do BedPanel a partir da logo da BedHost (assets/marca/logo-original.png).
+
+Saída (commitada no repositório, então quem só quer compilar não precisa de Python):
+  assets/marca/logo-transparente.png        logo sem o fundo branco
+  products/bedpanel/rp/pack_icon.png        ícone do pack (azul-marinho com a logo)
+  products/bedpanel/bp/pack_icon.png
+  products/bedpanel/rp/textures/items/bedhost_painel.png   ícone do item "Painel BedHost"
+  products/bedpanel/rp/textures/bedhost/ui/*.png           ícones dos botões do menu
+
+Uso: python tools/gerar_assets.py   (precisa de Pillow)
+"""
+from __future__ import annotations
+
+import math
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter
+
+RAIZ = Path(__file__).resolve().parent.parent
+MARCA = RAIZ / "assets" / "marca"
+BP = RAIZ / "products" / "bedpanel" / "bp"
+RP = RAIZ / "products" / "bedpanel" / "rp"
+
+# Paleta: azul-marinho profundo, azul elétrico e azul claro.
+MARINHO = (7, 18, 48)
+MARINHO_2 = (13, 33, 82)
+ELETRICO = (47, 128, 255)
+CLARO = (140, 200, 255)
+BRANCO = (235, 245, 255)
+
+
+def logo_transparente() -> Image.Image:
+    """Tira o fundo branco da logo: a opacidade vem de quão longe do branco cada pixel está (mantém o brilho azul suave)."""
+    im = Image.open(MARCA / "logo-original.png").convert("RGB")
+    saida = Image.new("RGBA", im.size)
+    px_in, px_out = im.load(), saida.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b = px_in[x, y]
+            alfa = 255 - min(r, g, b)
+            if alfa < 6:
+                px_out[x, y] = (0, 0, 0, 0)
+                continue
+            k = 255 / alfa
+            px_out[x, y] = tuple(max(0, min(255, round(255 - (255 - c) * k))) for c in (r, g, b)) + (alfa,)
+    return saida
+
+
+def fundo_gradiente(tam: int) -> Image.Image:
+    fundo = Image.new("RGBA", (tam, tam))
+    d = ImageDraw.Draw(fundo)
+    for y in range(tam):
+        t = y / (tam - 1)
+        cor = tuple(round(MARINHO[i] + (MARINHO_2[i] - MARINHO[i]) * t) for i in range(3))
+        d.line([(0, y), (tam, y)], fill=cor + (255,))
+    return fundo
+
+
+def icone_pack(logo: Image.Image, tam: int = 256) -> Image.Image:
+    fundo = fundo_gradiente(tam)
+    brilho = Image.new("RGBA", (tam, tam), (0, 0, 0, 0))
+    ImageDraw.Draw(brilho).ellipse([tam * 0.14, tam * 0.14, tam * 0.86, tam * 0.86], fill=CLARO + (235,))
+    fundo.alpha_composite(brilho.filter(ImageFilter.GaussianBlur(tam * 0.05)))
+    alvo = int(tam * 0.74)
+    l = logo.resize((alvo, alvo), Image.LANCZOS)
+    fundo.alpha_composite(l, ((tam - alvo) // 2, (tam - alvo) // 2))
+    return fundo
+
+
+def icone_item(logo: Image.Image, tam: int = 64) -> Image.Image:
+    fundo = Image.new("RGBA", (tam, tam), (0, 0, 0, 0))
+    d = ImageDraw.Draw(fundo)
+    d.rounded_rectangle([2, 2, tam - 3, tam - 3], radius=10, fill=MARINHO + (255,), outline=ELETRICO + (255,), width=2)
+    disco = Image.new("RGBA", (tam, tam), (0, 0, 0, 0))
+    ImageDraw.Draw(disco).ellipse([8, 8, tam - 9, tam - 9], fill=CLARO + (235,))
+    fundo.alpha_composite(disco.filter(ImageFilter.GaussianBlur(1.5)))
+    alvo = int(tam * 0.78)
+    l = logo.resize((alvo, alvo), Image.LANCZOS)
+    fundo.alpha_composite(l, ((tam - alvo) // 2, (tam - alvo) // 2))
+    return fundo
+
+
+# ---------------------------------------------------------------- ícones dos botões (desenhados em 256 e reduzidos para 64)
+S = 256
+C = S // 2
+TRACO = 14
+
+
+def base() -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([6, 6, S - 7, S - 7], fill=MARINHO_2 + (255,), outline=ELETRICO + (255,), width=8)
+    return im, d
+
+
+def g_jogadores(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([C - 28, 62, C + 28, 118], fill=CLARO)
+    d.pieslice([C - 62, 124, C + 62, 236], 180, 360, fill=CLARO)
+    d.ellipse([C + 34, 78, C + 66, 110], fill=ELETRICO)
+    d.pieslice([C + 22, 120, C + 90, 190], 180, 360, fill=ELETRICO)
+
+
+def g_moderacao(d: ImageDraw.ImageDraw) -> None:
+    d.polygon([(C, 52), (C + 62, 78), (C + 56, 150), (C, 204), (C - 56, 150), (C - 62, 78)], fill=CLARO)
+    d.polygon([(C, 74), (C + 42, 92), (C + 38, 142), (C, 178), (C - 38, 142), (C - 42, 92)], fill=ELETRICO)
+    d.line([(C - 18, 124), (C - 4, 140), (C + 22, 106)], fill=BRANCO, width=TRACO, joint="curve")
+
+
+def g_mundo(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([C - 66, C - 66, C + 66, C + 66], outline=CLARO, width=TRACO)
+    d.ellipse([C - 30, C - 66, C + 30, C + 66], outline=ELETRICO, width=10)
+    d.line([(C - 66, C), (C + 66, C)], fill=ELETRICO, width=10)
+    d.arc([C - 66, C - 40, C + 66, C + 40], 0, 180, fill=ELETRICO, width=8)
+
+
+def g_admin(d: ImageDraw.ImageDraw) -> None:
+    for i in range(8):
+        a = math.radians(i * 45)
+        x, y = C + math.cos(a) * 62, C + math.sin(a) * 62
+        d.ellipse([x - 17, y - 17, x + 17, y + 17], fill=CLARO)
+    d.ellipse([C - 56, C - 56, C + 56, C + 56], fill=CLARO)
+    d.ellipse([C - 24, C - 24, C + 24, C + 24], fill=MARINHO_2)
+
+
+def g_config(d: ImageDraw.ImageDraw) -> None:
+    for y, x in ((88, 96), (128, 156), (168, 120)):
+        d.line([(60, y), (S - 60, y)], fill=CLARO, width=10)
+        d.ellipse([x - 18, y - 18, x + 18, y + 18], fill=ELETRICO, outline=BRANCO, width=4)
+
+
+def g_chave(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([58, 84, 128, 154], outline=CLARO, width=TRACO)
+    d.line([(124, 124), (206, 124)], fill=CLARO, width=TRACO)
+    d.line([(176, 124), (176, 152)], fill=ELETRICO, width=TRACO)
+    d.line([(198, 124), (198, 148)], fill=ELETRICO, width=TRACO)
+
+
+def g_historico(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([C - 66, C - 66, C + 66, C + 66], outline=CLARO, width=TRACO)
+    d.line([(C, C - 38), (C, C), (C + 36, C + 22)], fill=ELETRICO, width=TRACO, joint="curve")
+
+
+def g_diagnostico(d: ImageDraw.ImageDraw) -> None:
+    d.line([(46, 136), (88, 136), (108, 84), (136, 190), (160, 120), (176, 136), (210, 136)], fill=CLARO, width=TRACO, joint="curve")
+
+
+def g_modulos(d: ImageDraw.ImageDraw) -> None:
+    for i, (x, y) in enumerate(((60, 60), (136, 60), (60, 136), (136, 136))):
+        d.rounded_rectangle([x, y, x + 60, y + 60], radius=10, fill=ELETRICO if i == 3 else CLARO)
+
+
+def g_ajuda(d: ImageDraw.ImageDraw) -> None:
+    d.arc([C - 44, 52, C + 44, 140], 180, 400, fill=CLARO, width=TRACO)
+    d.line([(C + 38, 108), (C, 150), (C, 160)], fill=CLARO, width=TRACO)
+    d.ellipse([C - 11, 186, C + 11, 208], fill=ELETRICO)
+
+
+def g_buscar(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([58, 58, 156, 156], outline=CLARO, width=TRACO)
+    d.line([(146, 146), (208, 208)], fill=ELETRICO, width=18)
+
+
+def g_equipe(d: ImageDraw.ImageDraw) -> None:
+    pts = []
+    for i in range(10):
+        r = 78 if i % 2 == 0 else 34
+        a = math.radians(-90 + i * 36)
+        pts.append((C + math.cos(a) * r, C + 6 + math.sin(a) * r))
+    d.polygon(pts, fill=CLARO)
+
+
+def g_aviso(d: ImageDraw.ImageDraw) -> None:
+    d.polygon([(C, 52), (C + 76, 186), (C - 76, 186)], fill=CLARO)
+    d.line([(C, 100), (C, 144)], fill=MARINHO_2, width=16)
+    d.ellipse([C - 9, 156, C + 9, 174], fill=MARINHO_2)
+
+
+def g_expulsar(d: ImageDraw.ImageDraw) -> None:
+    d.rectangle([56, 60, 132, 196], outline=CLARO, width=TRACO)
+    d.line([(100, C), (206, C)], fill=ELETRICO, width=TRACO)
+    d.polygon([(206, C - 26), (232, C), (206, C + 26)], fill=ELETRICO)
+
+
+def g_banir(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([C - 70, C - 70, C + 70, C + 70], outline=CLARO, width=TRACO)
+    d.line([(C - 50, C + 50), (C + 50, C - 50)], fill=ELETRICO, width=TRACO)
+
+
+def g_desbanir(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([C - 70, C - 70, C + 70, C + 70], outline=CLARO, width=TRACO)
+    d.line([(C - 36, C + 2), (C - 8, C + 32), (C + 40, C - 30)], fill=ELETRICO, width=TRACO + 2, joint="curve")
+
+
+def g_teleporte(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([C - 70, C - 70, C + 70, C + 70], outline=CLARO, width=TRACO)
+    d.ellipse([C - 34, C - 34, C + 34, C + 34], outline=ELETRICO, width=TRACO)
+    d.ellipse([C - 8, C - 8, C + 8, C + 8], fill=BRANCO)
+
+
+def g_hora(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([C - 34, C - 34, C + 34, C + 34], fill=CLARO)
+    for i in range(8):
+        a = math.radians(i * 45)
+        d.line([(C + math.cos(a) * 52, C + math.sin(a) * 52), (C + math.cos(a) * 76, C + math.sin(a) * 76)], fill=ELETRICO, width=10)
+
+
+def g_clima(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([70, 110, 130, 170], fill=CLARO)
+    d.ellipse([100, 80, 170, 150], fill=CLARO)
+    d.ellipse([140, 112, 200, 172], fill=CLARO)
+    d.rectangle([98, 130, 172, 172], fill=CLARO)
+    for x in (92, 128, 164):
+        d.line([(x, 186), (x - 10, 212)], fill=ELETRICO, width=9)
+
+
+def g_spawn(d: ImageDraw.ImageDraw) -> None:
+    d.ellipse([C - 46, 50, C + 46, 142], fill=CLARO)
+    d.polygon([(C - 40, 120), (C + 40, 120), (C, 206)], fill=CLARO)
+    d.ellipse([C - 18, 78, C + 18, 114], fill=MARINHO_2)
+
+
+def g_mais(d: ImageDraw.ImageDraw) -> None:
+    d.line([(C, 66), (C, 190)], fill=CLARO, width=20)
+    d.line([(66, C), (190, C)], fill=CLARO, width=20)
+
+
+def g_voltar(d: ImageDraw.ImageDraw) -> None:
+    d.line([(190, C), (76, C)], fill=CLARO, width=TRACO + 2)
+    d.line([(118, 86), (76, C), (118, 170)], fill=CLARO, width=TRACO + 2, joint="curve")
+
+
+ICONES = {
+    "jogadores": g_jogadores, "moderacao": g_moderacao, "mundo": g_mundo, "admin": g_admin, "config": g_config,
+    "chave": g_chave, "historico": g_historico, "diagnostico": g_diagnostico, "modulos": g_modulos, "ajuda": g_ajuda,
+    "buscar": g_buscar, "equipe": g_equipe, "aviso": g_aviso, "expulsar": g_expulsar, "banir": g_banir,
+    "desbanir": g_desbanir, "teleporte": g_teleporte, "hora": g_hora, "clima": g_clima, "spawn": g_spawn,
+    "mais": g_mais, "voltar": g_voltar,
+}
+
+
+def main() -> None:
+    logo = logo_transparente()
+    logo.save(MARCA / "logo-transparente.png")
+    for pasta in (BP, RP):
+        pasta.mkdir(parents=True, exist_ok=True)
+        icone_pack(logo).save(pasta / "pack_icon.png")
+    (RP / "textures" / "items").mkdir(parents=True, exist_ok=True)
+    icone_item(logo).save(RP / "textures" / "items" / "bedhost_painel.png")
+    ui = RP / "textures" / "bedhost" / "ui"
+    ui.mkdir(parents=True, exist_ok=True)
+    for nome, desenhar in ICONES.items():
+        im, d = base()
+        desenhar(d)
+        im.resize((64, 64), Image.LANCZOS).save(ui / f"{nome}.png")
+    print(f"ok: logo transparente, 2 ícones de pack, 1 ícone de item, {len(ICONES)} ícones de botão")
+
+
+if __name__ == "__main__":
+    main()

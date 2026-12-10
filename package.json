@@ -1,0 +1,22 @@
+{
+  "name": "bedhost-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BedHost: ferramentas para servidores Minecraft Bedrock.",
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build": "node tools/build.mjs",
+    "dev": "node tools/instalar-dev.mjs"
+  },
+  "devDependencies": {
+    "@minecraft/server": "2.10.0",
+    "@minecraft/server-ui": "2.2.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0"
+  }
+}
