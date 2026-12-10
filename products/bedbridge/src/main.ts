@@ -69,7 +69,6 @@ function publicarEstado(): void {
   if (!redeVista) {
     estado.ok = false;
     estado.erro = interpretarFalha(0, "rede_ausente");
-    system.sendScriptEvent(EVENTO_PERGUNTA, ""); // o BedNet pode ter carregado depois: pede que se anuncie
   }
   system.sendScriptEvent(EVENTO_PONTE_STATUS, JSON.stringify(estado));
 }
@@ -191,3 +190,5 @@ world.afterEvents.worldLoad.subscribe(() => {
 system.runInterval(() => void esvaziarFila(), 20 * 2);
 system.runInterval(() => void consultar(), 20 * 3);
 system.runInterval(publicarEstado, 20 * 10);
+// o BedNet pode ter carregado depois: pergunta de tempos em tempos (NUNCA dentro do tratamento de PERGUNTA: vira laço infinito)
+system.runInterval(() => { if (!redeVista) system.sendScriptEvent(EVENTO_PERGUNTA, ""); }, 20 * 30);
