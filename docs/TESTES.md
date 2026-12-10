@@ -35,4 +35,4 @@ Marque aqui apenas o que foi realmente conferido, com a data e o nome de quem te
 - [ ] Limites: a 4ª denúncia aberta e a repetida ao mesmo alvo em menos de 10 min são recusadas com mensagem clara.
 - [ ] Entradas e saídas: entrar e sair mostra as linhas + / - com o nome certo.
 - [ ] Reiniciar o servidor mantém recorde, denúncias e entradas/saídas (persistência).
-
+- [ ] Logos dos menus: cada menu em hub mostra a sua no centro — Painel (raio B), Jogadores (constelação), Moderação (escudo), Mundo (ilhota), Administração (engrenagem); todas pulsam e ficam na frente das linhas.

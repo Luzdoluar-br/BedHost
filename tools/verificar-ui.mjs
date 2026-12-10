@@ -94,6 +94,9 @@ else {
   if (!jsonTexto.includes(hub)) erros.push("o marcador do hub (MARCA_HUB) não aparece nos arquivos de JSON UI");
   if (marca && hub.includes(marca)) erros.push("MARCA_HUB não pode conter MARCA_VISUAL");
 }
+for (let n = 1; n < 5; n++) if (!jsonTexto.includes(`§e§${n}§r`)) erros.push(`marcador da logo ${n} (§e§${n}§r) não aparece no JSON UI`);
+if (!/EMBLEMAS\s*=\s*\["painel", "jogadores", "moderacao", "mundo", "admin"\]/.test(readFileSync(join(raiz, "products", "bedpanel", "src", "jogo", "ui.ts"), "utf8"))) erros.push("EMBLEMAS em ui.ts mudou: ajuste o JSON UI, tools/gerar_assets.py e este teste");
+for (const n of ["painel", "jogadores", "moderacao", "mundo", "admin"]) if (!existsSync(join(rp, "textures", "bedhost", "ui", `emb_${n}.png`))) erros.push(`logo do menu não existe: emb_${n}.png`);
 // as 10 linhas de conexão, o nó central e os anéis têm de existir (o hub referencia liga_0..liga_9)
 for (const n of ["no_central", "aneis", ...Array.from({ length: 10 }, (_, i) => `liga_${i}`)])
   if (!existsSync(join(rp, "textures", "bedhost", "ui", `${n}.png`))) erros.push(`textura do hub não existe: ${n}.png`);

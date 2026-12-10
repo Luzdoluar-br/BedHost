@@ -26,6 +26,7 @@ export async function menuJogadores(p: Player): Promise<void> {
     ],
     () => abrirPrincipal(p),
     "hub",
+    "jogadores",
   );
 }
 

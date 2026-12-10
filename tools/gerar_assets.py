@@ -359,6 +359,124 @@ def texturas_hub(logo: Image.Image) -> None:
     aneis().save(ui / "aneis.png")
 
 
+# ---------------------------------------------------------------- emblemas: uma logo própria para cada menu em hub
+OURO = (255, 200, 30)
+OURO_ESC = (120, 70, 0)
+EMBLEMAS = ["painel", "jogadores", "moderacao", "mundo", "admin"]  # a ordem vira o número do marcador no título (ver ui.ts)
+
+
+def _disco(acento, escala: int = 6, tam: int = 56):
+    T = tam * escala
+    im = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    halo = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse([T * 0.08, T * 0.08, T * 0.92, T * 0.92], fill=acento + (175,))
+    im.alpha_composite(halo.filter(ImageFilter.GaussianBlur(T * 0.05)))
+    d = ImageDraw.Draw(im)
+    d.ellipse([T * 0.14, T * 0.14, T * 0.86, T * 0.86], fill=MARINHO + (255,), outline=CLARO + (255,), width=int(1.6 * escala))
+    d.ellipse([T * 0.2, T * 0.2, T * 0.8, T * 0.8], fill=MARINHO_2 + (255,))
+    return im, d, T
+
+
+def _raio(d, c, ang_graus, raio, centro):
+    a = math.radians(ang_graus)
+    return (centro[0] + math.cos(a) * raio, centro[1] + math.sin(a) * raio)
+
+
+def _raio_bolt(d, cx, cy, r, escala_x=1.0):
+    pts = [(0.15, -1), (-0.55, 0.1), (-0.05, 0.1), (-0.2, 1), (0.6, -0.2), (0.05, -0.2)]
+    poli = [(cx + x * r * 0.62 * escala_x, cy + y * r) for x, y in pts]
+    d.polygon(poli, fill=OURO + (255,), outline=OURO_ESC + (255,))
+    d.line(poli + [poli[0]], fill=OURO_ESC + (255,), width=max(2, int(r * 0.06)))
+
+
+def emb_jogadores():
+    """Constelação: cinco pontos ligados em volta de um central, a comunidade conectada."""
+    im, d, T = _disco((70, 230, 255))
+    c = (T / 2, T / 2)
+    nos = [_raio(d, c, -90 + 72 * k, T * 0.24, c) for k in range(5)]
+    for i in range(5):
+        d.line([nos[i], nos[(i + 1) % 5]], fill=CLARO + (255,), width=int(T * 0.012))
+        d.line([nos[i], c], fill=ELETRICO + (255,), width=int(T * 0.012))
+    for x, y in nos:
+        r = T * 0.036
+        d.ellipse([x - r, y - r, x + r, y + r], fill=BRANCO + (255,), outline=ELETRICO + (255,), width=int(T * 0.008))
+    r = T * 0.062
+    d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=OURO + (255,), outline=OURO_ESC + (255,), width=int(T * 0.01))
+    return im
+
+
+def emb_moderacao():
+    """Escudo com o raio da marca dentro."""
+    im, d, T = _disco((90, 150, 255))
+    cx, cy, s = T / 2, T / 2 + T * 0.01, T * 0.25
+    pts = [(-0.78, -0.78), (0, -1.0), (0.78, -0.78), (0.78, 0.05), (0.45, 0.62), (0, 1.0), (-0.45, 0.62), (-0.78, 0.05)]
+    poli = [(cx + x * s, cy + y * s) for x, y in pts]
+    d.polygon(poli, fill=CLARO + (255,), outline=BRANCO + (255,))
+    d.line(poli + [poli[0]], fill=BRANCO + (255,), width=int(T * 0.014))
+    interno = [(cx + x * s * 0.78, cy + y * s * 0.78) for x, y in pts]
+    d.polygon(interno, fill=MARINHO_2 + (255,), outline=ELETRICO + (255,))
+    _raio_bolt(d, cx, cy, s * 0.6)
+    return im
+
+
+def emb_mundo():
+    """Ilhota isométrica flutuando, com uma torre e uma faísca."""
+    im, d, T = _disco((70, 220, 170))
+    cx, cy, s = T / 2, T / 2 + T * 0.02, T * 0.27
+    P = lambda x, y: (cx + x * s, cy + y * s)
+    topo = [P(0, -0.55), P(0.85, -0.12), P(0, 0.3), P(-0.85, -0.12)]
+    esq = [P(-0.85, -0.12), P(0, 0.3), P(0, 0.78), P(-0.85, 0.36)]
+    dire = [P(0, 0.3), P(0.85, -0.12), P(0.85, 0.36), P(0, 0.78)]
+    ponta = [P(-0.85, 0.36), P(0, 0.78), P(0.85, 0.36), P(0, 1.05)]
+    d.polygon(ponta, fill=(24, 54, 110, 255))
+    d.polygon(esq, fill=(38, 92, 170, 255), outline=CLARO + (255,))
+    d.polygon(dire, fill=(26, 66, 135, 255), outline=CLARO + (255,))
+    d.polygon(topo, fill=(80, 205, 150, 255), outline=BRANCO + (255,))
+    # torre
+    b_esq = [P(-0.2, -0.22), P(0, -0.12), P(0, -0.52), P(-0.2, -0.62)]
+    b_dir = [P(0, -0.12), P(0.2, -0.22), P(0.2, -0.62), P(0, -0.52)]
+    b_top = [P(0, -0.72), P(0.2, -0.62), P(0, -0.52), P(-0.2, -0.62)]
+    d.polygon(b_esq, fill=(150, 190, 240, 255))
+    d.polygon(b_dir, fill=(105, 150, 215, 255))
+    d.polygon(b_top, fill=BRANCO + (255,))
+    f = P(0, -0.98)
+    r = s * 0.09
+    d.ellipse([f[0] - r, f[1] - r, f[0] + r, f[1] + r], fill=OURO + (255,))
+    return im
+
+
+def emb_admin():
+    """Engrenagem com o raio no centro: a sala de máquinas do painel."""
+    im, d, T = _disco((47, 128, 255))
+    c = (T / 2, T / 2)
+    R, r = T * 0.285, T * 0.215
+    pts = []
+    dentes = 10
+    for i in range(dentes * 4):
+        a = 2 * math.pi * i / (dentes * 4)
+        raio = R if (i % 4) in (1, 2) else r
+        pts.append((c[0] + math.cos(a) * raio, c[1] + math.sin(a) * raio))
+    d.polygon(pts, fill=CLARO + (255,), outline=BRANCO + (255,))
+    f = T * 0.15
+    d.ellipse([c[0] - f, c[1] - f, c[0] + f, c[1] + f], fill=MARINHO + (255,), outline=ELETRICO + (255,), width=int(T * 0.012))
+    _raio_bolt(d, c[0], c[1], f * 0.95)
+    return im
+
+
+def emb_painel(logo: Image.Image):
+    return no_central(logo, 56, 6), None
+
+
+def texturas_emblemas(logo: Image.Image) -> None:
+    ui = RP / "textures" / "bedhost" / "ui"
+    feitos = {"painel": no_central(logo), "jogadores": emb_jogadores(), "moderacao": emb_moderacao(), "mundo": emb_mundo(), "admin": emb_admin()}
+    for nome in EMBLEMAS:
+        im = feitos[nome]
+        if im.size != (168, 168):
+            im = im.resize((168, 168), Image.LANCZOS)
+        im.save(ui / f"emb_{nome}.png")
+
+
 def main() -> None:
     logo = logo_transparente()
     logo.save(MARCA / "logo-transparente.png")
@@ -371,6 +489,7 @@ def main() -> None:
     ui.mkdir(parents=True, exist_ok=True)
     texturas_menu(logo)
     texturas_hub(logo)
+    texturas_emblemas(logo)
     for nome, desenhar in ICONES.items():
         im, d = base()
         desenhar(d)

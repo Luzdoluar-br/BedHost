@@ -25,5 +25,6 @@ export async function abrirPrincipal(p: Player): Promise<void> {
     botoes,
     undefined,
     "hub",
+    "painel",
   );
 }

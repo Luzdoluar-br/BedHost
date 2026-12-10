@@ -54,15 +54,19 @@ export interface Botao {
 }
 
 export type Estilo = "lista" | "hub";
+/** Logo própria de cada menu em hub, no centro. A posição vira o marcador `§e§N§r` no título (0 = logo da marca, sem marcador). Igual a EMBLEMAS em tools/gerar_assets.py. */
+export const EMBLEMAS = ["painel", "jogadores", "moderacao", "mundo", "admin"] as const;
+export type Emblema = (typeof EMBLEMAS)[number];
+const marcaEmblema = (e: Emblema): string => (e === "painel" ? "" : `§e§${EMBLEMAS.indexOf(e)}§r`);
 
 /**
  * Menu de botões. `voltar` acrescenta o botão "Voltar" no fim. Fechar o menu (ESC) encerra sem fazer nada.
  * `estilo: "hub"` usa o layout de conexão (só com o visual ligado e até 10 botões); no hub o texto é uma linha só.
  */
-export async function menu(p: Player, titulo: string, corpo: string, botoes: Botao[], voltar?: () => void | Promise<void>, estilo: Estilo = "lista"): Promise<void> {
+export async function menu(p: Player, titulo: string, corpo: string, botoes: Botao[], voltar?: () => void | Promise<void>, estilo: Estilo = "lista", emblema: Emblema = "painel"): Promise<void> {
   const visual = usaVisual(p);
   const hub = visual && estilo === "hub" && botoes.length + (voltar ? 1 : 0) <= VAGAS_HUB;
-  const f = new ActionFormData().title(!visual ? `${TITULO} §8| §f${titulo}` : `${hub ? MARCA_HUB : MARCA_VISUAL}${titulo}`);
+  const f = new ActionFormData().title(!visual ? `${TITULO} §8| §f${titulo}` : `${hub ? MARCA_HUB + marcaEmblema(emblema) : MARCA_VISUAL}${titulo}`);
   const texto = hub ? (corpo.split("\n")[0] ?? "") : corpo;
   if (texto) f.body(texto);
   for (const b of botoes) f.button(b.texto, b.icone ? `textures/bedhost/ui/${b.icone}` : undefined);
