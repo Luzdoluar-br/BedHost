@@ -18,13 +18,14 @@ export async function menuJogadores(p: Player): Promise<void> {
   await menu(
     p,
     "Jogadores",
-    "§7Veja quem está no mundo, procure alguém pelo nome ou consulte a equipe.",
+    "§7Veja quem está no mundo, busque pelo nome ou consulte a equipe.",
     [
       { texto: `Online agora §8(${online})`, icone: "jogadores", ao: () => listaOnline(p) },
       { texto: "Buscar por nome", icone: "buscar", ao: () => buscar(p) },
       { texto: "Equipe", icone: "equipe", ao: () => listaEquipe(p) },
     ],
     () => abrirPrincipal(p),
+    "hub",
   );
 }
 

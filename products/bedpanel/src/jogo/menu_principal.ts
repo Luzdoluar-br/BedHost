@@ -20,7 +20,9 @@ export async function abrirPrincipal(p: Player): Promise<void> {
   await menu(
     p,
     "Painel",
-    `§7Olá, §f${p.name}§7!\n§7Seu cargo: ${rotuloNivel(nivelDe(p))}\n§7Jogadores online: §f${world.getAllPlayers().length}\n`,
+    `§7Olá, §f${p.name} §8· ${rotuloNivel(nivelDe(p))} §8· §f${world.getAllPlayers().length} §7online`,
     botoes,
+    undefined,
+    "hub",
   );
 }

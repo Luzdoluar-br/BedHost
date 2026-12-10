@@ -12,7 +12,7 @@ export async function menuModeracao(p: Player): Promise<void> {
   const botoes: Botao[] = [];
   if (pode(p, "jogadores.ver")) botoes.push({ texto: "Punir um jogador\n§8procure pelo nome", icone: "buscar", ao: () => menuJogadores(p) });
   botoes.push({ texto: `Banidos §8(${ativos})`, icone: "banir", ao: () => listaBanidos(p) });
-  await menu(p, "Moderação", "§7Advertir, expulsar e banir são feitos no perfil de cada jogador.\n§7Regra: você só age sobre quem tem cargo menor que o seu.", botoes, () => abrirPrincipal(p));
+  await menu(p, "Moderação", "§7Você só age sobre quem tem cargo menor que o seu.", botoes, () => abrirPrincipal(p), "hub");
 }
 
 async function listaBanidos(p: Player): Promise<void> {

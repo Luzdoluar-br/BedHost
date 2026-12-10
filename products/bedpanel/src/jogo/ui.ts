@@ -8,6 +8,13 @@ import { TITULO, config } from "./contexto.ts";
  * padrão. Sem o pack, o marcador não aparece e o menu padrão do jogo é usado. Precisa ser igual ao de rp/ui/server_form.json (conferido no build).
  */
 export const MARCA_VISUAL = "§h§b§p§r";
+/**
+ * Marcador do layout "hub" (logo no centro, botões dos lados, linhas de conexão pulsando). Não pode conter MARCA_VISUAL dentro de si,
+ * porque o pack testa cada marcador separadamente. Também conferido no build.
+ */
+export const MARCA_HUB = "§h§b§p§h§r";
+/** O hub tem 10 lugares (5 de cada lado); acima disso o menu cai para a lista normal. */
+export const VAGAS_HUB = 10;
 /** Jogador com esta tag recebe sempre o menu padrão (saída de emergência se o visual não carregar direito). */
 export const TAG_SEM_VISUAL = "bedhost:visual_off";
 
@@ -46,10 +53,18 @@ export interface Botao {
   ao: () => void | Promise<void>;
 }
 
-/** Menu de botões. `voltar` acrescenta o botão "Voltar" no fim. Fechar o menu (ESC) encerra sem fazer nada. */
-export async function menu(p: Player, titulo: string, corpo: string, botoes: Botao[], voltar?: () => void | Promise<void>): Promise<void> {
-  const f = new ActionFormData().title(usaVisual(p) ? `${MARCA_VISUAL}${titulo}` : `${TITULO} §8| §f${titulo}`);
-  if (corpo) f.body(corpo);
+export type Estilo = "lista" | "hub";
+
+/**
+ * Menu de botões. `voltar` acrescenta o botão "Voltar" no fim. Fechar o menu (ESC) encerra sem fazer nada.
+ * `estilo: "hub"` usa o layout de conexão (só com o visual ligado e até 10 botões); no hub o texto é uma linha só.
+ */
+export async function menu(p: Player, titulo: string, corpo: string, botoes: Botao[], voltar?: () => void | Promise<void>, estilo: Estilo = "lista"): Promise<void> {
+  const visual = usaVisual(p);
+  const hub = visual && estilo === "hub" && botoes.length + (voltar ? 1 : 0) <= VAGAS_HUB;
+  const f = new ActionFormData().title(!visual ? `${TITULO} §8| §f${titulo}` : `${hub ? MARCA_HUB : MARCA_VISUAL}${titulo}`);
+  const texto = hub ? (corpo.split("\n")[0] ?? "") : corpo;
+  if (texto) f.body(texto);
   for (const b of botoes) f.button(b.texto, b.icone ? `textures/bedhost/ui/${b.icone}` : undefined);
   if (voltar) f.button("§7Voltar", "textures/bedhost/ui/voltar");
   const r: ActionFormResponse | undefined = await comRetentativa(() => f.show(p));

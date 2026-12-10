@@ -7,6 +7,7 @@ Primeira versão.
 
 - Painel em formulários nativos (item **Painel BedHost** e comando `/bedhost:painel`), em português.
 - Visual azul-marinho próprio (pack opcional BedPanel_RP): painel com cabeçalho e logo, botões com ícone e destaque, rolagem. Saída de emergência: tag `bedhost:visual_off` ou o ajuste nas configurações.
+- Layout "hub" nos menus principais (Painel, Jogadores, Moderação, Mundo, Administração): logo no centro, botões dos dois lados e linhas de conexão azuis que pulsam (animação de brilho em laço). Listas longas continuam em lista rolável.
 - Jogadores: online, busca por nome (inclusive offline), perfil, equipe, ir até/trazer.
 - Moderação: advertir, expulsar, banir com duração, desbanir, histórico de punições; o ban bloqueia a entrada.
 - Mundo: hora, clima, spawn, warps.

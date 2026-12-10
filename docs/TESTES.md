@@ -21,6 +21,7 @@ A camada `jogo/` (formulários, eventos, comando, item) depende do jogo e **não
 - [ ] Mundo: hora, clima, spawn (só no Overworld), warps (criar, teleportar entre dimensões, apagar).
 - [ ] Administração: configurações salvam; trocar uma permissão altera o menu; o registro lista as ações; diagnóstico abre.
 - [ ] Visual: o menu aparece azul, com cabeçalho, logo, ícones nos botões, rolagem quando a lista é grande e destaque ao passar o mouse/toque; o botão X fecha; o texto não corta nem sobrepõe.
+- [ ] Visual (hub): no Painel, Jogadores, Moderação, Mundo e Administração a logo aparece no centro, os botões nos dois lados, as linhas ligam cada botão ao centro e pulsam suavemente; botões respondem ao toque; o texto de uma linha fica centralizado acima. Se algo ficar torto, anotar qual menu e o tamanho da tela.
 - [ ] Visual: com `/tag @s add bedhost:visual_off` (ou o toggle nas configurações) o menu volta ao padrão e continua funcionando.
 - [ ] Com o chat aberto, o painel aparece ao fechá-lo.
 - [ ] Reiniciar o mundo mantém banimentos, warps, fichas e configurações.

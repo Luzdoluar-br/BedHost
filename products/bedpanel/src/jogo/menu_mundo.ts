@@ -11,7 +11,7 @@ export async function menuMundo(p: Player): Promise<void> {
   if (pode(p, "mundo.clima")) botoes.push({ texto: "Clima", icone: "clima", ao: () => menuClima(p) });
   if (pode(p, "mundo.spawn")) botoes.push({ texto: "Definir spawn aqui", icone: "spawn", ao: () => definirSpawn(p) });
   if (pode(p, "mundo.warps.usar") || pode(p, "mundo.warps.gerenciar")) botoes.push({ texto: "Warps", icone: "teleporte", ao: () => menuWarps(p) });
-  await menu(p, "Mundo", "§7Hora, clima, spawn e pontos de teleporte.", botoes, () => abrirPrincipal(p));
+  await menu(p, "Mundo", "§7Hora, clima, spawn e pontos de teleporte.", botoes, () => abrirPrincipal(p), "hub");
 }
 
 const HORAS = [

@@ -20,7 +20,7 @@ export async function menuAdmin(p: Player): Promise<void> {
   if (pode(p, "admin.diagnostico")) botoes.push({ texto: "Diagnóstico", icone: "diagnostico", ao: () => menuDiagnostico(p) });
   botoes.push({ texto: "Módulos instalados", icone: "modulos", ao: () => menuModulos(p) });
   botoes.push({ texto: "Ajuda e primeiros passos", icone: "ajuda", ao: () => menuAjuda(p) });
-  await menu(p, "Administração", `§7BedPanel §f${VERSAO_PAINEL}`, botoes, () => abrirPrincipal(p));
+  await menu(p, "Administração", `§7BedPanel §f${VERSAO_PAINEL}`, botoes, () => abrirPrincipal(p), "hub");
 }
 
 async function menuConfig(p: Player): Promise<void> {

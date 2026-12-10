@@ -36,7 +36,13 @@ const referencias = new Set();
 const definidos = new Set();
 const NS = menu.namespace;
 function andar(no, nome) {
-  if (Array.isArray(no)) return no.forEach((x) => andar(x));
+  if (Array.isArray(no)) {
+    for (const x of no) {
+      if (typeof x === "string" && x.startsWith("@")) referencias.add(x.slice(1)); // anims: ["@ns.anim"]
+      else andar(x);
+    }
+    return;
+  }
   if (typeof no !== "object" || no === null) return;
   for (const [k, v] of Object.entries(no)) {
     if (k === "texture" && typeof v === "string" && v.startsWith("textures/")) texturas.add(v);
@@ -80,6 +86,17 @@ else {
   const ocorrencias = (jsonTexto.match(new RegExp(marca.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) ?? []).length;
   if (ocorrencias < 3) erros.push(`o marcador deveria aparecer em server_form.json e no menu (achei ${ocorrencias} vezes)`);
 }
+
+// marcador do hub: existe no script, no JSON UI, e não contém o marcador da lista (o pack testa cada um separadamente)
+const hub = /MARCA_HUB\s*=\s*"([^"]+)"/.exec(readFileSync(join(raiz, "products", "bedpanel", "src", "jogo", "ui.ts"), "utf8"))?.[1];
+if (!hub) erros.push("MARCA_HUB não encontrada em src/jogo/ui.ts");
+else {
+  if (!jsonTexto.includes(hub)) erros.push("o marcador do hub (MARCA_HUB) não aparece nos arquivos de JSON UI");
+  if (marca && hub.includes(marca)) erros.push("MARCA_HUB não pode conter MARCA_VISUAL");
+}
+// as 10 linhas de conexão, o nó central e os anéis têm de existir (o hub referencia liga_0..liga_9)
+for (const n of ["no_central", "aneis", ...Array.from({ length: 10 }, (_, i) => `liga_${i}`)])
+  if (!existsSync(join(rp, "textures", "bedhost", "ui", `${n}.png`))) erros.push(`textura do hub não existe: ${n}.png`);
 
 if (erros.length) {
   console.error("Problemas no visual:\n - " + erros.join("\n - "));

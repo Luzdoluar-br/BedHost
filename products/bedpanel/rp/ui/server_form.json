@@ -11,7 +11,7 @@
           },
           {
             "binding_type": "view",
-            "source_property_name": "((#title_text - '§h§b§p§r') = #title_text)",
+            "source_property_name": "(((#title_text - '§h§b§p§r') = #title_text) and ((#title_text - '§h§b§p§h§r') = #title_text))",
             "target_property_name": "#visible"
           }
         ]

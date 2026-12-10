@@ -295,6 +295,70 @@ def texturas_menu(logo: Image.Image) -> None:
     logo.resize((32, 32), Image.LANCZOS).save(ui / "logo.png")
 
 
+# ---------------------------------------------------------------- layout "hub": logo no centro, botões dos lados e linhas de conexão
+HUB_ALTURA = 182   # altura da área do corpo (5 botões de 30 + 4 espaços de 8)
+HUB_META = 50      # largura de cada metade da faixa central (100 / 2)
+HUB_Y = [15 + 38 * r for r in range(5)]  # centro vertical de cada linha de botões
+HUB_CENTRO_Y = 91
+
+
+def linha_conexao(y: int, escala: int = 4) -> Image.Image:
+    """Linha da borda do botão (x=0, y) até o centro (x=HUB_META, y central), com brilho e um nó em cada ponta. Largura 50, altura 182 (em px de interface)."""
+    w, h = HUB_META * escala, HUB_ALTURA * escala
+    a = (0, y * escala)
+    b = (w, HUB_CENTRO_Y * escala)
+    brilho = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(brilho).line([a, b], fill=ELETRICO + (150,), width=int(5 * escala))
+    brilho = brilho.filter(ImageFilter.GaussianBlur(1.6 * escala))
+    nucleo = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(nucleo)
+    d.line([a, b], fill=CLARO + (240,), width=int(1.4 * escala))
+    r = 2.6 * escala
+    d.ellipse([a[0] - r, a[1] - r, a[0] + r, a[1] + r], fill=BRANCO + (255,))
+    brilho.alpha_composite(nucleo)
+    return brilho.resize((w // escala * 3, h // escala * 3), Image.LANCZOS)
+
+
+def no_central(logo: Image.Image, tam: int = 56, escala: int = 6) -> Image.Image:
+    T = tam * escala
+    im = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    halo = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse([T * 0.08, T * 0.08, T * 0.92, T * 0.92], fill=ELETRICO + (170,))
+    im.alpha_composite(halo.filter(ImageFilter.GaussianBlur(T * 0.05)))
+    d = ImageDraw.Draw(im)
+    d.ellipse([T * 0.14, T * 0.14, T * 0.86, T * 0.86], fill=MARINHO + (255,), outline=CLARO + (255,), width=int(1.6 * escala))
+    d.ellipse([T * 0.2, T * 0.2, T * 0.8, T * 0.8], fill=CLARO + (235,))
+    alvo = int(T * 0.56)
+    im.alpha_composite(logo.resize((alvo, alvo), Image.LANCZOS), ((T - alvo) // 2, (T - alvo) // 2))
+    return im.resize((tam * 3, tam * 3), Image.LANCZOS)
+
+
+def aneis(escala: int = 4) -> Image.Image:
+    """Anéis e pontos discretos ao redor do nó central (a "rede" de fundo). Largura 100, altura 182."""
+    w, h = 2 * HUB_META * escala, HUB_ALTURA * escala
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    cx, cy = w / 2, HUB_CENTRO_Y * escala
+    for raio, alfa in ((34, 90), (44, 55), (54, 30)):
+        r = raio * escala
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=ELETRICO + (alfa,), width=int(0.9 * escala))
+    for ang, raio in ((20, 44), (75, 34), (130, 54), (200, 44), (255, 34), (310, 54), (160, 34), (340, 44)):
+        a = math.radians(ang)
+        x, y = cx + math.cos(a) * raio * escala, cy + math.sin(a) * raio * escala
+        d.ellipse([x - 1.5 * escala, y - 1.5 * escala, x + 1.5 * escala, y + 1.5 * escala], fill=CLARO + (140,))
+    return im.resize((w // escala * 3, h // escala * 3), Image.LANCZOS)
+
+
+def texturas_hub(logo: Image.Image) -> None:
+    ui = RP / "textures" / "bedhost" / "ui"
+    for r in range(5):
+        esq = linha_conexao(HUB_Y[r])
+        esq.save(ui / f"liga_{2 * r}.png")  # linha da coluna esquerda (slots pares)
+        esq.transpose(Image.FLIP_LEFT_RIGHT).save(ui / f"liga_{2 * r + 1}.png")  # espelhada, coluna direita (slots ímpares)
+    no_central(logo).save(ui / "no_central.png")
+    aneis().save(ui / "aneis.png")
+
+
 def main() -> None:
     logo = logo_transparente()
     logo.save(MARCA / "logo-transparente.png")
@@ -306,6 +370,7 @@ def main() -> None:
     ui = RP / "textures" / "bedhost" / "ui"
     ui.mkdir(parents=True, exist_ok=True)
     texturas_menu(logo)
+    texturas_hub(logo)
     for nome, desenhar in ICONES.items():
         im, d = base()
         desenhar(d)
