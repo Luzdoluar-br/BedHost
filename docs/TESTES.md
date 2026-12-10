@@ -7,6 +7,9 @@ armazenamento versionado (migração, corrupção, limite de tamanho), cargos e 
 
 Também rodam: `npm run check` (TypeScript estrito) e `npm run build` (reprodutível: dois builds geram o mesmo SHA-256).
 
+## Jogo falso (rodado, 10/12)
+`tests/barramento*.test.ts` carregam os `main.ts` reais de BedPanel, BedChat, BedBridge e BedNet **juntos** num jogo falso em memória (`tests/ajudantes/mc-falso.mjs`: relógio, script events, propriedades dinâmicas, jogadores falsos, serviço HTTP falso). Pegam: laço infinito de eventos, leitura do mundo antes do `worldLoad`, exceções em handlers, eventos grandes demais, e a cadeia Discord → BedNet → BedBridge → painel. **Não substituem o jogo**: formulários e visual não são exercitados.
+
 ## Dentro do Minecraft (NÃO executados ainda)
 
 A camada `jogo/` (formulários, eventos, comando, item) depende do jogo e **não foi exercitada em uma partida real** por quem a escreveu. Antes de publicar, alguém precisa conferir, num mundo de teste:
