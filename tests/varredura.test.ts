@@ -183,9 +183,21 @@ test("chat: {tag} usa a placa em pixel art e cai para [Cargo] em texto quando o 
   const { FORMATO_PADRAO } = await import("../products/bedchat/src/nucleo/config.ts");
   const base = { jogador: "Ana", mundo: "Overworld", hora: "12:00", mensagem: "oi" };
   const comPlaca = { id: "m", nome: "Membro", cor: "9", glyph: "\uE61A", placa: "\uE620", prefixo: "" };
-  assert.equal(renderizar(FORMATO_PADRAO, { ...base, rank: comPlaca }), "§f\uE61A§r §f\uE620§r Ana §8»§r oi");
+  assert.equal(renderizar(FORMATO_PADRAO, { ...base, rank: comPlaca }), "§f\uE61A§r §f\uE620§r §9Ana§r §8»§r oi");
   const semPlaca = { ...comPlaca, nome: "Lenda", placa: "" };
-  assert.equal(renderizar(FORMATO_PADRAO, { ...base, rank: semPlaca }), "§f\uE61A§r §9[Lenda]§r Ana §8»§r oi");
-  assert.equal(renderizar(FORMATO_PADRAO, base), "Ana §8»§r oi", "sem rank nada sobra no começo");
+  assert.equal(renderizar(FORMATO_PADRAO, { ...base, rank: semPlaca }), "§f\uE61A§r §9[Lenda]§r §9Ana§r §8»§r oi");
+  assert.equal(renderizar(FORMATO_PADRAO, base), "§7Ana§r §8»§r oi", "sem rank: nome cinza e nada sobra no começo");
   void _;
+});
+
+test("rank mostrado: Dono da equipe aparece como Dono, não como Membro; rank escolhido vence; quem não é da equipe é Membro", async () => {
+  const { rankEfetivo, atribuir } = await import("../products/bedpanel/src/nucleo/ranks.ts");
+  const kv = new MemoriaKV();
+  assert.equal(rankEfetivo(kv, "1", 4, T).id, "dono");
+  assert.equal(rankEfetivo(kv, "1", 3, T).id, "administrador");
+  assert.equal(rankEfetivo(kv, "1", 2, T).id, "moderador");
+  assert.equal(rankEfetivo(kv, "1", 1, T).id, "ajudante");
+  assert.equal(rankEfetivo(kv, "1", 0, T).nome, "Membro");
+  assert.ok(atribuir(kv, "1", "vip").ok);
+  assert.equal(rankEfetivo(kv, "1", 4, T).id, "vip", "o rank escolhido pela equipe vence o cargo");
 });

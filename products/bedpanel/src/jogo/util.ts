@@ -1,9 +1,10 @@
 /** Utilidades da camada do jogo usadas por vários menus: itens, nomes, ranks mínimos e listas com páginas. */
 import { EntityComponentTypes, ItemStack, world, type Player } from "@minecraft/server";
-import { listar as listarRanks, rankDe } from "../nucleo/ranks.ts";
+import { listar as listarRanks } from "../nucleo/ranks.ts";
 import { todas } from "../nucleo/jogadores.ts";
 import { formatarDuracao } from "../nucleo/texto.ts";
-import { agora, kv } from "./contexto.ts";
+import { kv } from "./contexto.ts";
+import { rankEfetivoDe } from "./ranks_jogo.ts";
 import { menu, type Botao } from "./ui.ts";
 
 export const POR_PAGINA = 8;
@@ -28,7 +29,7 @@ export function temRankMinimo(p: Player, rankId: string | null): boolean {
   const lista = listarRanks(kv).map((r) => r.id);
   const minimo = lista.indexOf(rankId);
   if (minimo < 0) return true; // rank apagado: não trava o kit
-  const meu = lista.indexOf(rankDe(kv, p.id, agora()).id);
+  const meu = lista.indexOf(rankEfetivoDe(p).id);
   return meu >= 0 && meu <= minimo;
 }
 

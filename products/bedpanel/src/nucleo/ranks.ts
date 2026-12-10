@@ -246,6 +246,20 @@ export function rankDe(kv: KV, jogadorId: string, agora = 0): Rank {
   return (!vencido && lista.find((r) => r.id === a?.id)) || (lista.find((r) => r.id === ID_PADRAO) as Rank);
 }
 
+/** Cargo da equipe (nível 1 a 4) -> rank que aparece para quem não tem rank escolhido. */
+const RANK_DO_NIVEL: Record<number, string> = { 4: "dono", 3: "administrador", 2: "moderador", 1: "ajudante" };
+
+/**
+ * Rank que o jogador MOSTRA (chat, placa de nome, menus): o rank escolhido pela equipe; se não tem nenhum, o rank que combina com o cargo
+ * dele (Dono aparece como Dono, não como Membro); se não é da equipe, o rank padrão (Membro).
+ */
+export function rankEfetivo(kv: KV, jogadorId: string, nivel: number, agora = 0): Rank {
+  const escolhido = rankDe(kv, jogadorId, agora);
+  if (escolhido.id !== ID_PADRAO) return escolhido;
+  const id = RANK_DO_NIVEL[nivel];
+  return (id ? obter(kv, id) : undefined) ?? escolhido;
+}
+
 /** Quantos jogadores têm cada rank escolhido (o padrão não entra: vale para todo o resto). */
 export function contagens(kv: KV): Record<string, number> {
   const saida: Record<string, number> = {};

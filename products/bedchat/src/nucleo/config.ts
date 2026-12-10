@@ -2,9 +2,9 @@
 import { sanitizar } from "../../../bedpanel/src/nucleo/texto.ts";
 
 /** Símbolo do rank, [CARGO] colorido, nome e a mensagem. Sem {glyph} o símbolo não aparece. */
-export const FORMATO_PADRAO = "{glyph} {tag} {player} §8»§r {message}";
+export const FORMATO_PADRAO = "{glyph} {tag} {rankcolor}{player}§r §8»§r {message}";
 /** Formatos padrão de versões anteriores: quem nunca mudou o formato recebe o novo. */
-const FORMATOS_ANTIGOS = ["{rankcolor}[{rank}]§r {player} §8»§r {message}", "{glyph} {rankcolor}[{rank}]§r {player} §8»§r {message}"];
+const FORMATOS_ANTIGOS = ["{rankcolor}[{rank}]§r {player} §8»§r {message}", "{glyph} {rankcolor}[{rank}]§r {player} §8»§r {message}", "{glyph} {tag} {player} §8»§r {message}"];
 
 export interface ConfigChat {
   /** Desligado: o chat volta ao vanilla (o módulo não mexe em nada). */

@@ -4,11 +4,12 @@ import * as hist from "../nucleo/historico.ts";
 import { ROTULO_PUNICAO } from "../nucleo/historico.ts";
 import * as jog from "../nucleo/jogadores.ts";
 import { COR_NIVEL, NOMES_NIVEL, TAG_NIVEL, podeAgirSobre, podeAtribuir, type Nivel } from "../nucleo/niveis.ts";
-import { etiqueta, rankDe } from "../nucleo/ranks.ts";
+import { etiqueta } from "../nucleo/ranks.ts";
 import { formatarData, formatarDuracao, formatarRestante, sanitizar } from "../nucleo/texto.ts";
 import { agora, auditar, exigir, jogadorOnline, kv, nivelDe, nivelPorId, pode, rotuloNivel } from "./contexto.ts";
 import { abrirPrincipal } from "./menu_principal.ts";
 import { escolherRank } from "./menu_ranks.ts";
+import { rankEfetivoPorId } from "./ranks_jogo.ts";
 import { advertir, banir, desbanir, expulsar } from "./punicoes.ts";
 import { confirmar, erro, mensagem, menu, modal, novoModal, ok, type Botao } from "./ui.ts";
 
@@ -96,7 +97,7 @@ export async function perfil(p: Player, id: string, voltar: () => void | Promise
   const linhas = [
     `§7ID: §f${id}`,
     `§7Cargo: ${rotuloNivel(nivelAlvo)}`,
-    `§7Rank: ${etiqueta(rankDe(kv, id), true)} §f${rankDe(kv, id).nome}`,
+    `§7Rank: ${etiqueta(rankEfetivoPorId(id), true)} §f${rankEfetivoPorId(id).nome}`,
     `§7Estado: ${vivo ? "§aonline" : "§8offline"}`,
     ficha ? `§7Primeira entrada: §f${formatarData(ficha.primeira)}` : "",
     ficha ? `§7Última entrada: §f${formatarData(ficha.ultima)}` : "",

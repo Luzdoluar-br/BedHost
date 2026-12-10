@@ -1,9 +1,9 @@
 import { type Player } from "@minecraft/server";
 import { GLYPHS, PLACAS, ROTULO_GLYPH, SIMBOLOS } from "../nucleo/glyphs.ts";
-import { CORES, ID_PADRAO, MAX_RANKS, atribuir, contagens, criar, duplicar, editar, etiqueta, excluir, listar, mover, nomeNaPlaca, obter, rankDe, type Rank } from "../nucleo/ranks.ts";
+import { CORES, ID_PADRAO, MAX_RANKS, atribuir, contagens, criar, duplicar, editar, etiqueta, excluir, listar, mover, nomeNaPlaca, obter, type Rank } from "../nucleo/ranks.ts";
 import { auditar, config, exigir, kv, nivelDe } from "./contexto.ts";
 import { abrirPrincipal } from "./menu_principal.ts";
-import { reaplicarTodos } from "./ranks_jogo.ts";
+import { rankEfetivoDe, rankEfetivoPorId, reaplicarTodos } from "./ranks_jogo.ts";
 import { confirmar, erro, menu, modal, novoModal, ok, type Botao } from "./ui.ts";
 
 const glyphsLigados = (): boolean => config().glyphs;
@@ -116,9 +116,9 @@ async function apagar(p: Player, r: Rank): Promise<void> {
 export async function escolherRank(p: Player, alvoId: string, alvoNome: string, voltar: () => void | Promise<void>): Promise<void> {
   if (!exigir(p, "ranks.atribuir")) return;
   const lista = listar(kv);
-  const meuIdx = lista.findIndex((r) => r.id === rankDe(kv, p.id).id);
+  const meuIdx = lista.findIndex((r) => r.id === rankEfetivoDe(p).id);
   const dono = nivelDe(p) >= 4;
-  const atualIdx = lista.findIndex((r) => r.id === rankDe(kv, alvoId).id);
+  const atualIdx = lista.findIndex((r) => r.id === rankEfetivoPorId(alvoId).id);
   if (!dono && alvoId !== p.id && atualIdx < meuIdx) {
     erro(p, "Esse jogador tem um rank acima do seu.");
     return voltar();

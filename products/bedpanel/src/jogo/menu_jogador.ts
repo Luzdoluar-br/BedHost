@@ -4,7 +4,6 @@ import * as cla from "../nucleo/cla.ts";
 import * as dia from "../nucleo/diario.ts";
 import * as hm from "../nucleo/homes.ts";
 import { dimensaoDeId, IDS_DIMENSAO, ROTULO_DIMENSAO } from "../nucleo/warps.ts";
-import { rankDe } from "../nucleo/ranks.ts";
 import * as zap from "../nucleo/zap.ts";
 import { Limitador } from "../nucleo/comum.ts";
 import { agora, kv, nivelDe, rotuloNivel } from "./contexto.ts";
@@ -16,6 +15,7 @@ import { menuCarteira } from "./menu_economia.ts";
 import { menuLoja } from "./menu_loja.ts";
 import { denunciar } from "./menu_denuncias.ts";
 import { confirmar, erro, menu, modal, novoModal, ok, type Botao } from "./ui.ts";
+import { rankEfetivoDe } from "./ranks_jogo.ts";
 import { espera } from "./util.ts";
 
 type Voltar = () => void | Promise<void>;
@@ -40,7 +40,7 @@ export async function abrirMenuJogador(p: Player): Promise<void> {
     { texto: "Homes", icone: "spawn", ao: () => menuHomes(p, aqui) },
     { texto: "Suporte, sugestões e denúncias", icone: "ajuda", ao: () => menuAtendimentoJogador(p, aqui) },
   ];
-  const r = rankDe(kv, p.id, agora());
+  const r = rankEfetivoDe(p);
   await menu(p, "Menu", `§7${p.name} §8· §f${r.nome} §8· ${rotuloNivel(nivelDe(p))}`, botoes, undefined, "hub", "jogador");
 }
 
