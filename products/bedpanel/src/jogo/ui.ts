@@ -55,7 +55,7 @@ export interface Botao {
 
 export type Estilo = "lista" | "hub";
 /** Logo própria de cada menu em hub, no centro. A posição vira o marcador `§e§N§r` no título (0 = logo da marca, sem marcador). Igual a EMBLEMAS em tools/gerar_assets.py. */
-export const EMBLEMAS = ["painel", "jogadores", "moderacao", "mundo", "admin"] as const;
+export const EMBLEMAS = ["painel", "jogadores", "moderacao", "mundo", "admin", "comunidade", "sistemas", "personalizacao", "integracoes", "jogador"] as const;
 export type Emblema = (typeof EMBLEMAS)[number];
 const marcaEmblema = (e: Emblema): string => (e === "painel" ? "" : `§e§${EMBLEMAS.indexOf(e)}§r`);
 

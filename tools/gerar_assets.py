@@ -362,7 +362,7 @@ def texturas_hub(logo: Image.Image) -> None:
 # ---------------------------------------------------------------- emblemas: uma logo própria para cada menu em hub
 OURO = (255, 200, 30)
 OURO_ESC = (120, 70, 0)
-EMBLEMAS = ["painel", "jogadores", "moderacao", "mundo", "admin"]  # a ordem vira o número do marcador no título (ver ui.ts)
+EMBLEMAS = ["painel", "jogadores", "moderacao", "mundo", "admin", "comunidade", "sistemas", "personalizacao", "integracoes", "jogador"]  # a ordem vira o número do marcador no título (ver ui.ts)
 
 
 def _disco(acento, escala: int = 6, tam: int = 56):
@@ -463,13 +463,87 @@ def emb_admin():
     return im
 
 
+def emb_comunidade():
+    """Três balões de fala sobrepostos: a conversa da comunidade."""
+    im, d, T = _disco((255, 120, 190))
+    s = T * 0.2
+    def balao(cx, cy, cor, borda):
+        d.rounded_rectangle([cx - s, cy - s * 0.7, cx + s, cy + s * 0.7], radius=int(s * 0.4), fill=cor + (255,), outline=borda + (255,), width=int(T * 0.012))
+        d.polygon([(cx - s * 0.5, cy + s * 0.6), (cx - s * 0.2, cy + s * 0.6), (cx - s * 0.7, cy + s * 1.1)], fill=cor + (255,), outline=borda + (255,))
+    balao(T * 0.42, T * 0.42, CLARO, BRANCO)
+    balao(T * 0.6, T * 0.58, ELETRICO, BRANCO)
+    for k in range(3):
+        x = T * (0.36 + 0.06 * k)
+        d.ellipse([x - T * 0.012, T * 0.42 - T * 0.012, x + T * 0.012, T * 0.42 + T * 0.012], fill=MARINHO + (255,))
+    return im
+
+
+def emb_sistemas():
+    """Moeda dourada com o raio: os Zaps."""
+    im, d, T = _disco((255, 200, 30))
+    c = (T / 2, T / 2)
+    R = T * 0.27
+    d.ellipse([c[0] - R, c[1] - R, c[0] + R, c[1] + R], fill=OURO + (255,), outline=OURO_ESC + (255,), width=int(T * 0.016))
+    r2 = R * 0.78
+    d.ellipse([c[0] - r2, c[1] - r2, c[0] + r2, c[1] + r2], outline=OURO_ESC + (255,), width=int(T * 0.01))
+    pts = [(0.15, -1), (-0.55, 0.1), (-0.05, 0.1), (-0.2, 1), (0.6, -0.2), (0.05, -0.2)]
+    d.polygon([(c[0] + x * R * 0.5, c[1] + y * R * 0.72) for x, y in pts], fill=MARINHO + (255,))
+    return im
+
+
+def emb_personalizacao():
+    """Paleta de pintor com três pingos de cor."""
+    im, d, T = _disco((190, 120, 255))
+    c = (T / 2, T / 2)
+    R = T * 0.27
+    d.ellipse([c[0] - R, c[1] - R * 0.82, c[0] + R, c[1] + R * 0.82], fill=CLARO + (255,), outline=BRANCO + (255,), width=int(T * 0.014))
+    f = R * 0.22
+    d.ellipse([c[0] + R * 0.3 - f, c[1] + R * 0.3 - f, c[0] + R * 0.3 + f, c[1] + R * 0.3 + f], fill=MARINHO_2 + (255,))
+    for (ax, ay), cor in zip(((-0.5, -0.2), (-0.1, -0.5), (0.4, -0.25)), ((255, 90, 90), OURO, (90, 230, 150))):
+        r = R * 0.17
+        x, y = c[0] + ax * R, c[1] + ay * R
+        d.ellipse([x - r, y - r, x + r, y + r], fill=cor + (255,), outline=MARINHO + (255,), width=int(T * 0.006))
+    return im
+
+
+def emb_integracoes():
+    """Dois nós ligados por um cabo com um conector no meio."""
+    im, d, T = _disco((90, 255, 200))
+    c = (T / 2, T / 2)
+    a, b = (T * 0.33, T * 0.5), (T * 0.67, T * 0.5)
+    d.line([a, b], fill=CLARO + (255,), width=int(T * 0.03))
+    for x, y in (a, b):
+        r = T * 0.075
+        d.ellipse([x - r, y - r, x + r, y + r], fill=BRANCO + (255,), outline=ELETRICO + (255,), width=int(T * 0.014))
+    w = T * 0.06
+    d.rounded_rectangle([c[0] - w, c[1] - w * 1.2, c[0] + w, c[1] + w * 1.2], radius=int(w * 0.5), fill=OURO + (255,), outline=OURO_ESC + (255,), width=int(T * 0.01))
+    for dy in (-0.45, 0.45):
+        d.line([(c[0] - w * 0.4, c[1] + dy * w * 1.5), (c[0] + w * 0.4, c[1] + dy * w * 1.5)], fill=OURO_ESC + (255,), width=int(T * 0.012))
+    return im
+
+
+def emb_jogador():
+    """Estrela de cinco pontas: o menu de quem joga."""
+    im, d, T = _disco((255, 220, 90))
+    c = (T / 2, T / 2 + T * 0.01)
+    R, r = T * 0.29, T * 0.125
+    pts = []
+    for i in range(10):
+        a = -math.pi / 2 + math.pi * i / 5
+        rr = R if i % 2 == 0 else r
+        pts.append((c[0] + math.cos(a) * rr, c[1] + math.sin(a) * rr))
+    d.polygon(pts, fill=OURO + (255,), outline=OURO_ESC + (255,))
+    d.line(pts + [pts[0]], fill=OURO_ESC + (255,), width=int(T * 0.012))
+    return im
+
+
 def emb_painel(logo: Image.Image):
     return no_central(logo, 56, 6), None
 
 
 def texturas_emblemas(logo: Image.Image) -> None:
     ui = RP / "textures" / "bedhost" / "ui"
-    feitos = {"painel": no_central(logo), "jogadores": emb_jogadores(), "moderacao": emb_moderacao(), "mundo": emb_mundo(), "admin": emb_admin()}
+    feitos = {"painel": no_central(logo), "jogadores": emb_jogadores(), "moderacao": emb_moderacao(), "mundo": emb_mundo(), "admin": emb_admin(), "comunidade": emb_comunidade(), "sistemas": emb_sistemas(), "personalizacao": emb_personalizacao(), "integracoes": emb_integracoes(), "jogador": emb_jogador()}
     for nome in EMBLEMAS:
         im = feitos[nome]
         if im.size != (168, 168):

@@ -8,6 +8,14 @@ import { abrirPrincipal } from "./menu_principal.ts";
 import { denunciar } from "./menu_denuncias.ts";
 import { aplicarRank, publicarTabela } from "./ranks_jogo.ts";
 import { aplicarBanimentoSeHouver } from "./punicoes.ts";
+import { abrirMenuJogador, menuHomes } from "./menu_jogador.ts";
+import { menuCarteira } from "./menu_economia.ts";
+import { menuCla } from "./menu_cla.ts";
+import { menuDiario, menuKitsJogador } from "./menu_kits.ts";
+import { menuLoja } from "./menu_loja.ts";
+import { menuTickets } from "./menu_atendimento.ts";
+import { aoJogadorEntrar, aoJogadorSair, iniciarSistemas } from "./sistemas_jogo.ts";
+import { iniciarAmostraTps } from "./menu_sistemas.ts";
 
 export const ITEM_PAINEL = "bedhost:painel";
 const SALVAR_TEMPO_TICKS = 20 * 60;
@@ -58,11 +66,40 @@ export function registrarNaInicializacao(): void {
         return { status: CustomCommandStatus.Success };
       },
     );
+    // atalhos para qualquer jogador: cada um abre a tela certa do menu do jogador
+    const atalhos: [string, string, (p: Player, voltar: () => Promise<void>) => Promise<void>][] = [
+      ["bedhost:carteira", "Mostra seus Zaps e permite enviar a outros jogadores", (p, v) => menuCarteira(p, v)],
+      ["bedhost:loja", "Abre a loja do servidor", (p, v) => menuLoja(p, v)],
+      ["bedhost:kits", "Abre os kits do servidor", (p, v) => menuKitsJogador(p, v, false)],
+      ["bedhost:diaria", "Resgata a recompensa diária", (p, v) => menuDiario(p, v)],
+      ["bedhost:cla", "Abre o menu do seu clã", (p, v) => menuCla(p, v)],
+      ["bedhost:homes", "Abre suas homes (pontos de teleporte pessoais)", (p, v) => menuHomes(p, v)],
+      ["bedhost:ticket", "Abre um ticket de suporte para a equipe", (p, v) => menuTickets(p, v)],
+    ];
+    customCommandRegistry.registerCommand(
+      { name: "bedhost:menu", description: "Abre o menu do jogador do BedHost (Zaps, loja, kits, clã, eventos e mais)", permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false },
+      (origem: CustomCommandOrigin): CustomCommandResult => {
+        const quem = origem.sourceEntity;
+        if (!(quem instanceof Player)) return { status: CustomCommandStatus.Failure, message: "Só jogadores podem usar o menu." };
+        system.run(() => void abrirMenuJogador(quem).catch((e) => console.warn(`[BedPanel] erro no menu do jogador: ${e}`)));
+        return { status: CustomCommandStatus.Success };
+      },
+    );
+    for (const [nome, descricao, abrir] of atalhos) {
+      customCommandRegistry.registerCommand({ name: nome, description: descricao, permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, (origem: CustomCommandOrigin): CustomCommandResult => {
+        const quem = origem.sourceEntity;
+        if (!(quem instanceof Player)) return { status: CustomCommandStatus.Failure, message: "Só jogadores podem usar este comando." };
+        system.run(() => void abrir(quem, () => abrirMenuJogador(quem)).catch((e) => console.warn(`[BedPanel] erro em ${nome}: ${e}`)));
+        return { status: CustomCommandStatus.Success };
+      });
+    }
   });
 }
 
 /** Tudo o que precisa do mundo já carregado. */
 export function iniciar(): void {
+  iniciarSistemas();
+  iniciarAmostraTps();
   world.afterEvents.worldLoad.subscribe(() => {
     for (const p of world.getAllPlayers()) {
       registrarEntrada(kv, p.id, p.name, agora(), nivelDe(p));
@@ -78,9 +115,10 @@ export function iniciar(): void {
   world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
     if (!initialSpawn) return;
     try {
-      registrarEntrada(kv, player.id, player.name, agora(), nivelDe(player));
+      const ficha = registrarEntrada(kv, player.id, player.name, agora(), nivelDe(player));
       desde.set(player.id, agora());
       nomes.set(player.id, player.name);
+      aoJogadorEntrar(player, ficha?.entradas === 1);
       registrarSessao(kv, { t: agora(), id: player.id, nome: player.name, tipo: "entrou" });
       atualizarRecorde(kv, world.getAllPlayers().length, agora());
       aplicarRank(player);
@@ -90,7 +128,8 @@ export function iniciar(): void {
     }
   });
 
-  world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+  world.afterEvents.playerLeave.subscribe(({ playerId, playerName }) => {
+    aoJogadorSair(playerName);
     fecharTempo(playerId);
     desde.delete(playerId);
     registrarSessao(kv, { t: agora(), id: playerId, nome: nomes.get(playerId) ?? "?", tipo: "saiu" });

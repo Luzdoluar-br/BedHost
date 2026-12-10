@@ -2,6 +2,7 @@ import type { Player } from "@minecraft/server";
 import * as bans from "../nucleo/banimentos.ts";
 import { formatarData, formatarRestante } from "../nucleo/texto.ts";
 import { agora, exigir, kv, pode } from "./contexto.ts";
+import { silenciar, temModulo } from "./menu_integracoes.ts";
 import { menuJogadores, perfil } from "./menu_jogadores.ts";
 import { abrirPrincipal } from "./menu_principal.ts";
 import { desbanir } from "./punicoes.ts";
@@ -11,6 +12,7 @@ export async function menuModeracao(p: Player): Promise<void> {
   const ativos = bans.listarAtivos(kv, agora()).length;
   const botoes: Botao[] = [];
   if (pode(p, "jogadores.ver")) botoes.push({ texto: "Punir um jogador\n§8procure pelo nome", icone: "buscar", ao: () => menuJogadores(p) });
+  if (pode(p, "mod.silenciar") && temModulo("chat.templates")) botoes.push({ texto: "Silenciar no chat", icone: "expulsar", ao: () => silenciar(p, () => menuModeracao(p)) });
   botoes.push({ texto: `Banidos §8(${ativos})`, icone: "banir", ao: () => listaBanidos(p) });
   await menu(p, "Moderação", "§7Você só age sobre quem tem cargo menor que o seu.", botoes, () => abrirPrincipal(p), "hub", "moderacao");
 }

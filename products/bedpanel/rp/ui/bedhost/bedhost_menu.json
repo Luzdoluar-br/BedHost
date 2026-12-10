@@ -186,7 +186,7 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "((((((#title_text - '§h§b§p§r') - '§h§b§p§h§r') - '§e§1§r') - '§e§2§r') - '§e§3§r') - '§e§4§r')",
+        "source_property_name": "(((((((((((#title_text - '§h§b§p§r') - '§h§b§p§h§r') - '§e§1§r') - '§e§2§r') - '§e§3§r') - '§e§4§r') - '§e§5§r') - '§e§6§r') - '§e§7§r') - '§e§8§r') - '§e§9§r')",
         "target_property_name": "#text"
       }
     ]
@@ -1046,7 +1046,7 @@
                   },
                   {
                     "binding_type": "view",
-                    "source_property_name": "(((((#title_text - '§e§1§r') = #title_text) and ((#title_text - '§e§2§r') = #title_text)) and ((#title_text - '§e§3§r') = #title_text)) and ((#title_text - '§e§4§r') = #title_text))",
+                    "source_property_name": "((((((((((#title_text - '§e§1§r') = #title_text) and ((#title_text - '§e§2§r') = #title_text)) and ((#title_text - '§e§3§r') = #title_text)) and ((#title_text - '§e§4§r') = #title_text)) and ((#title_text - '§e§5§r') = #title_text)) and ((#title_text - '§e§6§r') = #title_text)) and ((#title_text - '§e§7§r') = #title_text)) and ((#title_text - '§e§8§r') = #title_text)) and ((#title_text - '§e§9§r') = #title_text))",
                     "target_property_name": "#visible"
                   }
                 ]
@@ -1171,6 +1171,161 @@
                   {
                     "binding_type": "view",
                     "source_property_name": "(not ((#title_text - '§e§4§r') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "emb_comunidade": {
+                "type": "image",
+                "texture": "textures/bedhost/ui/emb_comunidade",
+                "size": [
+                  56,
+                  56
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  134,
+                  63
+                ],
+                "layer": 4,
+                "alpha": 1.0,
+                "anims": [
+                  "@bedhost_menu.no_sobe"
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '§e§5§r') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "emb_sistemas": {
+                "type": "image",
+                "texture": "textures/bedhost/ui/emb_sistemas",
+                "size": [
+                  56,
+                  56
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  134,
+                  63
+                ],
+                "layer": 4,
+                "alpha": 1.0,
+                "anims": [
+                  "@bedhost_menu.no_sobe"
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '§e§6§r') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "emb_personalizacao": {
+                "type": "image",
+                "texture": "textures/bedhost/ui/emb_personalizacao",
+                "size": [
+                  56,
+                  56
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  134,
+                  63
+                ],
+                "layer": 4,
+                "alpha": 1.0,
+                "anims": [
+                  "@bedhost_menu.no_sobe"
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '§e§7§r') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "emb_integracoes": {
+                "type": "image",
+                "texture": "textures/bedhost/ui/emb_integracoes",
+                "size": [
+                  56,
+                  56
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  134,
+                  63
+                ],
+                "layer": 4,
+                "alpha": 1.0,
+                "anims": [
+                  "@bedhost_menu.no_sobe"
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '§e§8§r') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "emb_jogador": {
+                "type": "image",
+                "texture": "textures/bedhost/ui/emb_jogador",
+                "size": [
+                  56,
+                  56
+                ],
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  134,
+                  63
+                ],
+                "layer": 4,
+                "alpha": 1.0,
+                "anims": [
+                  "@bedhost_menu.no_sobe"
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '§e§9§r') = #title_text))",
                     "target_property_name": "#visible"
                   }
                 ]

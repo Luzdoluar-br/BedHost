@@ -2,14 +2,14 @@
 import { system, world, type Player } from "@minecraft/server";
 import { EVENTO_RANKS_TABELA, TAG_RANK } from "../../../../packages/contracts/src/index.ts";
 import { ID_PADRAO, nomeNaPlaca, rankDe, tabelaPublica } from "../nucleo/ranks.ts";
-import { config, kv } from "./contexto.ts";
+import { agora, config, kv } from "./contexto.ts";
 
 /** Jogadores cuja placa de nome o painel mudou (para só devolver o nome original a esses). */
 const marcados = new Set<string>();
 
 export function aplicarRank(p: Player): void {
   try {
-    const r = rankDe(kv, p.id);
+    const r = rankDe(kv, p.id, agora());
     const c = config();
     // tag do rank: outros módulos leem por aqui; sem rank escolhido não há tag
     for (const t of p.getTags()) if (t.startsWith(TAG_RANK) && t !== TAG_RANK + r.id) p.removeTag(t);

@@ -19,6 +19,27 @@ export const EVENTO_RANKS_TABELA = "bedhost:ranks_tabela";
 /** Cada jogador carrega a tag `bedhost:rank:<id do rank>` (só se escolheram um rank; sem tag vale o rank padrão da tabela). */
 export const TAG_RANK = "bedhost:rank:";
 
+/** Script event em que o BedPanel publica os clãs (mensagem = JSON: { [id]: { tag, cor, nome } }). Cada jogador em clã carrega a tag `bedhost:cla:<id>`. */
+export const EVENTO_CLAS_TABELA = "bedhost:clas_tabela";
+export const TAG_CLA = "bedhost:cla:";
+
+/** BedPanel -> BedChat: silenciar (mensagem = JSON { id, nome, minutos, por }; minutos 0 = tirar o silêncio). */
+export const EVENTO_CHAT_MUTAR = "bedhost:chat_mutar";
+/** BedPanel -> BedChat: abre a tela de configuração do chat para o jogador (mensagem = ID do jogador). */
+export const EVENTO_CHAT_CONFIG = "bedhost:chat_config";
+/** BedChat -> BedBridge: mensagem de chat do jogo (mensagem = JSON { jogador, rank, texto, canal }). */
+export const EVENTO_CHAT_MSG = "bedhost:chat_msg";
+/** BedBridge -> BedChat: mensagem vinda do Discord (mensagem = JSON { autor, texto }). */
+export const EVENTO_DISCORD_MSG = "bedhost:discord_msg";
+/** BedPanel/BedChat -> BedBridge: evento do jogo para o Discord (mensagem = JSON { tipo, texto }; tipo: entrou, saiu, morte, evento, staff, aviso). */
+export const EVENTO_PONTE_EVENTO = "bedhost:ponte_evento";
+/** BedBridge -> BedPanel: estado da ponte (mensagem = JSON { ok, latenciaMs, erro, discord, ultimaTroca }). */
+export const EVENTO_PONTE_STATUS = "bedhost:ponte_status";
+/** BedBridge -> BedPanel: pagamento confirmado fora do jogo (mensagem = JSON { id, jogador, produto }). */
+export const EVENTO_ENTREGA = "bedhost:entrega";
+/** BedChat -> BedPanel: estado do chat (mensagem = JSON { ativo, silenciados }). */
+export const EVENTO_CHAT_STATUS = "bedhost:chat_status";
+
 export interface ManifestoModulo {
   /** Identificador estável: letras minúsculas, números e "-". Ex.: "bedpanel". */
   id: string;

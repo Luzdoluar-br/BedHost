@@ -4,14 +4,14 @@
     "name": "BedPanel Visual (BedHost)",
     "description": "Ícones e visual azul do BedPanel. Opcional: o painel funciona sem ele, só fica sem os ícones.",
     "uuid": "546acd95-600e-4c4f-a991-4eda84dbf4a6",
-    "version": [1, 2, 0],
+    "version": [2, 0, 0],
     "min_engine_version": [1, 26, 50]
   },
   "modules": [
     {
       "type": "resources",
       "uuid": "16a9f345-6f2d-4a4b-97fe-397aa99b4776",
-      "version": [1, 2, 0]
+      "version": [2, 0, 0]
     }
   ],
   "metadata": {

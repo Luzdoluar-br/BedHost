@@ -3,6 +3,7 @@ import * as warps from "../nucleo/warps.ts";
 import { ROTULO_DIMENSAO, IDS_DIMENSAO, dimensaoDeId, type Warp } from "../nucleo/warps.ts";
 import { auditar, exigir, kv, pode } from "./contexto.ts";
 import { abrirPrincipal } from "./menu_principal.ts";
+import { menuDesempenho, menuProtecao } from "./menu_sistemas.ts";
 import { confirmar, erro, menu, modal, novoModal, ok, type Botao } from "./ui.ts";
 
 export async function menuMundo(p: Player): Promise<void> {
@@ -11,7 +12,9 @@ export async function menuMundo(p: Player): Promise<void> {
   if (pode(p, "mundo.clima")) botoes.push({ texto: "Clima", icone: "clima", ao: () => menuClima(p) });
   if (pode(p, "mundo.spawn")) botoes.push({ texto: "Definir spawn aqui", icone: "spawn", ao: () => definirSpawn(p) });
   if (pode(p, "mundo.warps.usar") || pode(p, "mundo.warps.gerenciar")) botoes.push({ texto: "Warps", icone: "teleporte", ao: () => menuWarps(p) });
-  await menu(p, "Mundo", "§7Hora, clima, spawn e pontos de teleporte.", botoes, () => abrirPrincipal(p), "hub", "mundo");
+  if (pode(p, "protecao.gerenciar")) botoes.push({ texto: "Proteção do mundo", icone: "chave", ao: () => menuProtecao(p, () => menuMundo(p)) });
+  if (pode(p, "otimizador.ver")) botoes.push({ texto: "Desempenho", icone: "diagnostico", ao: () => menuDesempenho(p, () => menuMundo(p)) });
+  await menu(p, "Mundo", "§7Hora, clima, spawn, proteção e desempenho.", botoes, () => abrirPrincipal(p), "hub", "mundo");
 }
 
 const HORAS = [
