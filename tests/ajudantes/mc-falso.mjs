@@ -19,6 +19,7 @@ const estado = {
   props: new Map(),
   limitePorTick: 3000,
   estourou: null,
+  carregado: false,
   config: {},
   jogadores: [],
   servidor: null,
@@ -52,14 +53,18 @@ const system = {
     estado.porEvento[id] = (estado.porEvento[id] ?? 0) + 1;
   },
 };
+/** No jogo real, ler o mundo antes do evento worldLoad ("execução antecipada") lança erro e o pack não carrega. */
+function cedo(nome) {
+  if (!estado.carregado) throw new Error(`world.${nome} chamado em execução antecipada (antes do worldLoad)`);
+}
 const mundo = {
   afterEvents,
   beforeEvents,
-  getAllPlayers: () => estado.jogadores,
-  getPlayers: () => estado.jogadores,
-  getDynamicProperty: (k) => estado.props.get(k),
-  setDynamicProperty: (k, v) => (v === undefined ? estado.props.delete(k) : estado.props.set(k, v)),
-  getDynamicPropertyIds: () => [...estado.props.keys()],
+  getAllPlayers: () => (cedo("getAllPlayers"), estado.jogadores),
+  getPlayers: () => (cedo("getPlayers"), estado.jogadores),
+  getDynamicProperty: (k) => (cedo("getDynamicProperty"), estado.props.get(k)),
+  setDynamicProperty: (k, v) => (cedo("setDynamicProperty"), v === undefined ? estado.props.delete(k) : estado.props.set(k, v)),
+  getDynamicPropertyIds: () => (cedo("getDynamicPropertyIds"), [...estado.props.keys()]),
   getDynamicPropertyTotalByteCount: () => 0,
   sendMessage: (m) => estado.mensagensChat.push(String(m)),
   getDimension: () => curinga(),
@@ -137,6 +142,7 @@ globalThis.__mc = {
   },
   iniciar() {
     emitir("startup", { customCommandRegistry: curinga(), itemComponentRegistry: curinga(), blockComponentRegistry: curinga() });
+    estado.carregado = true;
     emitir("worldLoad", {});
   },
   enviar: (id, message) => system.sendScriptEvent(id, message),
