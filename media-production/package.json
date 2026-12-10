@@ -4,6 +4,8 @@
   "version": "0.1.0",
   "scripts": {
     "studio": "remotion studio src/index.ts",
+    "video": "remotion render src/index.ts Video out/bedhost-video.mp4",
+    "quadro": "remotion still src/index.ts Video",
     "amostra": "remotion render src/index.ts Amostra out/amostra-10s.mp4"
   },
   "dependencies": {
