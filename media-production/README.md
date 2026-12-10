@@ -14,3 +14,14 @@ npm run amostra    # renderiza out/amostra-10s.mp4 (10 s, 1080p, 30 fps)
 - Locução: o dono grava. Trilha: o dono fornece um `.ogg` (colocar em `public/`).
 - `docs/matriz-de-recursos.md` define o que pode aparecer no vídeo.
 - `out/` não vai para o git.
+
+## Clipes gravados no jogo
+
+Os blocos `tipo: "clipe"` tocam gravações reais do Minecraft (`public/clipes/*.mp4`, 1350x688, com o cursor). Foram gravados com o BedHost instalado no mundo "BedHost Teste" (ffmpeg `gdigrab` na janela do jogo). Telas que ainda são reprodução fiel (blocos `navegar`/`duas`) vêm do código real do addon e estão marcadas como "Reprodução fiel" no subtítulo.
+
+- bedpanel-hub / -sistemas / -copia: painel, Sistemas → Loja, Administração → Cópias
+- bedchat-config: Integrações → BedChat → Configurar o chat → Formato global
+- bedchat-chat: linhas reais de chat com símbolos e placas (`/tellraw @s` com os glifos de `src/telas/chat.json`); o vídeo usa a partir de 19 s
+- bedbridge-status: Integrações → BedBridge (neste mundo o BedNet está ausente, e a tela mostra isso)
+
+Roteiros para a locução: `npx tsx scripts/roteiros.ts` gera `docs/roteiro-<id>.md`. Renderizar: `npx remotion render src/index.ts <id> out/<id>.mp4`.

@@ -1,0 +1,5157 @@
+[
+ {
+  "papel": "dono",
+  "caminho": [],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§rPainel",
+  "corpo": "§7Olá, §fEric §8· §6Dono§r §8· §f3 §7online",
+  "botoes": [
+   {
+    "texto": "Visão geral",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "Jogadores",
+    "icone": "textures/bedhost/ui/jogadores"
+   },
+   {
+    "texto": "Moderação",
+    "icone": "textures/bedhost/ui/moderacao"
+   },
+   {
+    "texto": "Comunidade",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Sistemas",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Personalização",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Mundo",
+    "icone": "textures/bedhost/ui/mundo"
+   },
+   {
+    "texto": "Integrações",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "Administração",
+    "icone": "textures/bedhost/ui/admin"
+   },
+   {
+    "texto": "Ajuda",
+    "icone": "textures/bedhost/ui/ajuda"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Visão geral"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rVisão geral",
+  "corpo": "§7Online agora: §f3 §8· §7Registrados: §f3\n§7Recorde: §f3 §8(10/12/2026 12:49)\n§7Mundo ativo há: §f20 s\n§7BedPanel §f2.0.0 §8· @minecraft/server 2.10.0 · @minecraft/server-ui 2.2.0\n§7Banidos agora: §f0\n\n§bCentral de atenção\n§aTudo em ordem.",
+  "botoes": [
+   {
+    "texto": "Denúncias",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "Entradas e saídas",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Jogadores"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§1§rJogadores",
+  "corpo": "§7Veja quem está no mundo, busque pelo nome ou consulte a equipe.",
+  "botoes": [
+   {
+    "texto": "Online agora §8(3)",
+    "icone": "textures/bedhost/ui/jogadores"
+   },
+   {
+    "texto": "Buscar por nome",
+    "icone": "textures/bedhost/ui/buscar"
+   },
+   {
+    "texto": "Equipe",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Moderação"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§2§rModeração",
+  "corpo": "§7Você só age sobre quem tem cargo menor que o seu.",
+  "botoes": [
+   {
+    "texto": "Punir um jogador\n§8procure pelo nome",
+    "icone": "textures/bedhost/ui/buscar"
+   },
+   {
+    "texto": "Silenciar no chat",
+    "icone": "textures/bedhost/ui/expulsar"
+   },
+   {
+    "texto": "Banidos §8(0)",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§5§rComunidade",
+  "corpo": "§7Eventos, missões, votações e atendimento aos jogadores.",
+  "botoes": [
+   {
+    "texto": "Eventos",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Missões",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "Votações",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "Tickets de suporte",
+    "icone": "textures/bedhost/ui/ajuda"
+   },
+   {
+    "texto": "Sugestões",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Clãs (equipe)",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§6§rSistemas",
+  "corpo": "§7Economia, kits, recompensas e loja do servidor.",
+  "botoes": [
+   {
+    "texto": "Economia (Zaps)",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Kits",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Recompensa diária",
+    "icone": "textures/bedhost/ui/hora"
+   },
+   {
+    "texto": "Loja",
+    "icone": "textures/bedhost/ui/mundo"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§7§rPersonalização",
+  "corpo": "§7Ranks, etiquetas, mensagens e o jeito do chat.",
+  "botoes": [
+   {
+    "texto": "Ranks e etiquetas",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Jogador de teste",
+    "icone": "textures/bedhost/ui/jogadores"
+   },
+   {
+    "texto": "Mensagens automáticas",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "Chat (BedChat)",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§3§rMundo",
+  "corpo": "§7Hora, clima, spawn, proteção e desempenho.",
+  "botoes": [
+   {
+    "texto": "Hora do dia",
+    "icone": "textures/bedhost/ui/hora"
+   },
+   {
+    "texto": "Clima",
+    "icone": "textures/bedhost/ui/clima"
+   },
+   {
+    "texto": "Definir spawn aqui",
+    "icone": "textures/bedhost/ui/spawn"
+   },
+   {
+    "texto": "Warps",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Proteção do mundo",
+    "icone": "textures/bedhost/ui/chave"
+   },
+   {
+    "texto": "Desempenho",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Integrações"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§8§rIntegrações",
+  "corpo": "§7Módulos: §aBedPanel§7 · §aBedChat§7 · §aBedBridge§7 · §aBedNet §8(verde = presente)",
+  "botoes": [
+   {
+    "texto": "BedChat\n§8§ainstalado",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "BedBridge (Discord)\n§8§ainstalado",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "Módulos encontrados",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§4§rAdministração",
+  "corpo": "§7BedPanel §f2.0.0",
+  "botoes": [
+   {
+    "texto": "Configurações",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Permissões por ação",
+    "icone": "textures/bedhost/ui/chave"
+   },
+   {
+    "texto": "Registro da equipe",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "Diagnóstico",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "Grupos de permissão",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Cópias de segurança",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "Módulos instalados",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Ajuda"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rAjuda (BedGuide)",
+  "corpo": "§7BedPanel §f2.0.0 §8· @minecraft/server 2.10.0 · @minecraft/server-ui 2.2.0",
+  "botoes": [
+   {
+    "texto": "Primeiros passos\n§8o que falta configurar",
+    "icone": "textures/bedhost/ui/ajuda"
+   },
+   {
+    "texto": "Como usar cada parte",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "Perguntas frequentes",
+    "icone": "textures/bedhost/ui/buscar"
+   },
+   {
+    "texto": "Limitações",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "Novidades desta versão",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Visão geral",
+   "Denúncias"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rDenúncias",
+  "corpo": "§7Nenhuma denúncia aguardando.",
+  "botoes": [
+   {
+    "texto": "Já analisadas",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Visão geral",
+   "Entradas e saídas"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rEntradas e saídas",
+  "corpo": "§7Ninguém entrou ou saiu ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Jogadores",
+   "Online agora (3)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rOnline agora",
+  "corpo": "§73 jogador(es) · página 1/1",
+  "botoes": [
+   {
+    "texto": "§7Ana§r\n§8Jogador"
+   },
+   {
+    "texto": "§aCaio§r\n§8Ajudante"
+   },
+   {
+    "texto": "§6Eric§r\n§8Dono"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Jogadores",
+   "Buscar por nome"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fBuscar jogador",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Parte do nome",
+    "dica": "Ex.: agat"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Jogadores",
+   "Equipe"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rEquipe",
+  "corpo": "§72 membro(s) conhecido(s)",
+  "botoes": [
+   {
+    "texto": "§6Eric§r\n§8Dono · online"
+   },
+   {
+    "texto": "§aCaio§r\n§8Ajudante · online"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Moderação",
+   "Punir um jogador procure pelo nome"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§1§rJogadores",
+  "corpo": "§7Veja quem está no mundo, busque pelo nome ou consulte a equipe.",
+  "botoes": [
+   {
+    "texto": "Online agora §8(3)",
+    "icone": "textures/bedhost/ui/jogadores"
+   },
+   {
+    "texto": "Buscar por nome",
+    "icone": "textures/bedhost/ui/buscar"
+   },
+   {
+    "texto": "Equipe",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Moderação",
+   "Silenciar no chat"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fSilenciar",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome do jogador",
+    "dica": "Nome exato"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Minutos (0 = liberar)",
+    "dica": "Ex.: 30",
+    "padrao": "30"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Moderação",
+   "Banidos (0)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rBanidos",
+  "corpo": "§7Ninguém banido no momento.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Eventos"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rEventos",
+  "corpo": "§7Nenhum evento agendado.",
+  "botoes": [
+   {
+    "texto": "§bCriar evento",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Eventos encerrados",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Missões"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rMissões",
+  "corpo": "§7Ainda não há missões.\n\n§8Você já concluiu 0 missão(ões).",
+  "botoes": [
+   {
+    "texto": "§bGerenciar missões",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Ranking de missões",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Votações"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rVotações",
+  "corpo": "§7Nenhuma votação ainda.",
+  "botoes": [
+   {
+    "texto": "§bCriar votação",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Tickets de suporte"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rSuporte",
+  "corpo": "§7Precisa de ajuda da equipe? Abra um ticket e acompanhe a resposta aqui.",
+  "botoes": [
+   {
+    "texto": "§bAbrir um ticket",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Atender tickets",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Sugestões"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rSugestões",
+  "corpo": "§7Ninguém sugeriu nada ainda. Seja o primeiro!",
+  "botoes": [
+   {
+    "texto": "§bEnviar uma sugestão",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Clãs (equipe)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rClãs (equipe)",
+  "corpo": "§70 clã(s)",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Economia (Zaps)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rEconomia",
+  "corpo": "§7Em circulação: §e0 Zaps\n§7Envios: §fligados §8· taxa 0%",
+  "botoes": [
+   {
+    "texto": "Dar, tirar ou ajustar saldo",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Configurar economia",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Movimentações recentes",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Kits"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rKits",
+  "corpo": "§7Ainda não há kits.",
+  "botoes": [
+   {
+    "texto": "§bCriar kit com meu inventário",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Recompensa diária"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fRecompensa diária",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "chave",
+    "rotulo": "Ligada",
+    "padrao": true
+   },
+   {
+    "k": "texto",
+    "rotulo": "Prêmios por dia, separados por vírgula (1 a 14 dias)",
+    "dica": "10, 15, 20, 25, 30, 40, 100",
+    "padrao": "10, 15, 20, 25, 30, 40, 100"
+   },
+   {
+    "k": "lista",
+    "rotulo": "Kit extra ao completar a sequência",
+    "itens": [
+     "Nenhum"
+    ],
+    "padrao": 0
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Loja"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rLoja (equipe)",
+  "corpo": "§70 produto(s) · 0 cupom(ns) · 0 entrega(s) externa(s) pendente(s)",
+  "botoes": [
+   {
+    "texto": "§bNovo produto",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Produtos",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Cupons",
+    "icone": "textures/bedhost/ui/chave"
+   },
+   {
+    "texto": "Compras recentes",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Ranks e etiquetas"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rRanks",
+  "corpo": "§7Do mais alto ao mais baixo. Ranks são o visual e os benefícios; as permissões do painel seguem o cargo da equipe.",
+  "botoes": [
+   {
+    "texto": "§f§r §6Dono §8(0)",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§f§r §9CEO §8(0)",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§f§r §5Diretor §8(0)",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§f§r §cAdministrador §8(0)",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§f§r §bModerador §8(0)",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§f§r §aAjudante §8(0)",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§f§r §eVIP §8(0)",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§f§r §9Membro §8(todos os outros)",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§aCriar rank",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Jogador de teste"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rJogador de teste",
+  "corpo": "§7Cria um NPC com a placa de nome de um rank para você ver cores e etiquetas. Não é um jogador de verdade.\n§8Em teste agora: 0/10",
+  "botoes": [
+   {
+    "texto": "Criar jogador de teste aqui",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Prévia da linha de chat",
+    "icone": "textures/bedhost/ui/buscar"
+   },
+   {
+    "texto": "§cRemover todos os de teste §8(0)",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Mensagens automáticas"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rMensagens automáticas",
+  "corpo": "§7Avisos que aparecem sozinhos no chat, e a mensagem para quem entra.",
+  "botoes": [
+   {
+    "texto": "Mensagem de boas-vindas\n§8ligada",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "§bNova mensagem automática",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Formato global e opções"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§3§rMundo",
+  "corpo": "§7Hora, clima, spawn, proteção e desempenho.",
+  "botoes": [
+   {
+    "texto": "Hora do dia",
+    "icone": "textures/bedhost/ui/hora"
+   },
+   {
+    "texto": "Clima",
+    "icone": "textures/bedhost/ui/clima"
+   },
+   {
+    "texto": "Definir spawn aqui",
+    "icone": "textures/bedhost/ui/spawn"
+   },
+   {
+    "texto": "Warps",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Proteção do mundo",
+    "icone": "textures/bedhost/ui/chave"
+   },
+   {
+    "texto": "Desempenho",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Clima"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rClima",
+  "corpo": "§7Vale para a dimensão em que você está.",
+  "botoes": [
+   {
+    "texto": "Limpo §8(1 dia)"
+   },
+   {
+    "texto": "Chuva §8(5 min)"
+   },
+   {
+    "texto": "Tempestade §8(5 min)"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Definir spawn aqui"
+  ],
+  "tipo": "mensagem",
+  "titulo": "§l§9Bed§bPanel§r §8| §fDefinir spawn",
+  "corpo": "Definir o spawn do mundo em §f0, 64, 0§r?",
+  "botoes": [],
+  "campos": [],
+  "b1": "§7Cancelar",
+  "b2": "§aConfirmar"
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Warps"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rWarps",
+  "corpo": "§7Nenhuma warp criada ainda.",
+  "botoes": [
+   {
+    "texto": "§bCriar warp aqui",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Proteção do mundo"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fProteção do mundo",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "chave",
+    "rotulo": "Proteger a área do spawn",
+    "padrao": false
+   },
+   {
+    "k": "slider",
+    "rotulo": "Raio da área (blocos)",
+    "min": 4,
+    "max": 200,
+    "padrao": 16
+   },
+   {
+    "k": "chave",
+    "rotulo": "Explosões não destroem blocos",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "PvP ligado",
+    "padrao": true
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Desempenho"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rDesempenho",
+  "corpo": "§7TPS medido: §a20.0§7/20 §8(média dos últimos segundos)\n§7Mundo ativo há §f21 s\n§7Jogadores online: §f3\n§7Entidades carregadas: §f0 §8(§7overworld: §f §8· §7nether: §f §8· §7the_end: §f§8)\n§7Itens soltos no chão: §f0\n§7Dados do BedPanel: §f4 itens, ~0.4 KB\n§8Só aparece o que o jogo deixa medir de verdade. CPU, memória e rede da hospedagem não são acessíveis por addon.",
+  "botoes": [
+   {
+    "texto": "Atualizar",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "§6Limpar itens soltos §8(0)",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Integrações",
+   "BedChat instalado"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rBedChat",
+  "corpo": "§aInstalado.\n§7Estado: §fativo, 0 silenciado(s) §8(há 0 s)",
+  "botoes": [
+   {
+    "texto": "Configurar o chat",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Silenciar jogador",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Integrações",
+   "BedBridge (Discord) instalado"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rBedBridge",
+  "corpo": "§7Ponte: §aconectada §8(há 0 s)\n§7Rede (BedNet): §fpresente\n§7Latência: §f0 ms\n§7Discord: §fconectado\n§7Última troca de mensagens: §fnenhuma\n§7Entregas externas na fila: §f0",
+  "botoes": [
+   {
+    "texto": "Atualizar",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "Enviar mensagem de teste ao Discord",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Integrações",
+   "Módulos encontrados"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rMódulos encontrados",
+  "corpo": "§fBedBridge §72.0.0\n§8  bridge.http, bridge.discord, bridge.payments\n§fBedChat §72.0.0\n§8  chat.templates, chat.channels, chat.mute\n§fBedNet §72.0.0\n§8  net.http\n§fBedPanel §72.0.0\n§8  panel.administration, panel.moderation, panel.warps, ranks.identity, economy.zap, community.clans, shop.store, kits.manage",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Configurações"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fConfigurações",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "chave",
+    "rotulo": "Operadores do mundo contam como Dono",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Avisar a equipe online sobre punições e mudanças",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Visual azul personalizado",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Mostrar o rank sobre a cabeça dos jogadores",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Usar etiquetas (glyphs) nos ranks",
+    "padrao": true
+   },
+   {
+    "k": "slider",
+    "rotulo": "Ações guardadas no registro da equipe",
+    "min": 20,
+    "max": 300,
+    "padrao": 150
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rPermissões",
+  "corpo": "§7Escolha a partir de qual cargo cada ação é liberada.\n§8Abrir o painel e alterar configurações/permissões são sempre fixos.",
+  "botoes": [
+   {
+    "texto": "Ver jogadores e perfis\n§8a partir de: Ajudante"
+   },
+   {
+    "texto": "Ir até um jogador ou trazê-lo\n§8a partir de: Moderador"
+   },
+   {
+    "texto": "Advertir jogadores\n§8a partir de: Ajudante"
+   },
+   {
+    "texto": "Expulsar jogadores\n§8a partir de: Moderador"
+   },
+   {
+    "texto": "Banir jogadores\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Desbanir jogadores\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Ver as denúncias dos jogadores\n§8a partir de: Moderador"
+   },
+   {
+    "texto": "Resolver ou rejeitar denúncias\n§8a partir de: Moderador"
+   },
+   {
+    "texto": "Dar rank aos jogadores\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Criar, editar, ordenar e apagar ranks\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Mudar a hora do mundo\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Mudar o clima\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Definir o ponto de spawn\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Teleportar para warps\n§8a partir de: Ajudante"
+   },
+   {
+    "texto": "Criar e apagar warps\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Dar e tirar cargos da equipe\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Ver o registro de ações da equipe\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Ver o diagnóstico do painel\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Silenciar jogadores no chat (precisa do BedChat)\n§8a partir de: Moderador"
+   },
+   {
+    "texto": "Dar, tirar e corrigir Zaps; configurar a economia\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Criar, editar e apagar kits\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Configurar a recompensa diária\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Gerenciar produtos, cupons e compras da loja\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Ver e dissolver clãs de outros jogadores\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Criar, iniciar e encerrar eventos\n§8a partir de: Moderador"
+   },
+   {
+    "texto": "Criar e apagar missões\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Criar e encerrar votações\n§8a partir de: Moderador"
+   },
+   {
+    "texto": "Responder e fechar tickets de suporte\n§8a partir de: Ajudante"
+   },
+   {
+    "texto": "Decidir sobre as sugestões dos jogadores\n§8a partir de: Moderador"
+   },
+   {
+    "texto": "Mensagens automáticas e boas-vindas\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Configurar a proteção do spawn, explosões e PvP\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Construir dentro da proteção do spawn\n§8a partir de: Moderador"
+   },
+   {
+    "texto": "Ver o desempenho do mundo e limpar itens soltos\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "Ver o estado das integrações (chat, Discord)\n§8a partir de: Administrador"
+   },
+   {
+    "texto": "§7Restaurar padrões"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Registro da equipe"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rRegistro (1/1)",
+  "corpo": "§7Nenhuma ação registrada ainda.\n\n§80 ação(ões) guardada(s)",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Diagnóstico"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rDiagnóstico",
+  "corpo": "§7Versão do BedPanel: §f2.0.0\n§7API do Minecraft: §f@minecraft/server 2.10.0 · @minecraft/server-ui 2.2.0\n§7Tempo desde que o mundo abriu: §f22 s\n§7Jogadores online: §f3 §7· conhecidos: §f3\n§7Banimentos ativos: §f0\n§7Warps: §f0\n§7Ações no registro: §f0 §8(máx. 150)\n§7Permissões alteradas: §f0\n§7Dados do painel no mundo: §f4 itens, ~0.4 KB\n§7Módulos BedHost encontrados: §f4\n§8Tudo aqui é medido de verdade (contagens e tamanhos). O painel não mede TPS nem consumo do servidor: a API não oferece.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Grupos de permissão"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rGrupos de permissão",
+  "corpo": "§7Um grupo dá um cargo base e ações extras. Quem entra no grupo recebe tudo isso, sem mudar a tag de cargo.\n§8Ações fixas (configurações, permissões, grupos, backup) nunca vão para grupos.",
+  "botoes": [
+   {
+    "texto": "§bCriar grupo",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Cópias de segurança"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rCópias de segurança",
+  "corpo": "§7Guarda as 3 últimas cópias dos dados do BedPanel (Zaps, clãs, ranks, kits, loja...) dentro do mundo.\n§8Não substitui o backup do mundo feito pela hospedagem.",
+  "botoes": [
+   {
+    "texto": "§bCriar cópia agora",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Módulos instalados"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rMódulos instalados",
+  "corpo": "§fBedPanel §72.0.0 §8(este)\n§8  panel.administration, panel.moderation, panel.warps, ranks.identity, economy.zap, community.clans, shop.store, kits.manage\n§fBedBridge §72.0.0\n§8  bridge.http, bridge.discord, bridge.payments\n§fBedChat §72.0.0\n§8  chat.templates, chat.channels, chat.mute\n§fBedNet §72.0.0\n§8  net.http",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Ajuda",
+   "Primeiros passos o que falta configurar"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rPrimeiros passos",
+  "corpo": "§74 de 11 concluídos\n\n§a✔ §fVocê é Dono\n§a✔ §fTag de Dono definida (independe de ser OP)\n§c✘ §fRanks personalizados\n§8   Personalização > Ranks: ajuste nomes, cores e etiquetas\n§c✘ §fPelo menos um kit\n§8   Sistemas > Kits: coloque os itens no inventário e use 'Criar kit'\n§c✘ §fProdutos na loja\n§8   Sistemas > Loja (equipe) > Novo produto\n§c✘ §fMissões criadas\n§8   Comunidade > Missões > Gerenciar\n§c✘ §fMensagem automática\n§8   Personalização > Mensagens automáticas\n§c✘ §fSpawn protegido\n§8   Mundo > Proteção do mundo\n§c✘ §fCópia de segurança dos dados\n§8   Administração > Cópias de segurança\n§a✔ §fBedChat instalado (opcional)\n§a✔ §fBedBridge instalado (opcional)",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Ajuda",
+   "Como usar cada parte"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rComo usar",
+  "corpo": "§9Abrir os menus\n§f/bedhost:menu §7- menu do jogador (qualquer pessoa)\n§f/bedhost:painel §7- painel da equipe (ou o item Painel BedHost)\n\n§9Zaps (moeda)\n§7Todo jogador tem uma carteira. Ganha por recompensa diária, missões e eventos; gasta na loja e nos kits; pode enviar a outros (com taxa opcional).\n\n§9Kits e loja\n§7Crie um kit com os itens do seu inventário. Na loja, um produto entrega um kit ou um rank (permanente ou por dias).\n\n§9Clãs\n§7Qualquer jogador cria um clã. Papéis: Recruta, Membro, Oficial, Vice-líder, Líder. O banco do clã rende XP e libera mais vagas.\n\n§9Eventos, missões e votações\n§7Eventos têm inscrição, aviso 10 minutos antes e prêmios em Zaps. Missões diárias, semanais e conquistas contam sozinhas. Votações encerram sozinhas no prazo.\n\n§9Cargos e grupos\n§7Cargos: Ajudante, Moderador, Administrador, Dono (tags bedhost:ajudante... ). Grupos de permissão dão cargo base e ações extras a quem você escolher.\n\n§9Proteção\n§7Proteja o spawn, evite explosões e ligue/desligue o PvP. Equipe (Moderador+) ignora a proteção do spawn.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Ajuda",
+   "Perguntas frequentes"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rPerguntas frequentes",
+  "corpo": "§9O menu aparece em branco ou sem cor\n§7O visual azul é o pack BedPanel_RP. Se algo falhar: /tag @s add bedhost:visual_off (só para você) ou desligue em Configurações.\n\n§9Aparece um quadradinho no lugar da etiqueta do rank\n§7Quem joga precisa ter o pack BedPanel_RP. Ou desligue 'Usar etiquetas' nas Configurações.\n\n§9Perdi o acesso à equipe\n§7Pelo console do servidor: /tag NOME add bedhost:dono. Operadores do mundo também voltam como Dono.\n\n§9Um kit não entrega itens\n§7O id do item pode estar errado ou ser de um pack que não está mais no mundo. Refaça o kit pelo inventário.\n\n§9Os dados somem se eu trocar de mundo?\n§7Os dados ficam dentro do mundo. Troque de mundo e começa do zero; copie o mundo inteiro para levar tudo.\n\n§9O chat não muda / Discord não conecta\n§7Veja Integrações: o estado de cada módulo aparece lá. Ambos exigem os recursos Beta do Minecraft ligados no mundo.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Ajuda",
+   "Limitações"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rLimitações",
+  "corpo": "§7O que o BedPanel não faz hoje, de propósito e de verdade:\n\n§f• Territórios de jogadores (terrenos protegidos) §8- ainda não existe\n§f• Medir CPU, memória ou rede da hospedagem §8- addons não têm acesso; só TPS e contagens do jogo\n§f• Etiquetas de ranks sem o pack §8- precisam do BedPanel_RP em quem joga\n§f• Chat e Discord §8- exigem módulos separados com recursos Beta; podem quebrar numa atualização do Minecraft\n§f• Pagamentos §8- são confirmados fora do jogo (serviço BedBridge); o jogo só entrega\n§f• Cópia de segurança §8- guarda os dados do BedPanel dentro do mundo, não o mapa inteiro\n§f• Tempo jogado §8- conta só desde que o painel foi instalado",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Ajuda",
+   "Novidades desta versão"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rNovidades",
+  "corpo": "§9BedPanel 2.0.0 - Central de Administração\n§7• Zaps: carteira, envio, extrato e ranking\n§7• Kits, recompensa diária e loja com cupons\n§7• Clãs completos: convites, papéis, banco, aliados\n§7• Eventos, missões, votações, tickets e sugestões\n§7• Grupos de permissão, cópias de segurança, proteção do spawn\n§7• Homes, mensagens automáticas, boas-vindas\n§7• Desempenho: TPS medido, entidades e limpeza de itens\n§7• Ranks com validade (VIP temporário)\n§7• Menu do jogador em /bedhost:menu\n\n§8Histórico completo no arquivo CHANGELOG.md do projeto.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Visão geral",
+   "Denúncias",
+   "Já analisadas"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rDenúncias analisadas",
+  "corpo": "§7Nada por aqui ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Jogadores",
+   "Online agora (3)",
+   "Ana Jogador"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rAna",
+  "corpo": "§7ID: §fid-Ana\n§7Cargo: §7Jogador§r\n§7Rank: §f§r §fMembro\n§7Estado: §aonline\n§7Primeira entrada: §f10/12/2026 12:49\n§7Última entrada: §f10/12/2026 12:49\n§7Tempo jogado: §f0 s §8(desde a instalação do painel)\n§7Mortes: §f0 §7· Entradas: §f1\n§7Advertências: §f0 §7· Expulsões: §f0\n§7Posição: §f0, 64, 0 §8(overworld)",
+  "botoes": [
+   {
+    "texto": "Advertir",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "Expulsar",
+    "icone": "textures/bedhost/ui/expulsar"
+   },
+   {
+    "texto": "§cBanir",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "Ir até o jogador",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Trazer para mim",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Alterar cargo",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Alterar rank",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Histórico de punições",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Jogadores",
+   "Online agora (3)",
+   "Caio Ajudante"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rCaio",
+  "corpo": "§7ID: §fid-Caio\n§7Cargo: §aAjudante§r\n§7Rank: §f§r §fAjudante\n§7Estado: §aonline\n§7Primeira entrada: §f10/12/2026 12:49\n§7Última entrada: §f10/12/2026 12:49\n§7Tempo jogado: §f0 s §8(desde a instalação do painel)\n§7Mortes: §f0 §7· Entradas: §f1\n§7Advertências: §f0 §7· Expulsões: §f0\n§7Posição: §f0, 64, 0 §8(overworld)",
+  "botoes": [
+   {
+    "texto": "Advertir",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "Expulsar",
+    "icone": "textures/bedhost/ui/expulsar"
+   },
+   {
+    "texto": "§cBanir",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "Ir até o jogador",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Trazer para mim",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Alterar cargo",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Alterar rank",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Histórico de punições",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Jogadores",
+   "Online agora (3)",
+   "Eric Dono"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rEric",
+  "corpo": "§7ID: §fid-Eric\n§7Cargo: §6Dono§r\n§7Rank: §f§r §fDono\n§7Estado: §aonline\n§7Primeira entrada: §f10/12/2026 12:49\n§7Última entrada: §f10/12/2026 12:49\n§7Tempo jogado: §f0 s §8(desde a instalação do painel)\n§7Mortes: §f0 §7· Entradas: §f1\n§7Advertências: §f0 §7· Expulsões: §f0\n§7Posição: §f0, 64, 0 §8(overworld)",
+  "botoes": [
+   {
+    "texto": "Alterar rank",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Histórico de punições",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Jogadores",
+   "Equipe",
+   "Eric Dono · online"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rEric",
+  "corpo": "§7ID: §fid-Eric\n§7Cargo: §6Dono§r\n§7Rank: §f§r §fDono\n§7Estado: §aonline\n§7Primeira entrada: §f10/12/2026 12:49\n§7Última entrada: §f10/12/2026 12:49\n§7Tempo jogado: §f0 s §8(desde a instalação do painel)\n§7Mortes: §f0 §7· Entradas: §f1\n§7Advertências: §f0 §7· Expulsões: §f0\n§7Posição: §f0, 64, 0 §8(overworld)",
+  "botoes": [
+   {
+    "texto": "Alterar rank",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Histórico de punições",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Jogadores",
+   "Equipe",
+   "Caio Ajudante · online"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rCaio",
+  "corpo": "§7ID: §fid-Caio\n§7Cargo: §aAjudante§r\n§7Rank: §f§r §fAjudante\n§7Estado: §aonline\n§7Primeira entrada: §f10/12/2026 12:49\n§7Última entrada: §f10/12/2026 12:49\n§7Tempo jogado: §f0 s §8(desde a instalação do painel)\n§7Mortes: §f0 §7· Entradas: §f1\n§7Advertências: §f0 §7· Expulsões: §f0\n§7Posição: §f0, 64, 0 §8(overworld)",
+  "botoes": [
+   {
+    "texto": "Advertir",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "Expulsar",
+    "icone": "textures/bedhost/ui/expulsar"
+   },
+   {
+    "texto": "§cBanir",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "Ir até o jogador",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Trazer para mim",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Alterar cargo",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Alterar rank",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Histórico de punições",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Moderação",
+   "Punir um jogador procure pelo nome",
+   "Online agora (3)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rOnline agora",
+  "corpo": "§73 jogador(es) · página 1/1",
+  "botoes": [
+   {
+    "texto": "§7Ana§r\n§8Jogador"
+   },
+   {
+    "texto": "§aCaio§r\n§8Ajudante"
+   },
+   {
+    "texto": "§6Eric§r\n§8Dono"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Moderação",
+   "Punir um jogador procure pelo nome",
+   "Buscar por nome"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fBuscar jogador",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Parte do nome",
+    "dica": "Ex.: agat"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Moderação",
+   "Punir um jogador procure pelo nome",
+   "Equipe"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rEquipe",
+  "corpo": "§72 membro(s) conhecido(s)",
+  "botoes": [
+   {
+    "texto": "§6Eric§r\n§8Dono · online"
+   },
+   {
+    "texto": "§aCaio§r\n§8Ajudante · online"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Eventos",
+   "Criar evento"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar evento",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome",
+    "dica": "Ex.: Torneio de sexta"
+   },
+   {
+    "k": "lista",
+    "rotulo": "Tipo",
+    "itens": [
+     "PvP",
+     "Parkour",
+     "Caça ao tesouro",
+     "Corrida",
+     "Construção",
+     "Sobrevivência",
+     "Torneio"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "texto",
+    "rotulo": "Descrição (opcional)",
+    "dica": ""
+   },
+   {
+    "k": "texto",
+    "rotulo": "Começa daqui a quantos minutos",
+    "dica": "Ex.: 60",
+    "padrao": "60"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Duração (minutos)",
+    "dica": "Ex.: 30",
+    "padrao": "30"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Prêmios 1º, 2º, 3º lugar (Zaps)",
+    "dica": "100, 50, 20",
+    "padrao": "100, 50, 20"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Máximo de participantes",
+    "dica": "Ex.: 20",
+    "padrao": "20"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Eventos",
+   "Eventos encerrados"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rEventos encerrados",
+  "corpo": "§7Nenhum ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Missões",
+   "Gerenciar missões"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rMissões (equipe)",
+  "corpo": "§7Toque em uma missão para ligar, desligar ou apagar.",
+  "botoes": [
+   {
+    "texto": "§bNova missão",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Missões",
+   "Ranking de missões"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rRanking de missões",
+  "corpo": "§7Ninguém concluiu missões ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Votações",
+   "Criar votação"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar votação",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Pergunta",
+    "dica": "Ex.: Qual será o próximo evento?"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Opções (separadas por ponto e vírgula)",
+    "dica": "Parkour; PvP; Construção"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Duração em minutos",
+    "dica": "Ex.: 60",
+    "padrao": "60"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Tickets de suporte",
+   "Abrir um ticket"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fNovo ticket",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Assunto",
+    "dica": "Ex.: Perdi meus itens"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Conte o que aconteceu",
+    "dica": "Explique com detalhes"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Tickets de suporte",
+   "Atender tickets"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rTickets abertos",
+  "corpo": "§7Nada por aqui.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Comunidade",
+   "Sugestões",
+   "Enviar uma sugestão"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fNova sugestão",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Sua ideia",
+    "dica": "Ex.: Adicionar um mercado no spawn"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Economia (Zaps)",
+   "Dar, tirar ou ajustar saldo"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fAjustar saldo",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome do jogador",
+    "dica": "Nome exato"
+   },
+   {
+    "k": "lista",
+    "rotulo": "Ação",
+    "itens": [
+     "Dar",
+     "Tirar",
+     "Definir saldo"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "texto",
+    "rotulo": "Quantidade",
+    "dica": "Ex.: 100"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Motivo",
+    "dica": "Ex.: prêmio de evento"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Economia (Zaps)",
+   "Configurar economia"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fConfigurar economia",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "chave",
+    "rotulo": "Jogadores podem enviar Zaps entre si",
+    "padrao": true
+   },
+   {
+    "k": "slider",
+    "rotulo": "Taxa de envio (%)",
+    "min": 0,
+    "max": 50,
+    "padrao": 0
+   },
+   {
+    "k": "texto",
+    "rotulo": "Máximo por envio",
+    "dica": "Ex.: 100000",
+    "padrao": "100000"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Saldo inicial de quem entra pela 1ª vez",
+    "dica": "Ex.: 0",
+    "padrao": "0"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Economia (Zaps)",
+   "Movimentações recentes"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rMovimentações",
+  "corpo": "§7Nada ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Kits",
+   "Criar kit com meu inventário"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rKits",
+  "corpo": "§7Ainda não há kits.",
+  "botoes": [
+   {
+    "texto": "§bCriar kit com meu inventário",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Loja",
+   "Novo produto"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fNovo produto",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome",
+    "dica": "Ex.: VIP 30 dias"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Categoria",
+    "dica": "Ex.: VIP",
+    "padrao": "Geral"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Preço em Zaps",
+    "dica": "Ex.: 500",
+    "padrao": "100"
+   },
+   {
+    "k": "lista",
+    "rotulo": "Tipo",
+    "itens": [
+     "Kit",
+     "Rank"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "lista",
+    "rotulo": "Kit (se for Kit)",
+    "itens": [
+     "(nenhum kit criado)"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "lista",
+    "rotulo": "Rank (se for Rank)",
+    "itens": [
+     "Dono",
+     "CEO",
+     "Diretor",
+     "Administrador",
+     "Moderador",
+     "Ajudante",
+     "VIP",
+     "Membro"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "texto",
+    "rotulo": "Dias do rank (0 = permanente)",
+    "dica": "Ex.: 30",
+    "padrao": "30"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Loja",
+   "Produtos"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rProdutos",
+  "corpo": "§7Nenhum produto.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Loja",
+   "Cupons"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rCupons",
+  "corpo": "§7Toque em um cupom para apagá-lo.",
+  "botoes": [
+   {
+    "texto": "§bNovo cupom",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Sistemas",
+   "Loja",
+   "Compras recentes"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rCompras recentes",
+  "corpo": "§7Nenhuma compra ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Ranks e etiquetas",
+   " Dono (0)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rDono",
+  "corpo": "§7Assim aparece: §f§r §6SeuNome§r\n§7Posição: §f1 §7de §f8\n§7Jogadores: §f0",
+  "botoes": [
+   {
+    "texto": "Editar",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Subir na hierarquia",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Descer na hierarquia",
+    "icone": "textures/bedhost/ui/voltar"
+   },
+   {
+    "texto": "Duplicar",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "§cApagar",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Ranks e etiquetas",
+   " CEO (0)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rCEO",
+  "corpo": "§7Assim aparece: §f§r §9SeuNome§r\n§7Posição: §f2 §7de §f8\n§7Jogadores: §f0",
+  "botoes": [
+   {
+    "texto": "Editar",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Subir na hierarquia",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Descer na hierarquia",
+    "icone": "textures/bedhost/ui/voltar"
+   },
+   {
+    "texto": "Duplicar",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "§cApagar",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Ranks e etiquetas",
+   " Diretor (0)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rDiretor",
+  "corpo": "§7Assim aparece: §f§r §5SeuNome§r\n§7Posição: §f3 §7de §f8\n§7Jogadores: §f0",
+  "botoes": [
+   {
+    "texto": "Editar",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Subir na hierarquia",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Descer na hierarquia",
+    "icone": "textures/bedhost/ui/voltar"
+   },
+   {
+    "texto": "Duplicar",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "§cApagar",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Ranks e etiquetas",
+   " Administrador (0)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rAdministrador",
+  "corpo": "§7Assim aparece: §f§r §cSeuNome§r\n§7Posição: §f4 §7de §f8\n§7Jogadores: §f0",
+  "botoes": [
+   {
+    "texto": "Editar",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Subir na hierarquia",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Descer na hierarquia",
+    "icone": "textures/bedhost/ui/voltar"
+   },
+   {
+    "texto": "Duplicar",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "§cApagar",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Ranks e etiquetas",
+   " Moderador (0)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rModerador",
+  "corpo": "§7Assim aparece: §f§r §bSeuNome§r\n§7Posição: §f5 §7de §f8\n§7Jogadores: §f0",
+  "botoes": [
+   {
+    "texto": "Editar",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Subir na hierarquia",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Descer na hierarquia",
+    "icone": "textures/bedhost/ui/voltar"
+   },
+   {
+    "texto": "Duplicar",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "§cApagar",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Ranks e etiquetas",
+   " Ajudante (0)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rAjudante",
+  "corpo": "§7Assim aparece: §f§r §aSeuNome§r\n§7Posição: §f6 §7de §f8\n§7Jogadores: §f0",
+  "botoes": [
+   {
+    "texto": "Editar",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Subir na hierarquia",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Descer na hierarquia",
+    "icone": "textures/bedhost/ui/voltar"
+   },
+   {
+    "texto": "Duplicar",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "§cApagar",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Ranks e etiquetas",
+   " VIP (0)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rVIP",
+  "corpo": "§7Assim aparece: §f§r §eSeuNome§r\n§7Posição: §f7 §7de §f8\n§7Jogadores: §f0",
+  "botoes": [
+   {
+    "texto": "Editar",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Subir na hierarquia",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Descer na hierarquia",
+    "icone": "textures/bedhost/ui/voltar"
+   },
+   {
+    "texto": "Duplicar",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "§cApagar",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Ranks e etiquetas",
+   " Membro (todos os outros)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rMembro",
+  "corpo": "§7Assim aparece: §f§r §9SeuNome§r\n§7Posição: §f8 §7de §f8\n§7Jogadores: §ftodos que não têm outro rank",
+  "botoes": [
+   {
+    "texto": "Editar",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Duplicar",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Ranks e etiquetas",
+   "Criar rank"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar rank",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome do rank",
+    "dica": "Ex.: VIP",
+    "padrao": ""
+   },
+   {
+    "k": "lista",
+    "rotulo": "Cor",
+    "itens": [
+     "Preto",
+     "Azul escuro",
+     "Verde escuro",
+     "Ciano escuro",
+     "Vermelho escuro",
+     "Roxo",
+     "Dourado",
+     "Cinza",
+     "Cinza escuro",
+     "Azul",
+     "Verde",
+     "Ciano",
+     "Vermelho",
+     "Rosa",
+     "Amarelo",
+     "Branco"
+    ],
+    "padrao": 15
+   },
+   {
+    "k": "lista",
+    "rotulo": "Símbolo (desenho ao lado do nome)",
+    "itens": [
+     "Nenhum",
+     "Símbolo: espada azul",
+     "Símbolo: coroa dourada",
+     "Símbolo: diamante",
+     "Símbolo: estrela roxa",
+     "Símbolo: escudo vermelho",
+     "Símbolo: martelo",
+     "Símbolo: coração verde",
+     "Símbolo: estrela dourada",
+     "Símbolo: raio",
+     "Símbolo: chama",
+     "Símbolo: livro",
+     "Símbolo: espada de ferro"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "lista",
+    "rotulo": "Placa do cargo (palavra em pixel art)",
+    "itens": [
+     "Nenhuma (usa o nome em texto)",
+     "DONO",
+     "CEO",
+     "DIR",
+     "ADM",
+     "MOD",
+     "AJUD",
+     "VIP",
+     "VIP+",
+     "MVP",
+     "DEV",
+     "STAFF",
+     "BUILD",
+     "YT",
+     "PRO",
+     "JOG",
+     "NOVO",
+     "MEMBRO"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "texto",
+    "rotulo": "Prefixo (opcional)",
+    "dica": "Ex.: [VIP]",
+    "padrao": ""
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Jogador de teste",
+   "Criar jogador de teste aqui"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar jogador de teste",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome",
+    "dica": "Ex.: TesteVIP",
+    "padrao": "Teste"
+   },
+   {
+    "k": "lista",
+    "rotulo": "Rank",
+    "itens": [
+     "Dono",
+     "CEO",
+     "Diretor",
+     "Administrador",
+     "Moderador",
+     "Ajudante",
+     "VIP",
+     "Membro"
+    ],
+    "padrao": 0
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Jogador de teste",
+   "Prévia da linha de chat"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fPrévia do chat",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Formato",
+    "dica": "{glyph} {tag} {rankcolor}{player}§r §8»§r {message}",
+    "padrao": "{glyph} {tag} {rankcolor}{player}§r §8»§r {message}"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Nome",
+    "dica": "Ex.: Ana",
+    "padrao": "Eric"
+   },
+   {
+    "k": "lista",
+    "rotulo": "Rank",
+    "itens": [
+     "Dono",
+     "CEO",
+     "Diretor",
+     "Administrador",
+     "Moderador",
+     "Ajudante",
+     "VIP",
+     "Membro"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "texto",
+    "rotulo": "Mensagem",
+    "dica": "Ex.: oi pessoal!",
+    "padrao": "oi pessoal!"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Jogador de teste",
+   "Remover todos os de teste (0)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rJogador de teste",
+  "corpo": "§7Cria um NPC com a placa de nome de um rank para você ver cores e etiquetas. Não é um jogador de verdade.\n§8Em teste agora: 0/10",
+  "botoes": [
+   {
+    "texto": "Criar jogador de teste aqui",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Prévia da linha de chat",
+    "icone": "textures/bedhost/ui/buscar"
+   },
+   {
+    "texto": "§cRemover todos os de teste §8(0)",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Mensagens automáticas",
+   "Mensagem de boas-vindas ligada"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fBoas-vindas",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "chave",
+    "rotulo": "Ligada",
+    "padrao": true
+   },
+   {
+    "k": "texto",
+    "rotulo": "Texto ({jogador} vira o nome)",
+    "dica": "",
+    "padrao": "Bem-vindo(a), {jogador}! Use /bedhost:menu para ver Zaps, kits e mais."
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Personalização",
+   "Mensagens automáticas",
+   "Nova mensagem automática"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fNova mensagem",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Texto",
+    "dica": "Ex.: Entre no nosso Discord!"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Repetir a cada quantos minutos (mín. 5)",
+    "dica": "Ex.: 30",
+    "padrao": "30"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Hora do dia",
+   "Amanhecer"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rHora do dia",
+  "corpo": "§7Muda a hora do mundo inteiro.",
+  "botoes": [
+   {
+    "texto": "Amanhecer"
+   },
+   {
+    "texto": "Dia"
+   },
+   {
+    "texto": "Meio-dia"
+   },
+   {
+    "texto": "Entardecer"
+   },
+   {
+    "texto": "Noite"
+   },
+   {
+    "texto": "Meia-noite"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Hora do dia",
+   "Dia"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rHora do dia",
+  "corpo": "§7Muda a hora do mundo inteiro.",
+  "botoes": [
+   {
+    "texto": "Amanhecer"
+   },
+   {
+    "texto": "Dia"
+   },
+   {
+    "texto": "Meio-dia"
+   },
+   {
+    "texto": "Entardecer"
+   },
+   {
+    "texto": "Noite"
+   },
+   {
+    "texto": "Meia-noite"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Hora do dia",
+   "Meio-dia"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rHora do dia",
+  "corpo": "§7Muda a hora do mundo inteiro.",
+  "botoes": [
+   {
+    "texto": "Amanhecer"
+   },
+   {
+    "texto": "Dia"
+   },
+   {
+    "texto": "Meio-dia"
+   },
+   {
+    "texto": "Entardecer"
+   },
+   {
+    "texto": "Noite"
+   },
+   {
+    "texto": "Meia-noite"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Hora do dia",
+   "Entardecer"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rHora do dia",
+  "corpo": "§7Muda a hora do mundo inteiro.",
+  "botoes": [
+   {
+    "texto": "Amanhecer"
+   },
+   {
+    "texto": "Dia"
+   },
+   {
+    "texto": "Meio-dia"
+   },
+   {
+    "texto": "Entardecer"
+   },
+   {
+    "texto": "Noite"
+   },
+   {
+    "texto": "Meia-noite"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Hora do dia",
+   "Noite"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rHora do dia",
+  "corpo": "§7Muda a hora do mundo inteiro.",
+  "botoes": [
+   {
+    "texto": "Amanhecer"
+   },
+   {
+    "texto": "Dia"
+   },
+   {
+    "texto": "Meio-dia"
+   },
+   {
+    "texto": "Entardecer"
+   },
+   {
+    "texto": "Noite"
+   },
+   {
+    "texto": "Meia-noite"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Hora do dia",
+   "Meia-noite"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rHora do dia",
+  "corpo": "§7Muda a hora do mundo inteiro.",
+  "botoes": [
+   {
+    "texto": "Amanhecer"
+   },
+   {
+    "texto": "Dia"
+   },
+   {
+    "texto": "Meio-dia"
+   },
+   {
+    "texto": "Entardecer"
+   },
+   {
+    "texto": "Noite"
+   },
+   {
+    "texto": "Meia-noite"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Warps",
+   "Criar warp aqui"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar warp",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome da warp",
+    "dica": "Ex.: Loja"
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Desempenho",
+   "Atualizar"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rDesempenho",
+  "corpo": "§7TPS medido: §a20.0§7/20 §8(média dos últimos segundos)\n§7Mundo ativo há §f25 s\n§7Jogadores online: §f3\n§7Entidades carregadas: §f0 §8(§7overworld: §f §8· §7nether: §f §8· §7the_end: §f§8)\n§7Itens soltos no chão: §f0\n§7Dados do BedPanel: §f5 itens, ~1.0 KB\n§8Só aparece o que o jogo deixa medir de verdade. CPU, memória e rede da hospedagem não são acessíveis por addon.",
+  "botoes": [
+   {
+    "texto": "Atualizar",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "§6Limpar itens soltos §8(0)",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Mundo",
+   "Desempenho",
+   "Limpar itens soltos (0)"
+  ],
+  "tipo": "mensagem",
+  "titulo": "§l§9Bed§bPanel§r §8| §fLimpar itens soltos",
+  "corpo": "Remover os §f0§r itens soltos no chão de todas as dimensões? Itens dentro de baús, inventários e porta-itens não são afetados.",
+  "botoes": [],
+  "campos": [],
+  "b1": "§7Cancelar",
+  "b2": "§6Limpar"
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Integrações",
+   "Formato global e opções",
+   "BedBridge (Discord) instalado"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fFormato global",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "chave",
+    "rotulo": "Chat do BedChat ligado",
+    "padrao": true
+   },
+   {
+    "k": "texto",
+    "rotulo": "Formato",
+    "dica": "{glyph} {tag} {rankcolor}{player}§r §8»§r {message}",
+    "padrao": "{glyph} {tag} {rankcolor}{player}§r §8»§r {message}"
+   },
+   {
+    "k": "chave",
+    "rotulo": "Destacar menções (@nome)",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Mensagens privadas (/bedchat:msg)",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Enviar o chat global ao Discord",
+    "padrao": true
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Integrações",
+   "BedBridge (Discord) instalado",
+   "Atualizar"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rBedBridge",
+  "corpo": "§7Ponte: §aconectada §8(há 0 s)\n§7Rede (BedNet): §fpresente\n§7Latência: §f0 ms\n§7Discord: §fconectado\n§7Última troca de mensagens: §fnenhuma\n§7Entregas externas na fila: §f0",
+  "botoes": [
+   {
+    "texto": "Atualizar",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "Enviar mensagem de teste ao Discord",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Integrações",
+   "BedBridge (Discord) instalado",
+   "Enviar mensagem de teste ao Discord"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rBedBridge",
+  "corpo": "§7Ponte: §aconectada §8(há 0 s)\n§7Rede (BedNet): §fpresente\n§7Latência: §f0 ms\n§7Discord: §fconectado\n§7Última troca de mensagens: §fnenhuma\n§7Entregas externas na fila: §f0",
+  "botoes": [
+   {
+    "texto": "Atualizar",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "Enviar mensagem de teste ao Discord",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Ver jogadores e perfis a partir de: Ajudante"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fVer jogadores e perfis",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 0
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Ir até um jogador ou trazê-lo a partir de: Moderador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fIr até um jogador ou trazê-lo",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 1
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Advertir jogadores a partir de: Ajudante"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fAdvertir jogadores",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 0
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Expulsar jogadores a partir de: Moderador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fExpulsar jogadores",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 1
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Banir jogadores a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fBanir jogadores",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Desbanir jogadores a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fDesbanir jogadores",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Ver as denúncias dos jogadores a partir de: Moderador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fVer as denúncias dos jogadores",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 1
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Resolver ou rejeitar denúncias a partir de: Moderador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fResolver ou rejeitar denúncias",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 1
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Dar rank aos jogadores a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fDar rank aos jogadores",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Criar, editar, ordenar e apagar ranks a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar, editar, ordenar e apagar ranks",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Mudar a hora do mundo a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fMudar a hora do mundo",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Mudar o clima a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fMudar o clima",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Definir o ponto de spawn a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fDefinir o ponto de spawn",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Teleportar para warps a partir de: Ajudante"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fTeleportar para warps",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 0
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Criar e apagar warps a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar e apagar warps",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Dar e tirar cargos da equipe a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fDar e tirar cargos da equipe",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Ver o registro de ações da equipe a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fVer o registro de ações da equipe",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Ver o diagnóstico do painel a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fVer o diagnóstico do painel",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Silenciar jogadores no chat (precisa do BedChat) a partir de: Moderador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fSilenciar jogadores no chat (precisa do BedChat)",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 1
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Dar, tirar e corrigir Zaps; configurar a economia a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fDar, tirar e corrigir Zaps; configurar a economia",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Criar, editar e apagar kits a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar, editar e apagar kits",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Configurar a recompensa diária a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fConfigurar a recompensa diária",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Gerenciar produtos, cupons e compras da loja a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fGerenciar produtos, cupons e compras da loja",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Ver e dissolver clãs de outros jogadores a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fVer e dissolver clãs de outros jogadores",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Criar, iniciar e encerrar eventos a partir de: Moderador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar, iniciar e encerrar eventos",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 1
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Criar e apagar missões a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar e apagar missões",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Criar e encerrar votações a partir de: Moderador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar e encerrar votações",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 1
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Decidir sobre as sugestões dos jogadores a partir de: Moderador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fDecidir sobre as sugestões dos jogadores",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 1
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Mensagens automáticas e boas-vindas a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fMensagens automáticas e boas-vindas",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Configurar a proteção do spawn, explosões e PvP a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fConfigurar a proteção do spawn, explosões e PvP",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Construir dentro da proteção do spawn a partir de: Moderador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fConstruir dentro da proteção do spawn",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 1
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Ver o desempenho do mundo e limpar itens soltos a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fVer o desempenho do mundo e limpar itens soltos",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Ver o estado das integrações (chat, Discord) a partir de: Administrador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fVer o estado das integrações (chat, Discord)",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Liberar a partir do cargo",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador",
+     "Dono"
+    ],
+    "padrao": 2
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Permissões por ação",
+   "Restaurar padrões"
+  ],
+  "tipo": "mensagem",
+  "titulo": "§l§9Bed§bPanel§r §8| §fRestaurar padrões",
+  "corpo": "Voltar todas as permissões ao padrão do BedPanel?",
+  "botoes": [],
+  "campos": [],
+  "b1": "§7Cancelar",
+  "b2": "§aConfirmar"
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Grupos de permissão",
+   "Criar grupo"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar grupo",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome do grupo",
+    "dica": "Ex.: Suporte",
+    "padrao": ""
+   },
+   {
+    "k": "lista",
+    "rotulo": "Cargo base",
+    "itens": [
+     "Ajudante",
+     "Moderador",
+     "Administrador"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "chave",
+    "rotulo": "Ver jogadores e perfis",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Ir até um jogador ou trazê-lo",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Advertir jogadores",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Expulsar jogadores",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Banir jogadores",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Desbanir jogadores",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Ver as denúncias dos jogadores",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Resolver ou rejeitar denúncias",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Dar rank aos jogadores",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Criar, editar, ordenar e apagar ranks",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Mudar a hora do mundo",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Mudar o clima",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Definir o ponto de spawn",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Teleportar para warps",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Criar e apagar warps",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Dar e tirar cargos da equipe",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Ver o registro de ações da equipe",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Ver o diagnóstico do painel",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Silenciar jogadores no chat (precisa do BedChat)",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Dar, tirar e corrigir Zaps; configurar a economia",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Criar, editar e apagar kits",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Configurar a recompensa diária",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Gerenciar produtos, cupons e compras da loja",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Ver e dissolver clãs de outros jogadores",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Criar, iniciar e encerrar eventos",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Criar e apagar missões",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Criar e encerrar votações",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Responder e fechar tickets de suporte",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Decidir sobre as sugestões dos jogadores",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Mensagens automáticas e boas-vindas",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Configurar a proteção do spawn, explosões e PvP",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Construir dentro da proteção do spawn",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Ver o desempenho do mundo e limpar itens soltos",
+    "padrao": false
+   },
+   {
+    "k": "chave",
+    "rotulo": "Ver o estado das integrações (chat, Discord)",
+    "padrao": false
+   }
+  ]
+ },
+ {
+  "papel": "dono",
+  "caminho": [
+   "Administração",
+   "Cópias de segurança",
+   "Criar cópia agora"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rCópias de segurança",
+  "corpo": "§7Guarda as 3 últimas cópias dos dados do BedPanel (Zaps, clãs, ranks, kits, loja...) dentro do mundo.\n§8Não substitui o backup do mundo feito pela hospedagem.",
+  "botoes": [
+   {
+    "texto": "§bCriar cópia agora",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "10/12/2026 12:49\n§8Manual · 1.2 KB · §aíntegra"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "ajudante",
+  "caminho": [],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§rPainel",
+  "corpo": "§7Olá, §fCaio §8· §aAjudante§r §8· §f3 §7online",
+  "botoes": [
+   {
+    "texto": "Visão geral",
+    "icone": "textures/bedhost/ui/diagnostico"
+   },
+   {
+    "texto": "Jogadores",
+    "icone": "textures/bedhost/ui/jogadores"
+   },
+   {
+    "texto": "Moderação",
+    "icone": "textures/bedhost/ui/moderacao"
+   },
+   {
+    "texto": "Comunidade",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Mundo",
+    "icone": "textures/bedhost/ui/mundo"
+   },
+   {
+    "texto": "Administração",
+    "icone": "textures/bedhost/ui/admin"
+   },
+   {
+    "texto": "Ajuda",
+    "icone": "textures/bedhost/ui/ajuda"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "ajudante",
+  "caminho": [
+   "Visão geral"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rVisão geral",
+  "corpo": "§7Online agora: §f3 §8· §7Registrados: §f3\n§7Recorde: §f3 §8(10/12/2026 12:49)\n§7Mundo ativo há: §f27 s\n§7BedPanel §f2.0.0 §8· @minecraft/server 2.10.0 · @minecraft/server-ui 2.2.0\n§7Banidos agora: §f0\n\n§bCentral de atenção\n§aTudo em ordem.",
+  "botoes": [
+   {
+    "texto": "Entradas e saídas",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "ajudante",
+  "caminho": [
+   "Jogadores"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§1§rJogadores",
+  "corpo": "§7Veja quem está no mundo, busque pelo nome ou consulte a equipe.",
+  "botoes": [
+   {
+    "texto": "Online agora §8(3)",
+    "icone": "textures/bedhost/ui/jogadores"
+   },
+   {
+    "texto": "Buscar por nome",
+    "icone": "textures/bedhost/ui/buscar"
+   },
+   {
+    "texto": "Equipe",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "ajudante",
+  "caminho": [
+   "Moderação"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§2§rModeração",
+  "corpo": "§7Você só age sobre quem tem cargo menor que o seu.",
+  "botoes": [
+   {
+    "texto": "Punir um jogador\n§8procure pelo nome",
+    "icone": "textures/bedhost/ui/buscar"
+   },
+   {
+    "texto": "Banidos §8(0)",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "ajudante",
+  "caminho": [
+   "Comunidade"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§5§rComunidade",
+  "corpo": "§7Eventos, missões, votações e atendimento aos jogadores.",
+  "botoes": [
+   {
+    "texto": "Eventos",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Missões",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "Votações",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "Tickets de suporte",
+    "icone": "textures/bedhost/ui/ajuda"
+   },
+   {
+    "texto": "Sugestões",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "ajudante",
+  "caminho": [
+   "Mundo"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§3§rMundo",
+  "corpo": "§7Hora, clima, spawn, proteção e desempenho.",
+  "botoes": [
+   {
+    "texto": "Warps",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "ajudante",
+  "caminho": [
+   "Administração"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§4§rAdministração",
+  "corpo": "§7BedPanel §f2.0.0",
+  "botoes": [
+   {
+    "texto": "Módulos instalados",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "ajudante",
+  "caminho": [
+   "Ajuda"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rAjuda (BedGuide)",
+  "corpo": "§7BedPanel §f2.0.0 §8· @minecraft/server 2.10.0 · @minecraft/server-ui 2.2.0",
+  "botoes": [
+   {
+    "texto": "Primeiros passos\n§8o que falta configurar",
+    "icone": "textures/bedhost/ui/ajuda"
+   },
+   {
+    "texto": "Como usar cada parte",
+    "icone": "textures/bedhost/ui/modulos"
+   },
+   {
+    "texto": "Perguntas frequentes",
+    "icone": "textures/bedhost/ui/buscar"
+   },
+   {
+    "texto": "Limitações",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "Novidades desta versão",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "chat",
+  "caminho": [],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rChat (BedChat)",
+  "corpo": "§7§aLigado§7 · formato global: §f{glyph} {tag} {rankcolor}{player}§r §8»§r {message}\n§8Variáveis: {player} {rank} {glyph} {tag} {rankcolor} {prefix} {message} {clan} {world} {time}",
+  "botoes": [
+   {
+    "texto": "Formato global e opções",
+    "icone": "textures/bedhost/ui/config"
+   },
+   {
+    "texto": "Formato por rank",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Formato por jogador",
+    "icone": "textures/bedhost/ui/jogadores"
+   },
+   {
+    "texto": "Canais",
+    "icone": "textures/bedhost/ui/mundo"
+   },
+   {
+    "texto": "Filtro de palavras",
+    "icone": "textures/bedhost/ui/banir"
+   },
+   {
+    "texto": "Anti-spam e modo lento",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "Histórico recente",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "chat",
+  "caminho": [
+   "Formato global e opções"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fFormato global",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "chave",
+    "rotulo": "Chat do BedChat ligado",
+    "padrao": true
+   },
+   {
+    "k": "texto",
+    "rotulo": "Formato",
+    "dica": "{glyph} {tag} {rankcolor}{player}§r §8»§r {message}",
+    "padrao": "{glyph} {tag} {rankcolor}{player}§r §8»§r {message}"
+   },
+   {
+    "k": "chave",
+    "rotulo": "Destacar menções (@nome)",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Mensagens privadas (/bedchat:msg)",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Enviar o chat global ao Discord",
+    "padrao": true
+   }
+  ]
+ },
+ {
+  "papel": "chat",
+  "caminho": [
+   "Formato por rank"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fFormato por rank",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Rank",
+    "itens": [
+     "Dono",
+     "CEO",
+     "Diretor",
+     "Administrador",
+     "Moderador",
+     "Ajudante",
+     "VIP",
+     "Membro"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "texto",
+    "rotulo": "Formato (vazio = usar o global)",
+    "dica": "{glyph} {player} » {message}"
+   }
+  ]
+ },
+ {
+  "papel": "chat",
+  "caminho": [
+   "Formato por jogador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fFormato por jogador",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome do jogador",
+    "dica": "Nome exato"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Formato (vazio = remover)",
+    "dica": "{player} diz: {message}"
+   }
+  ]
+ },
+ {
+  "papel": "chat",
+  "caminho": [
+   "Canais"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCanais",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "chave",
+    "rotulo": "Local (~)",
+    "padrao": true
+   },
+   {
+    "k": "slider",
+    "rotulo": "Alcance do local (blocos)",
+    "min": 8,
+    "max": 256,
+    "padrao": 64
+   },
+   {
+    "k": "chave",
+    "rotulo": "Clã (#)",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "VIP (+)",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Ajuda (?)",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Equipe ($)",
+    "padrao": true
+   },
+   {
+    "k": "chave",
+    "rotulo": "Anúncios (*, só equipe)",
+    "padrao": true
+   }
+  ]
+ },
+ {
+  "papel": "chat",
+  "caminho": [
+   "Filtro de palavras"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fFiltro de palavras",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "chave",
+    "rotulo": "Filtro ligado",
+    "padrao": false
+   },
+   {
+    "k": "texto",
+    "rotulo": "Palavras proibidas, separadas por vírgula",
+    "dica": "palavra1, palavra2",
+    "padrao": ""
+   },
+   {
+    "k": "lista",
+    "rotulo": "Quando achar",
+    "itens": [
+     "Trocar por ****",
+     "Bloquear a mensagem"
+    ],
+    "padrao": 0
+   }
+  ]
+ },
+ {
+  "papel": "chat",
+  "caminho": [
+   "Anti-spam e modo lento"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fAnti-spam",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "chave",
+    "rotulo": "Anti-spam ligado",
+    "padrao": true
+   },
+   {
+    "k": "slider",
+    "rotulo": "Mensagens permitidas na janela",
+    "min": 2,
+    "max": 30,
+    "padrao": 5
+   },
+   {
+    "k": "slider",
+    "rotulo": "Janela (segundos)",
+    "min": 2,
+    "max": 60,
+    "padrao": 8
+   },
+   {
+    "k": "chave",
+    "rotulo": "Bloquear mensagem repetida",
+    "padrao": true
+   },
+   {
+    "k": "slider",
+    "rotulo": "Máximo de MAIÚSCULAS (%)",
+    "min": 30,
+    "max": 100,
+    "padrao": 70
+   },
+   {
+    "k": "slider",
+    "rotulo": "Modo lento (segundos entre mensagens, 0 = desligado)",
+    "min": 0,
+    "max": 60,
+    "padrao": 0
+   }
+  ]
+ },
+ {
+  "papel": "chat",
+  "caminho": [
+   "Histórico recente"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rHistórico do chat",
+  "corpo": "§7Nada ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [],
+  "tipo": "acao",
+  "titulo": "§h§b§p§h§r§e§9§rMenu",
+  "corpo": "§7Ana §8· §fMembro §8· §7Jogador§r",
+  "botoes": [
+   {
+    "texto": "Carteira\n§80 Zaps",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Loja",
+    "icone": "textures/bedhost/ui/mundo"
+   },
+   {
+    "texto": "Kits",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "Recompensa diária §e(disponível!)",
+    "icone": "textures/bedhost/ui/hora"
+   },
+   {
+    "texto": "Missões",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "Clãs",
+    "icone": "textures/bedhost/ui/jogadores"
+   },
+   {
+    "texto": "Eventos",
+    "icone": "textures/bedhost/ui/teleporte"
+   },
+   {
+    "texto": "Votações",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "Homes",
+    "icone": "textures/bedhost/ui/spawn"
+   },
+   {
+    "texto": "Suporte, sugestões e denúncias",
+    "icone": "textures/bedhost/ui/ajuda"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Carteira 0 Zaps"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rCarteira",
+  "corpo": "§7Seu saldo: §e0 Zaps\n§8Taxa de envio: 0%",
+  "botoes": [
+   {
+    "texto": "Enviar Zaps",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Extrato",
+    "icone": "textures/bedhost/ui/historico"
+   },
+   {
+    "texto": "Mais ricos",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Loja"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rLoja",
+  "corpo": "§7Seu saldo: §e0 Zaps\n\n§7A loja ainda não tem produtos.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Kits"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rKits",
+  "corpo": "§7Ainda não há kits.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Recompensa diária (disponível!)"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rRecompensa diária",
+  "corpo": "§7Resgate todo dia sem falhar para ganhar mais.\n\n§e▶ Dia 1: 10 Zaps\n§7  Dia 2: 15 Zaps\n§7  Dia 3: 20 Zaps\n§7  Dia 4: 25 Zaps\n§7  Dia 5: 30 Zaps\n§7  Dia 6: 40 Zaps\n§7  Dia 7: 100 Zaps",
+  "botoes": [
+   {
+    "texto": "§aResgatar dia 1",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Missões"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rMissões",
+  "corpo": "§7Ainda não há missões.\n\n§8Você já concluiu 0 missão(ões).",
+  "botoes": [
+   {
+    "texto": "Ranking de missões",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Clãs"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rClãs",
+  "corpo": "§7Você ainda não está em um clã.",
+  "botoes": [
+   {
+    "texto": "§bCriar um clã",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Ver clãs e pedir entrada",
+    "icone": "textures/bedhost/ui/equipe"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Eventos"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rEventos",
+  "corpo": "§7Nenhum evento agendado.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Votações"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rVotações",
+  "corpo": "§7Nenhuma votação ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Homes"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rHomes",
+  "corpo": "§7Pontos pessoais de teleporte. Até 3. Ao teleportar você espera 5 segundos sem se mover.",
+  "botoes": [
+   {
+    "texto": "§bDefinir home aqui §8(0/3)",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Suporte, sugestões e denúncias"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rAtendimento",
+  "corpo": "§7Fale com a equipe ou ajude a melhorar o servidor.",
+  "botoes": [
+   {
+    "texto": "Abrir ticket de suporte",
+    "icone": "textures/bedhost/ui/ajuda"
+   },
+   {
+    "texto": "Sugestões",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "Denunciar um jogador",
+    "icone": "textures/bedhost/ui/aviso"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Carteira 0 Zaps",
+   "Enviar Zaps"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fEnviar Zaps",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Jogador online",
+    "itens": [
+     "Caio",
+     "Eric"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "texto",
+    "rotulo": "Ou digite o nome",
+    "dica": "deixe vazio para usar a lista"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Quantidade",
+    "dica": "Ex.: 50"
+   }
+  ]
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Carteira 0 Zaps",
+   "Extrato"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rExtrato",
+  "corpo": "§7Saldo: §e0 Zaps\n\n§7Nenhuma movimentação ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Carteira 0 Zaps",
+   "Mais ricos"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rMais ricos",
+  "corpo": "§7Ninguém tem Zaps ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Recompensa diária (disponível!)",
+   "Resgatar dia 1"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rRecompensa diária",
+  "corpo": "§aHoje você já resgatou. Volte amanhã!\n\n§a✔ Dia 1: 10 Zaps\n§7  Dia 2: 15 Zaps\n§7  Dia 3: 20 Zaps\n§7  Dia 4: 25 Zaps\n§7  Dia 5: 30 Zaps\n§7  Dia 6: 40 Zaps\n§7  Dia 7: 100 Zaps",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Missões",
+   "Ranking de missões"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rRanking de missões",
+  "corpo": "§7Ninguém concluiu missões ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Clãs",
+   "Criar um clã"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fCriar clã",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome (3 a 16 letras)",
+    "dica": "Ex.: Lobos"
+   },
+   {
+    "k": "texto",
+    "rotulo": "Tag (2 a 5 letras)",
+    "dica": "Ex.: LOB"
+   },
+   {
+    "k": "lista",
+    "rotulo": "Cor",
+    "itens": [
+     "Vermelho",
+     "Dourado",
+     "Amarelo",
+     "Verde",
+     "Ciano",
+     "Azul",
+     "Rosa",
+     "Roxo",
+     "Branco",
+     "Cinza"
+    ],
+    "padrao": 0
+   },
+   {
+    "k": "texto",
+    "rotulo": "Descrição (opcional)",
+    "dica": "Ex.: O clã mais forte"
+   }
+  ]
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Clãs",
+   "Ver clãs e pedir entrada"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rClãs",
+  "corpo": "§7Nenhum clã criado ainda.",
+  "botoes": [
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Homes",
+   "Definir home aqui (0/3)"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fDefinir home",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "texto",
+    "rotulo": "Nome da home",
+    "dica": "Ex.: Casa"
+   }
+  ]
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Suporte, sugestões e denúncias",
+   "Abrir ticket de suporte"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rSuporte",
+  "corpo": "§7Precisa de ajuda da equipe? Abra um ticket e acompanhe a resposta aqui.",
+  "botoes": [
+   {
+    "texto": "§bAbrir um ticket",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Suporte, sugestões e denúncias",
+   "Sugestões"
+  ],
+  "tipo": "acao",
+  "titulo": "§h§b§p§rSugestões",
+  "corpo": "§7Ninguém sugeriu nada ainda. Seja o primeiro!",
+  "botoes": [
+   {
+    "texto": "§bEnviar uma sugestão",
+    "icone": "textures/bedhost/ui/mais"
+   },
+   {
+    "texto": "§7Voltar",
+    "icone": "textures/bedhost/ui/voltar"
+   }
+  ],
+  "campos": []
+ },
+ {
+  "papel": "jogador",
+  "caminho": [
+   "Suporte, sugestões e denúncias",
+   "Denunciar um jogador"
+  ],
+  "tipo": "modal",
+  "titulo": "§l§9Bed§bPanel§r §8| §fDenunciar jogador",
+  "botoes": [],
+  "campos": [
+   {
+    "k": "lista",
+    "rotulo": "Quem você quer denunciar?",
+    "itens": [
+     "Caio",
+     "Eric"
+    ]
+   },
+   {
+    "k": "texto",
+    "rotulo": "O que aconteceu?",
+    "dica": "Ex.: xingou no chat, usou hack",
+    "padrao": ""
+   }
+  ]
+ }
+]

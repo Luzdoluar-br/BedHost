@@ -20,6 +20,8 @@ const estado = {
   limitePorTick: 3000,
   estourou: null,
   carregado: false,
+  formularios: [],
+  responder: null,
   maiorMensagem: {},
   config: {},
   jogadores: [],
@@ -74,6 +76,30 @@ const mundo = {
   structureManager: curinga(),
   gameRules: curinga(),
 };
+/** Formulários falsos: gravam o que o addon pede para mostrar e respondem pelo "roteiro" (estado.responder). */
+function formulario(tipo) {
+  return class {
+    constructor() { this.tipo = tipo; this.campos = []; this.botoes = []; }
+    title(t) { this.titulo = String(t); return this; }
+    body(b) { this.corpo = String(b); return this; }
+    button(texto, icone) { this.botoes.push({ texto: String(texto), icone: icone ? String(icone) : undefined }); return this; }
+    button1(t) { this.b1 = String(t); return this; }
+    button2(t) { this.b2 = String(t); return this; }
+    textField(rotulo, dica, o) { this.campos.push({ k: "texto", rotulo: String(rotulo), dica: String(dica ?? ""), padrao: o?.defaultValue }); return this; }
+    dropdown(rotulo, itens, o) { this.campos.push({ k: "lista", rotulo: String(rotulo), itens: (itens ?? []).map(String), padrao: o?.defaultValueIndex }); return this; }
+    slider(rotulo, min, max, o) { this.campos.push({ k: "slider", rotulo: String(rotulo), min, max, padrao: o?.defaultValue }); return this; }
+    toggle(rotulo, o) { this.campos.push({ k: "chave", rotulo: String(rotulo), padrao: o?.defaultValue }); return this; }
+    label() { return this; }
+    divider() { return this; }
+    header() { return this; }
+    submitButton() { return this; }
+    async show(jogador) {
+      estado.formularios.push(this);
+      const r = estado.responder ? await estado.responder(this, jogador) : { canceled: true };
+      return r ?? { canceled: true };
+    }
+  };
+}
 const ScriptEventSource = { Server: "Server", Entity: "Entity", Block: "Block", NPCDialogue: "NPCDialogue" };
 const sobras = {
   server: { system, world: new Proxy(mundo, { get: (o, k) => (k in o ? o[k] : curinga()) }), ScriptEventSource },
@@ -92,6 +118,12 @@ const sobras = {
         return estado.servidor(req);
       },
     },
+  },
+  ui: {
+    ActionFormData: formulario("acao"),
+    ModalFormData: formulario("modal"),
+    MessageFormData: formulario("mensagem"),
+    FormCancelationReason: { UserBusy: "UserBusy", UserClosed: "UserClosed" },
   },
   admin: { secrets: { get: (k) => estado.config[k] }, variables: { get: (k) => estado.config[k] } },
 };
