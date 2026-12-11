@@ -1,13 +1,10 @@
 import { Composition } from "remotion";
 import { Amostra } from "./Amostra";
 import { Gerador } from "./Gerador";
-import { FPS, totalFrames, type VideoDef } from "./tipos";
-import { bedpanel } from "./videos/bedpanel";
-import { bedchat } from "./videos/bedchat";
-import { bedbridge } from "./videos/bedbridge";
-import { bednet } from "./videos/bednet";
+import { FPS, totalFrames } from "./tipos";
+import { VIDEOS } from "./serie";
 
-export const VIDEOS: VideoDef[] = [bedpanel, bedchat, bedbridge, bednet];
+export { VIDEOS };
 
 export const Raiz: React.FC = () => (
   <>

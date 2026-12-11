@@ -1,8 +1,8 @@
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, getStaticFiles, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COR, FONTE } from "./tema";
-import { Caixa, Centro, ChatAnimado, Modulo, Pontos, Seta as SetaV, Titulo, suave, useEntrada } from "./pecas";
+import { Centro, Modulo, Pontos, Seta as SetaV, Titulo, suave, useEntrada } from "./pecas";
 import { FPS, type Bloco, type VideoDef } from "./tipos";
-import { Navegacao, S, TelaFixa } from "./Jogo";
+import { Loaf, Nome, ASSINATURA, AUTORIA } from "./Marca";
 
 const temArquivo = (nome: string): boolean => getStaticFiles().some((a) => a.name === nome);
 
@@ -35,16 +35,18 @@ const PassoV: React.FC<{ n: number; texto: string; codigo?: string; de: number }
   );
 };
 
-const Intro: React.FC<{ titulo: string; sub: string }> = ({ titulo, sub }) => {
+const Intro: React.FC<{ titulo: string; sub: string; numero: number }> = ({ titulo, sub, numero }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: f, fps, config: { damping: 14 } });
-  const t = interpolate(f, [18, 42], [0, 1], suave);
+  const sp = spring({ frame: f, fps, config: { damping: 13 } });
+  const t = interpolate(f, [24, 50], [0, 1], suave);
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
-      <Img src={staticFile("logo.png")} style={{ width: 300, transform: `scale(${0.6 + 0.4 * s})`, opacity: s }} />
-      <div style={{ fontFamily: FONTE, color: COR.branco, fontSize: 104, fontWeight: 700, marginTop: 18, opacity: t, transform: `translateY(${(1 - t) * 30}px)` }}>{titulo}</div>
-      <div style={{ fontFamily: FONTE, color: COR.claro, fontSize: 40, opacity: t }}>{sub}</div>
+      <div style={{ transform: `translateY(${(1 - sp) * 60}px) scale(${0.7 + 0.3 * sp})`, opacity: sp }}><Loaf tamanho={300} /></div>
+      <div style={{ marginTop: 20, opacity: t }}><Nome tamanho={110} /></div>
+      <div style={{ fontFamily: FONTE, color: COR.claro, fontSize: 34, marginTop: 8, opacity: t }}>{ASSINATURA}</div>
+      <div style={{ fontFamily: FONTE, color: COR.branco, fontSize: 56, fontWeight: 700, marginTop: 48, opacity: t, transform: `translateY(${(1 - t) * 24}px)` }}>{numero > 0 ? `${String(numero).padStart(2, "0")} · ` : ""}{titulo}</div>
+      <div style={{ fontFamily: FONTE, color: COR.claro, fontSize: 30, marginTop: 6, opacity: t }}>{sub}</div>
     </AbsoluteFill>
   );
 };
@@ -53,9 +55,12 @@ const Fecho: React.FC<{ titulo: string; sub: string }> = ({ titulo, sub }) => {
   const a = useEntrada(0, 25);
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: a }}>
-      <Img src={staticFile("logo.png")} style={{ width: 190, marginBottom: 18 }} />
-      <div style={{ fontFamily: FONTE, color: COR.branco, fontSize: 78, fontWeight: 700 }}>{titulo}</div>
-      <div style={{ fontFamily: FONTE, color: COR.claro, fontSize: 38, marginTop: 10 }}>{sub}</div>
+      <Loaf tamanho={200} />
+      <div style={{ marginTop: 14 }}><Nome tamanho={84} /></div>
+      <div style={{ fontFamily: FONTE, color: COR.claro, fontSize: 32, marginTop: 6 }}>{ASSINATURA}</div>
+      <div style={{ fontFamily: FONTE, color: COR.branco, fontSize: 44, fontWeight: 700, marginTop: 40 }}>{titulo}</div>
+      <div style={{ fontFamily: FONTE, color: COR.claro, fontSize: 30, marginTop: 6 }}>{sub}</div>
+      <div style={{ fontFamily: FONTE, color: "rgba(140,200,255,0.7)", fontSize: 24, marginTop: 28 }}>{AUTORIA}</div>
     </AbsoluteFill>
   );
 };
@@ -72,28 +77,10 @@ const Clipe: React.FC<{ arquivo: string; inicio?: number; zoom?: number }> = ({ 
 
 const Cena: React.FC<{ b: Bloco }> = ({ b }) => {
   switch (b.tipo) {
-    case "intro": return <Intro titulo={b.titulo} sub={b.sub} />;
+    case "intro": return <Intro titulo={b.titulo} sub={b.sub} numero={b.numero ?? 0} />;
     case "fecho": return <Fecho titulo={b.titulo} sub={b.sub} />;
     case "pontos": return (<><Titulo texto={b.titulo} sub={b.sub} /><Centro><Pontos itens={b.itens} passo={Math.max(24, Math.round((b.segundos * FPS * 0.6) / b.itens.length))} cor={b.cor === "claro" ? COR.claro : COR.eletrico} /></Centro></>);
     case "clipe": return (<><Titulo texto={b.titulo} sub={b.sub} /><Centro><div style={{ marginTop: -105 }}><Clipe arquivo={b.arquivo} inicio={b.inicio} zoom={b.zoom} /></div></Centro>{b.rodape && <Rodape texto={b.rodape} de={60} />}</>);
-    case "navegar": {
-      const por = Math.max(45, Math.min(120, Math.round((b.segundos * FPS) / (b.rotulos.length + 1))));
-      return (<><Titulo texto={b.titulo} sub={b.sub} /><Centro><div style={{ marginTop: -10 }}><Navegacao papel={b.papel} rotulos={b.rotulos} por={por} /></div></Centro>{b.rodape && <Rodape texto={b.rodape} de={60} />}</>);
-    }
-    case "duas": return (
-      <><Titulo texto={b.titulo} sub={b.sub} />
-        <Centro><div style={{ display: "flex", gap: 70, alignItems: "flex-start", marginTop: -20 }}>
-          {b.itens.map((it) => (
-            <div key={it.rotulo} style={{ textAlign: "center" }}>
-              <div style={{ transform: `scale(0.64)`, transformOrigin: "top center", height: 0 }}><div style={{ display: "inline-block" }}><TelaFixa papel={it.papel} rotulos={it.rotulos} /></div></div>
-              <div style={{ height: 232 * S * 0.64 + 18 }} />
-              <div style={{ fontFamily: FONTE, fontSize: 30, color: COR.claro }}>{it.rotulo}</div>
-            </div>
-          ))}
-        </div></Centro>
-        {b.rodape && <Rodape texto={b.rodape} de={60} />}</>
-    );
-    case "chat": return (<><Titulo texto={b.titulo} sub={b.sub} /><Centro><ChatAnimado linhas={b.linhas} passo={55} /></Centro>{b.rodape && <Rodape texto={b.rodape} de={200} />}</>);
     case "passos": return (<><Titulo texto={b.titulo} sub={b.sub} /><Centro><Passos passos={b.passos} print={b.print} /></Centro></>);
     case "diagrama": return (
       <><Titulo texto={b.titulo} sub={b.sub} />
@@ -106,9 +93,27 @@ const Cena: React.FC<{ b: Bloco }> = ({ b }) => {
   }
 };
 
-const Legenda: React.FC<{ texto: string }> = ({ texto }) => (
-  <div style={{ position: "absolute", bottom: 80, left: 140, right: 140, textAlign: "center", fontFamily: FONTE, fontSize: 34, color: COR.branco, background: "rgba(0,0,0,0.45)", borderRadius: 12, padding: "12px 24px" }}>{texto}</div>
-);
+const partir = (texto: string): string[] => {
+  const frases = texto.match(/[^.!?]+[.!?]+["”]?\s*|[^.!?]+$/g) ?? [texto];
+  const out: string[] = [];
+  let atual = "";
+  for (const fr of frases.map((x) => x.trim()).filter(Boolean)) {
+    if (atual && (atual + " " + fr).length > 150) { out.push(atual); atual = fr; } else atual = atual ? atual + " " + fr : fr;
+  }
+  if (atual) out.push(atual);
+  return out;
+};
+
+/** Mostra a narração em trechos, cada um pelo tempo proporcional ao seu tamanho. */
+const Legenda: React.FC<{ texto: string; frames: number }> = ({ texto, frames }) => {
+  const f = useCurrentFrame();
+  const partes = partir(texto);
+  const total = partes.reduce((s, p) => s + p.length, 0) || 1;
+  let acc = 0;
+  let escolhida = partes[partes.length - 1] ?? "";
+  for (const p of partes) { acc += (p.length / total) * frames; if (f < acc) { escolhida = p; break; } }
+  return <div style={{ position: "absolute", bottom: 80, left: 140, right: 140, textAlign: "center", fontFamily: FONTE, fontSize: 36, color: COR.branco, background: "rgba(0,0,0,0.55)", borderRadius: 12, padding: "12px 24px", minHeight: 56 }}>{escolhida}</div>;
+};
 
 export const Gerador: React.FC<{ video: VideoDef }> = ({ video }) => {
   const f = useCurrentFrame();
@@ -125,11 +130,11 @@ export const Gerador: React.FC<{ video: VideoDef }> = ({ video }) => {
         return (
           <Sequence key={b.id} from={de} durationInFrames={b.segundos * FPS} name={b.id}>
             <Cena b={b} />
-            <Legenda texto={b.legenda} />
+            <Legenda texto={b.legenda} frames={b.segundos * FPS} />
           </Sequence>
         );
       })}
-      <div style={{ position: "absolute", bottom: 26, left: 0, right: 0, textAlign: "center", fontFamily: FONTE, fontSize: 23, color: COR.claro, opacity: 0.75 }}>Telas gravadas no Minecraft Bedrock com os addons BedHost instalados</div>
+      <div style={{ position: "absolute", bottom: 26, left: 0, right: 0, textAlign: "center", fontFamily: FONTE, fontSize: 23, color: COR.claro, opacity: 0.75 }}>Bedloaf 2.0.0 · Developed by Kope · telas gravadas no Minecraft Bedrock</div>
     </AbsoluteFill>
   );
 };

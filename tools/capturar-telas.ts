@@ -40,7 +40,7 @@ const limpar = (s: string): string => s.replace(/§./g, "").replace(/\s+/g, " ")
 
 interface Tela { papel: string; caminho: string[]; tipo: string; titulo: string; corpo?: string; botoes: { texto: string; icone?: string }[]; campos?: unknown[]; b1?: string; b2?: string }
 
-async function rodar(papel: string, abrir: (p: unknown) => Promise<void>, jogador: unknown, caminho: number[]): Promise<{ telas: any[]; escolhidos: string[] }> {
+async function rodar(_papel: string, abrir: (p: unknown) => Promise<void>, jogador: unknown, caminho: number[]): Promise<{ telas: any[]; escolhidos: string[] }> {
   const telas: any[] = [];
   const escolhidos: string[] = [];
   let passo = 0;
